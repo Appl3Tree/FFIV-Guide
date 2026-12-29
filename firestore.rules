@@ -1,11 +1,11 @@
 rules_version = '2';
 
-// STANDALONE RULES FOR FFIII-Guide (slug: ff3) ONLY.
+// STANDALONE RULES FOR FFIV-Guide (slug: ff4) ONLY.
 // WARNING: NEVER deploy or paste this standalone file over a shared Firebase project's live rules!
 // Shared Firebase projects (such as `ff-guides`) host multiple guide apps with distinct schemas.
-// If integrating validFf3Doc() into shared live rules, back up existing rules first and remember
+// If integrating validFf4Doc() into shared live rules, back up existing rules first and remember
 // overlapping Firestore match blocks are OR-combined: guard wildcard rules with
-// `(guideSlug != 'ff3' || validFf3Doc())` so other guides and collections stay untouched.
+// `(guideSlug != 'ff4' || validFf4Doc())` so other guides and collections stay untouched.
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -19,7 +19,7 @@ service cloud.firestore {
         && p.keys().hasOnly(['theme', 'spoilerSafe', 'platform'])
         && (!('theme' in p) || p.theme in ['light', 'dark'])
         && (!('spoilerSafe' in p) || p.spoilerSafe is bool)
-        && (!('platform' in p) || p.platform in ['pixel-remaster', '3d-remake']);
+        && (!('platform' in p) || p.platform in ['pixel-remaster', '3d-remake', 'psp-complete']);
     }
 
     function validCheckedKeys(c) {
@@ -38,11 +38,11 @@ service cloud.firestore {
         && (c.size() == 0 || validCheckedKeys(c));
     }
 
-    function validFf3Doc() {
+    function validFf4Doc() {
       let data = request.resource.data;
       return data.keys().hasAll(['checked', 'guideSlug', 'schemaVersion', 'updatedAt'])
         && data.keys().hasOnly(['checked', 'notes', 'preferences', 'guideSlug', 'schemaVersion', 'updatedAt', 'clientUpdatedAt'])
-        && data.guideSlug == 'ff3'
+        && data.guideSlug == 'ff4'
         && data.schemaVersion is int
         && data.schemaVersion == 2
         && validChecked(data.checked)
@@ -52,9 +52,9 @@ service cloud.firestore {
         && (!('preferences' in data) || validPreferences(data.preferences));
     }
 
-    match /users/{userId}/guides/ff3 {
+    match /users/{userId}/guides/ff4 {
       allow get, delete: if owns(userId);
-      allow create, update: if owns(userId) && validFf3Doc();
+      allow create, update: if owns(userId) && validFf4Doc();
     }
 
     match /{document=**} {

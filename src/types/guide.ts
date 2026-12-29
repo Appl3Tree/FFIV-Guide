@@ -180,6 +180,7 @@ export interface ItemEncyclopediaEntry {
   sources: string;
   droppedByNos: readonly string[];
   recovery: RecoveryStatus;
+  battleCastSpell?: string;
 }
 
 export type SpellSchool = 'white' | 'black' | 'summon' | 'ninjutsu';
@@ -200,6 +201,7 @@ export interface MagicSpell {
 export interface TownShopEntry {
   id: string;
   town: string;
+  spoilerTown?: string;
   act: 1 | 2 | 3 | 4;
   region: 'Overworld' | 'Underworld' | 'Moon & Endgame';
   availabilityNote?: string;
@@ -224,6 +226,13 @@ export interface ChestLocation {
   recovery: RecoveryStatus;
 }
 
+export interface CharacterCommandMechanic {
+  name: string;
+  ct: string;
+  prMechanics: string;
+  delta3d: string;
+}
+
 export interface PartyMemberEntry {
   id: string;
   name: string;
@@ -234,10 +243,74 @@ export interface PartyMemberEntry {
   joinLeaveTimeline: string;
   gearStripNote: string;
   signatureCommands: readonly string[];
+  prCommands: readonly CharacterCommandMechanic[];
   roleTips: string;
   augments3d: string;
   pspNote: string;
   checkId: string;
+}
+
+export interface CharacterLearnsetRow {
+  trigger: string;
+  school: SpellSchool;
+  spells: string;
+  note?: string;
+}
+
+export interface CharacterLearnset {
+  id: string;
+  memberId: string;
+  name: string;
+  spoilerName?: string;
+  roleSummary: string;
+  schoolSummary: string;
+  caveat: string;
+  rows: readonly CharacterLearnsetRow[];
+}
+
+export interface Lv70StatGrowthEntry {
+  id: string;
+  memberId: string;
+  name: string;
+  spoilerName?: string;
+  lv70Base: string;
+  growthPatterns: readonly string[];
+  recommendedPlan: string;
+  targetLv99: string;
+  notes: string;
+}
+
+export interface ChocoboMechanicEntry {
+  id: string;
+  kind: string;
+  locations: string;
+  effect: string;
+  rules: string;
+}
+
+export interface DevelopersOfficeDelta {
+  location: string;
+  prStatus: string;
+  prPlaque: string;
+  legacyMainFloor: string;
+  legacyStaffBattles: readonly { name: string; hp: string; note: string }[];
+  legacySideRooms: string;
+  remake3dNote: string;
+}
+
+export interface Augment3dEntry {
+  num: number;
+  id: string;
+  name: string;
+  type: 'Plot' | 'Inherited' | 'Quest' | 'Completion' | 'Clear Reward';
+  source: string;
+  spoilerSource?: string;
+  effect: string;
+  statBonus: string;
+  romVerifiedCorrection?: boolean;
+  missable: boolean;
+  missableDetail: string;
+  maxPerSave: string;
 }
 
 export interface AchievementEntry {
@@ -262,6 +335,7 @@ export interface EditionDeltaEntry {
   pixelRemaster: string;
   remake3d: string;
   pspComplete: string;
+  spoilerPspComplete?: string;
 }
 
 export interface SearchDocument {

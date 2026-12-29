@@ -14,7 +14,7 @@ All automated checks below were executed directly against `C:/Users/forrest/Repo
 | **Gate 0 Data Integrity Audit** | `npm run audit:data` | **PASS** — `197` Bestiary (`29` missable, `2` flee-caution, `40` bosses, `424` drop/steal links), `243` Items (`90w / 78a / 59c / 16k`, exact **`25` battle-usable weapons**, `Black Cowl` & `Moonring Blade` & 7 added PR items present, `Ninja Mask` & `Full Moon` absent, all 6 Claws `ATK 0` + Edge, 100% bidirectional Bestiary parity), `69` Spells + **`8` Character Learnsets**, `15` Shops (`shop-giant-of-babel.spoilerTown` verified), `42` Locations (`30` chest areas = `342` chests / `38` missable + `54` hidden) across `24` Walkthrough stops, `12` Party w/ `prCommands` + `5` Lv.70+ Growth + `4` Chocobo + Developer's Office (`"Site of the 1991 Developers' Office"` + 7 staff) + **`39` 3D Remake Augments** (ROM-verified `Dualcast`/`Bless`/`Eye Gouge`) + `13` Namingway steps, `30` Achievements (`29` Xbox = `1,000G`), `438` Progress IDs (1:1 Hub parity) |
 | **Gate 0 Missables & PONR Audit** | `npm run audit:missables` | **PASS** — All `6` permanent PONR/cutoff gates verified across Story / Platinum / True 100%, zero pre-trigger paradoxes, all `38` missable chests + `29` missable Bestiary + pre-Moon `Knife` guarded |
 | **Gate 0 Search & Spoiler Audit** | `npm run audit:search` | **PASS** — **`496` indexed documents** across all 8 `SearchDocument` kinds, **0 spoiler leaks** across all protected terms (`Zeromus`, `Zemus`, `FuSoYa`, `Giant of Babel`, `Giant of Babil`, `Lunar Subterrane`, `Dark Bahamut`, `Paladin`, `Cecil's brother`) when `spoilerSafe === true`, all **7 spoiler toggle pairs** and **32 high-recall player queries** verified |
-| **Production Vite Build** | `npm run build` | **PASS** — Built cleanly in `5.46s` and mirrored `dist/index.html` → `dist/404.html` |
+| **Production Vite Build** | `npm run build` | **PASS** — Built cleanly in `5.48s` and mirrored `dist/index.html` → `dist/404.html` |
 
 ---
 
@@ -23,7 +23,7 @@ All automated checks below were executed directly against `C:/Users/forrest/Repo
 1. **Zero Inline Styles & DOM-XSS Sinks:**
    - Grep sweep of `src/` and `index.html` for `style=`, `.style.`, `cssText`, `setProperty`, `dangerouslySetInnerHTML`, and `innerHTML` confirmed **0 violations** (strict CSP `style-src 'self'` compatible).
 2. **Zero Cold-Load Preloads & Zero `latin-ext` Fonts:**
-   - Inspected `dist/index.html`: loads ONLY `index-BxWi3aoR.js` (`306.62 kB`), `vendor-CI6SGl1L.js` (`223.08 kB`), `index-BYignMcz.css`, and `theme-init.js`.
+   - Inspected `dist/index.html`: loads ONLY `index-4bdt7AQz.js` (`306.67 kB`), `vendor-CI6SGl1L.js` (`223.08 kB`), `index-BYignMcz.css`, and `theme-init.js`.
    - **0 B** preloaded of `firebase-DH5Yl2Am.js` (`437.21 kB`), `encyclopedia-bestiary-Bzqwbbja.js` (`50.29 kB`), or `encyclopedia-items-CDB7zQ22.js` (`69.00 kB`).
    - Inspected `dist/assets/`: **0** `latin-ext` font files emitted (only `latin` subsets of Cinzel, Inter, and JetBrains Mono).
 3. **Zero Spoiler Leaks (`spoilerSafe === true`):**

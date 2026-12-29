@@ -203,6 +203,7 @@ export function BestiaryView({
       setTagFilter('missable');
       setQuery('');
       setFocusedEntryId(null);
+      window.scrollTo({ top: 0, behavior: getScrollBehavior() });
       return;
     }
     const normalized = highlightId.replace(/^#/, '').padStart(3, '0');

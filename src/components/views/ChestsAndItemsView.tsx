@@ -325,6 +325,7 @@ export function ChestsAndItemsView({
       setBattleUsableOnly(true);
       setFocusedId(null);
       ensureItemsLoaded();
+      window.scrollTo({ top: 0, behavior: getScrollBehavior() });
       return;
     }
 

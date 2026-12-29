@@ -285,6 +285,20 @@ export default function App() {
     [navigateTo],
   );
 
+  const handleJumpToStep = useCallback(
+    (stepId: string) => {
+      navigateTo('walkthrough', stepId);
+    },
+    [navigateTo],
+  );
+
+  const handleJumpToBestiary = useCallback(
+    (no: string) => {
+      navigateTo('bestiary', no);
+    },
+    [navigateTo],
+  );
+
   function renderNavIcon(id: ActiveView) {
     switch (id) {
       case 'lunarhub':
@@ -676,8 +690,8 @@ export default function App() {
                   highlightId={highlightTarget?.id ?? null}
                   highlightNonce={highlightTarget?.nonce ?? 0}
                   onToggleChecked={toggleChecked}
-                  onJumpToStep={(stepId) => navigateTo('walkthrough', stepId)}
-                  onJumpToBestiary={(no) => navigateTo('bestiary', no)}
+                  onJumpToStep={handleJumpToStep}
+                  onJumpToBestiary={handleJumpToBestiary}
                 />
               )}
 

@@ -45,7 +45,7 @@ This ledger records every finding raised across the independent 6-pass review (`
 
 | ID / Severity | Finding | Remediation Applied |
 |---|---|---|
-| **`[P4-01]` High** | Truncated 38-char SHA on `actions/setup-node` in `.github/workflows/deploy.yml:27`. | Already pinned to full 40-char SHA `49933ea5288caeca8642d84afbd3f7d682002080` (`v4.4.0`). |
+| **`[P4-01]` High** | Truncated 38-char SHA on `actions/setup-node` in `.github/workflows/deploy.yml:27`. | Already pinned to full 40-char SHA `49933ea5288caeca8642d1e84afbd3f7d6820020` (`v4.4.0`). |
 | **`[P4-02]` Medium** | Unscoped `ff4Guide.namingway.v1` localStorage key leaked across accounts and bypassed Reset Progress. | Added `getScopedNamingwayKey(uid)` (`ff4Guide.namingway.v1:uid:<uid>` / `:guest`) and `clearNamingwayStorage(uid)` in `src/lib/storage.ts`, wired `clearNamingwayStorage` + `resetNonce` inside `useGuideProgress.resetProgress()`, passed `sessionUid` & `resetNonce` from `App.tsx` to `PartyAndAugmentsView.tsx`, migrated legacy bare key for guest sessions only, and added cross-tab `storage` listener + `"Reset 13 Steps"` button. |
 | **`[P4-03]` Low** | `loadNamingwayChecked` lacked pre-parse cap, plain-record check, canonical key regex, and exact 13-step bound. | Hardened `parseNamingwayPayload` in `PartyAndAugmentsView.tsx` with `MAX_NAMINGWAY_RAW_CHARS = 4096`, `isPlainRecord(parsed)` from `storage.ts`, strict `/^(?:[1-9]|1[0-3])$/`, and `n <= NAMINGWAY_STEPS.length`. |
 

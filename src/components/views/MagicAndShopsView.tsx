@@ -137,6 +137,7 @@ export function MagicAndShopsView({
       setQuery('');
       setSelectedCasterId('all');
       setFocusedId(null);
+      window.scrollTo({ top: 0, behavior: getScrollBehavior() });
       return;
     }
 
@@ -185,6 +186,7 @@ export function MagicAndShopsView({
       setRecommendedOnly(false);
       setRemainingOnly(false);
       setFocusedId(null);
+      window.scrollTo({ top: 0, behavior: getScrollBehavior() });
       return;
     }
 

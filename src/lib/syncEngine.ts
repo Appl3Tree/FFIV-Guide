@@ -158,6 +158,91 @@ export function shouldDrainCloudWrite(
   return currentHash !== syncedHash || writePending;
 }
 
+export function shouldPushLocalPreferences(
+  wasDirty: boolean,
+  hasUidRecord: boolean,
+  localUpdatedAt: number,
+  cloudUpdatedAt: number,
+): boolean {
+  return wasDirty || (hasUidRecord && localUpdatedAt > cloudUpdatedAt);
+}
+
+export interface WriteSessionOwner {
+  readonly uid: string;
+  readonly gen: number;
+}
+
+export interface MutableRefLike<T> {
+  current: T;
+}
+
+export interface SessionScopedWriteLock {
+  readonly inFlight: MutableRefLike<boolean>;
+  readonly pending: MutableRefLike<boolean>;
+  readonly activePromise: MutableRefLike<Promise<void> | null>;
+  readonly activeOwner: MutableRefLike<WriteSessionOwner | null>;
+}
+
+export async function runSessionScopedWrite(
+  lock: SessionScopedWriteLock,
+  owner: WriteSessionOwner,
+  canContinue: () => boolean,
+  executeDrain: () => Promise<void>,
+): Promise<void> {
+  if (!canContinue()) {
+    return;
+  }
+
+  while (lock.inFlight.current && lock.activePromise.current) {
+    const activeOwner = lock.activeOwner.current;
+    const activePromise = lock.activePromise.current;
+    if (
+      activeOwner &&
+      activeOwner.uid === owner.uid &&
+      activeOwner.gen === owner.gen &&
+      activePromise
+    ) {
+      lock.pending.current = true;
+      return activePromise;
+    }
+
+    if (activePromise) {
+      await activePromise.catch(() => undefined);
+    }
+
+    if (!canContinue()) {
+      return;
+    }
+  }
+
+  if (!canContinue()) {
+    return;
+  }
+
+  const slot: { promise: Promise<void> | null } = { promise: null };
+  const promise = (async (): Promise<void> => {
+    lock.inFlight.current = true;
+    lock.activeOwner.current = owner;
+    await Promise.resolve();
+    try {
+      if (!canContinue()) {
+        return;
+      }
+      await executeDrain();
+    } finally {
+      if (lock.activePromise.current === slot.promise) {
+        lock.inFlight.current = false;
+        lock.activePromise.current = null;
+        lock.activeOwner.current = null;
+      }
+    }
+  })();
+
+  slot.promise = promise;
+  lock.activePromise.current = promise;
+  return promise;
+}
+
 export interface DrainSingleFlightWritesOptions {
   canContinue: () => boolean;
   isStale: () => boolean;

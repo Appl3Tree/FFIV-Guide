@@ -112,7 +112,7 @@ export function BluePlanetRouteSchematic({
         viewBox="0 0 980 656"
         className="h-auto w-full min-w-[700px] select-none"
         role="group"
-        aria-label="Interactive Final Fantasy IV 3-Realm Progression and Point-of-No-Return Schematic showing all 24 chronological stops and 4 crimson PONR dungeons"
+        aria-label="Interactive Final Fantasy IV 3-Realm Progression and Point-of-No-Return Schematic showing all 24 chronological stops and 4 crimson One-Time Cutoff dungeons"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -152,8 +152,8 @@ export function BluePlanetRouteSchematic({
         {/* Header */}
         <text x="28" y="38" fontSize="14.5" className="svg-title">
           {spoilerSafe
-            ? 'BLUE PLANET · SUBTERRANEAN · FINAL REALM — 24-STOP PONR SCHEMATIC'
-            : 'BLUE PLANET · UNDERWORLD · RED MOON — 24-STOP PONR SCHEMATIC'}
+            ? 'BLUE PLANET · SUBTERRANEAN · FINAL REALM — 24-STOP CUTOFF SCHEMATIC'
+            : 'BLUE PLANET · UNDERWORLD · RED MOON — 24-STOP CUTOFF SCHEMATIC'}
         </text>
         <text x="952" y="38" fontSize="10.5" textAnchor="end" className="svg-mono">
           3-REALM ROUTE · NOT A GEOGRAPHIC MAP
@@ -247,7 +247,7 @@ export function BluePlanetRouteSchematic({
               }}
             >
               <title>
-                {`Step ${step.order}: ${displayTitle} (${step.location}) — ${step.cumulativeChests}/${TOTAL_CHESTS} chests, ${step.cumulativeHiddenItems}/${TOTAL_HIDDEN_ITEMS} hidden${ponr ? ' · PERMANENT PONR' : ''}`}
+                {`Step ${step.order}: ${displayTitle} (${step.location}) — ${step.cumulativeChests}/${TOTAL_CHESTS} chests, ${step.cumulativeHiddenItems}/${TOTAL_HIDDEN_ITEMS} hidden${ponr ? ' · POINT OF NO RETURN' : ''}`}
               </title>
 
               <rect
@@ -269,21 +269,21 @@ export function BluePlanetRouteSchematic({
               {ponr && (
                 <g aria-hidden="true">
                   <rect
-                    x={x + NODE_W - 46}
+                    x={x + NODE_W - 52}
                     y={y + 7}
-                    width="38"
+                    width="44"
                     height="15"
                     rx="4"
                     className="svg-ponr-badge"
                   />
                   <text
-                    x={x + NODE_W - 27}
+                    x={x + NODE_W - 30}
                     y={y + 17.5}
                     fontSize="8.5"
                     textAnchor="middle"
                     className="svg-ponr-text"
                   >
-                    PONR
+                    CUTOFF
                   </text>
                 </g>
               )}
@@ -322,7 +322,7 @@ export function BluePlanetRouteSchematic({
             className="svg-tier-band"
           />
           <text x="794" y="516" fontSize="9.5" className="svg-mono">
-            4 HARD PONR LOCKS
+            4 ONE-TIME CUTOFFS
           </text>
           <text x="794" y="534" fontSize="10" className="svg-label">
             Zot (6) · Babel (24)
@@ -346,11 +346,11 @@ export function BluePlanetRouteSchematic({
           opacity="0.55"
         />
 
-        <rect x="28" y="610" width="38" height="16" rx="4" className="svg-ponr-badge" />
-        <text x="47" y="621" fontSize="8.5" textAnchor="middle" className="svg-ponr-text">
-          PONR
+        <rect x="28" y="610" width="46" height="16" rx="4" className="svg-ponr-badge" />
+        <text x="51" y="621" fontSize="8.5" textAnchor="middle" className="svg-ponr-text">
+          CUTOFF
         </text>
-        <text x="73" y="622" fontSize="10.2" className="svg-subtitle">
+        <text x="81" y="622" fontSize="10.2" className="svg-subtitle">
           One-Time Dungeon
         </text>
 

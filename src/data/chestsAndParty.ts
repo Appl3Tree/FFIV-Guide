@@ -794,7 +794,7 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
     status: 'final-five',
     introTip: 'Dedicated back-row White Mage and archer. Use Aim for 100%-accurate bow shots and Pray for free healing attempts.',
     joinLeaveTimeline:
-      'Rosa joins at Lv. 10 in Kaipo after you use the Sand Ruby (Stop 6) — reported to start with Teleport in Pixel Remaster, though some guides omit it at join — and leaves during the defense of Fabul (Stop 8). She rejoins permanently on Tower of Zot 6F (Stop 15), with Teleport guaranteed by then.',
+      'Rosa joins at Lv. 10 in Kaipo after you use the Sand Ruby (Stop 6) without Teleport in Pixel Remaster, and leaves during the defense of Fabul (Stop 8). She rejoins permanently on Tower of Zot 6F (Stop 15), with Teleport ready by then.',
     gearStripNote:
       'Pixel Remaster: Automatically returns equipped gear when she leaves — just remember to re-equip her right after rescuing her in Tower of Zot before walking south. Older 2D/GBA/PSP/3D: Unequip her before volunteering to the King of Fabul.',
     signatureCommands: ['White Magic', 'Aim', 'Pray'],

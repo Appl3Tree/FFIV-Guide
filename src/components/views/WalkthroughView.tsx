@@ -71,7 +71,7 @@ const REALM_LABELS: Record<
   overworld: { safeLabel: 'Overworld', spoilerLabel: 'Overworld', className: 'realm-overworld' },
   'zot-babel': {
     safeLabel: 'One-Time Tower',
-    spoilerLabel: 'Zot / Babel PONR',
+    spoilerLabel: 'Zot / Babel One-Time Cutoff',
     className: 'realm-zot-babel',
   },
   underworld: {
@@ -341,7 +341,7 @@ export function WalkthroughView({
               Chronological 100% Walkthrough
             </h1>
             <p className="text-xs text-violet-100 sm:text-sm">
-              24 verified stops · {TOTAL_CHESTS} chests ({TOTAL_MISSABLE_CHESTS} missable) · {TOTAL_HIDDEN_ITEMS} hidden items · live PONR gates, boss cards, and lazy-loaded area dossiers.
+              24 verified stops · {TOTAL_CHESTS} chests ({TOTAL_MISSABLE_CHESTS} missable) · {TOTAL_HIDDEN_ITEMS} hidden items · live One-Time Cutoff gates, boss cards, and area details.
             </p>
           </div>
 
@@ -442,7 +442,7 @@ export function WalkthroughView({
                     )}
                     <span className="min-w-0 break-words">
                       {nextOpenGate.gate.isPermanentPonr
-                        ? 'Next PONR Cutoff Gate'
+                        ? 'Next Point of No Return'
                         : 'Next Preparation Gate'}{' '}
                       · {nextOpenGate.remaining} Remaining
                     </span>
@@ -578,7 +578,7 @@ export function WalkthroughView({
                   className={`ff4-btn px-2.5 py-1 text-xs ${ponrOnly ? 'ff4-btn-danger' : ''}`}
                 >
                   <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>PONR / Missables</span>
+                  <span>One-Time Cutoffs / Missables</span>
                 </button>
               </div>
             </div>
@@ -914,7 +914,7 @@ export function WalkthroughView({
                         <div className="space-y-2 p-3">
                           {bestiaryLoading && !bestiaryByNo ? (
                             <p className="py-3 text-center font-mono text-xs text-ink-muted">
-                              Loading Bestiary dossiers…
+                              Loading Bestiary details…
                             </p>
                           ) : (
                             normalizedBestiaryNos.map((no) => {

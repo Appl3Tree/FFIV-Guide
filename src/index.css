@@ -103,16 +103,11 @@
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
     -webkit-font-smoothing: antialiased;
-    background-image:
-      radial-gradient(circle at 12% 0%, rgba(49, 34, 102, 0.1), transparent 46%),
-      radial-gradient(circle at 88% 8%, rgba(154, 110, 23, 0.12), transparent 36%);
+    background-image: radial-gradient(circle at 50% 0%, rgba(49, 34, 102, 0.06), transparent 55%);
   }
 
   .dark body {
-    background-image:
-      radial-gradient(circle at 14% 0%, rgba(91, 59, 189, 0.34), transparent 46%),
-      radial-gradient(circle at 86% 8%, rgba(244, 63, 94, 0.14), transparent 32%),
-      radial-gradient(circle at 50% 100%, rgba(43, 30, 92, 0.45), transparent 55%);
+    background-image: radial-gradient(circle at 50% 0%, rgba(124, 92, 224, 0.09), transparent 56%);
   }
 
   body.ff4-scroll-locked {
@@ -142,28 +137,38 @@
 @layer components {
   /* Twin-Moon Baron & Lunar Crystal Observatory Command Window */
   .ff4-window {
-    background: linear-gradient(180deg, var(--bg-window-top) 0%, var(--bg-window-bottom) 100%);
-    border: 2px solid var(--border-outer);
-    box-shadow:
-      inset 0 0 0 2px var(--border-inner),
-      var(--window-shadow);
+    background-color: var(--bg-window-top);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 4px 16px -8px rgba(15, 11, 40, 0.16);
     border-radius: 0.5rem;
     color: var(--ink-primary);
+  }
+
+  .dark .ff4-window {
+    box-shadow: 0 8px 24px -12px rgba(4, 3, 14, 0.55);
+  }
+
+  .ff4-window-hero {
+    border-color: rgba(154, 110, 23, 0.55);
+  }
+
+  .dark .ff4-window-hero {
+    border-color: rgba(226, 198, 117, 0.55);
   }
 
   .ff4-window-header {
     background: linear-gradient(180deg, var(--bg-header-top) 0%, var(--bg-header-bottom) 100%);
     color: var(--ink-on-baron);
-    border-bottom: 2px solid var(--border-inner);
-    border-top-left-radius: 0.35rem;
-    border-top-right-radius: 0.35rem;
+    border-bottom: 1px solid var(--border-subtle);
+    border-top-left-radius: 0.45rem;
+    border-top-right-radius: 0.45rem;
   }
 
   .ff4-baron-bar {
     background: linear-gradient(180deg, #2b1e5c 0%, #19123a 100%);
     color: #f4f2ff;
-    border-bottom: 2px solid #e2c675;
-    box-shadow: 0 6px 24px -8px rgba(8, 5, 22, 0.85);
+    border-bottom: 1px solid rgba(226, 198, 117, 0.45);
+    box-shadow: 0 4px 16px -8px rgba(8, 5, 22, 0.7);
   }
 
   .ff4-panel {
@@ -437,46 +442,46 @@
   }
 
   .ff4-progress::-webkit-progress-value {
-    background: linear-gradient(90deg, #7c3aed 0%, #c4b5fd 100%);
+    background-color: #7c3aed;
     border-radius: 9999px;
     transition: width 220ms ease;
   }
 
   .ff4-progress::-moz-progress-bar {
-    background: linear-gradient(90deg, #7c3aed 0%, #c4b5fd 100%);
+    background-color: #7c3aed;
     border-radius: 9999px;
   }
 
   .ff4-progress-lunar::-webkit-progress-value {
-    background: linear-gradient(90deg, #8b5cf6 0%, #e2c675 100%);
+    background-color: #8b5cf6;
   }
 
   .ff4-progress-lunar::-moz-progress-bar {
-    background: linear-gradient(90deg, #8b5cf6 0%, #e2c675 100%);
+    background-color: #8b5cf6;
   }
 
   .ff4-progress-paladin::-webkit-progress-value {
-    background: linear-gradient(90deg, #b4831f 0%, #f5df98 100%);
+    background-color: #c59633;
   }
 
   .ff4-progress-paladin::-moz-progress-bar {
-    background: linear-gradient(90deg, #b4831f 0%, #f5df98 100%);
+    background-color: #c59633;
   }
 
   .ff4-progress-emerald::-webkit-progress-value {
-    background: linear-gradient(90deg, #059669 0%, #34d399 100%);
+    background-color: #10b981;
   }
 
   .ff4-progress-emerald::-moz-progress-bar {
-    background: linear-gradient(90deg, #059669 0%, #34d399 100%);
+    background-color: #10b981;
   }
 
   .ff4-progress-crimson::-webkit-progress-value {
-    background: linear-gradient(90deg, #be123c 0%, #fb7185 100%);
+    background-color: #e11d48;
   }
 
   .ff4-progress-crimson::-moz-progress-bar {
-    background: linear-gradient(90deg, #be123c 0%, #fb7185 100%);
+    background-color: #e11d48;
   }
 
   .ff4-progress-header {
@@ -493,12 +498,12 @@
     display: inline-flex;
     align-items: center;
     gap: 0.3rem;
-    padding: 0.16rem 0.55rem;
+    padding: 0.18rem 0.58rem;
     border-radius: 9999px;
     font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.3;
-    border: 1px solid currentColor;
+    border: none;
   }
 
   .realm-overworld {
@@ -565,121 +570,125 @@
   .recovery-missable {
     color: #9f1239;
     background-color: #ffe4e6;
-    border-color: #e11d48;
   }
 
   .dark .recovery-missable {
     color: #fda4af;
-    background-color: rgba(225, 29, 72, 0.25);
-    border-color: rgba(251, 113, 133, 0.65);
+    background-color: rgba(225, 29, 72, 0.22);
   }
 
   .recovery-pre-moon {
     color: #7c4a03;
     background-color: #fef3c7;
-    border-color: #d97706;
   }
 
   .dark .recovery-pre-moon {
     color: #fde68a;
-    background-color: rgba(217, 119, 6, 0.24);
-    border-color: rgba(251, 191, 36, 0.62);
+    background-color: rgba(217, 119, 6, 0.2);
   }
 
   .recovery-revisitable {
     color: #065f46;
     background-color: #d1fae5;
-    border-color: #059669;
   }
 
   .dark .recovery-revisitable {
     color: #6ee7b7;
-    background-color: rgba(16, 185, 129, 0.22);
-    border-color: rgba(52, 211, 153, 0.58);
+    background-color: rgba(16, 185, 129, 0.18);
   }
 
   .recovery-3d-psp {
     color: #5b21b6;
     background-color: #ede9fe;
-    border-color: #7c3aed;
   }
 
   .dark .recovery-3d-psp {
     color: #d8b4fe;
-    background-color: rgba(139, 92, 246, 0.24);
-    border-color: rgba(216, 180, 254, 0.58);
+    background-color: rgba(139, 92, 246, 0.2);
   }
 
   /* Gate & Warning Shells */
   .ff4-gate-pending {
-    border: 2px solid #b45309;
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid #b45309;
     background-color: #fffbeb;
     color: #1a1533;
   }
 
   .dark .ff4-gate-pending {
-    border-color: #e2c675;
-    background-color: rgba(120, 53, 15, 0.28);
+    border-color: var(--border-subtle);
+    border-left-color: #e2c675;
+    background-color: rgba(120, 53, 15, 0.2);
     color: #f4f2ff;
   }
 
   .ff4-gate-ponr {
-    border: 2px solid #be123c;
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid #be123c;
     background-color: #fff1f2;
     color: #1a1533;
   }
 
   .dark .ff4-gate-ponr {
-    border-color: #fb7185;
-    background-color: rgba(136, 19, 55, 0.34);
+    border-color: var(--border-subtle);
+    border-left-color: #fb7185;
+    background-color: rgba(136, 19, 55, 0.24);
     color: #f4f2ff;
   }
 
   .ff4-gate-safe {
-    border: 2px solid #059669;
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid #059669;
     background-color: #ecfdf5;
     color: #1a1533;
   }
 
   .dark .ff4-gate-safe {
-    border-color: #34d399;
-    background-color: rgba(6, 78, 59, 0.34);
+    border-color: var(--border-subtle);
+    border-left-color: #34d399;
+    background-color: rgba(6, 78, 59, 0.22);
     color: #f4f2ff;
   }
 
   .ff4-ponr-banner {
-    border: 2px solid #be123c;
-    background: linear-gradient(90deg, #ffe4e6 0%, #fff1f2 100%);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid #be123c;
+    background-color: #fff1f2;
     color: #4c0519;
   }
 
   .dark .ff4-ponr-banner {
-    border-color: #fb7185;
-    background: linear-gradient(90deg, rgba(136, 19, 55, 0.48) 0%, rgba(127, 29, 29, 0.32) 100%);
+    border-color: var(--border-subtle);
+    border-left-color: #fb7185;
+    background-color: rgba(136, 19, 55, 0.28);
     color: #ffe4e6;
   }
 
   .ff4-lunar-banner {
-    border: 1.5px solid #5b21b6;
-    background-color: #ede9fe;
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid #5b21b6;
+    background-color: #f3effc;
     color: #1e1344;
   }
 
   .dark .ff4-lunar-banner {
-    border-color: rgba(226, 198, 117, 0.65);
-    background-color: rgba(43, 30, 92, 0.42);
+    border-color: var(--border-subtle);
+    border-left-color: #e2c675;
+    background-color: rgba(43, 30, 92, 0.3);
     color: #f4f2ff;
   }
 
   /* Boss quick card accent */
   .ff4-boss-card {
-    border: 1.5px solid #312266;
-    background: linear-gradient(180deg, #faf8ff 0%, #ede8fb 100%);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid #312266;
+    background-color: var(--bg-panel-muted);
   }
 
   .dark .ff4-boss-card {
-    border-color: rgba(226, 198, 117, 0.52);
-    background: linear-gradient(180deg, rgba(43, 30, 92, 0.46) 0%, rgba(14, 11, 34, 0.85) 100%);
+    border-color: var(--border-subtle);
+    border-left-color: #e2c675;
+    background-color: rgba(23, 19, 54, 0.85);
   }
 
   /* Collapsible <details> styling */

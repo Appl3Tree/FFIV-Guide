@@ -57,7 +57,7 @@ const REALM_ORDER: readonly {
   },
   {
     tag: 'zot-babel',
-    safeLabel: 'One-Time Towers (4 PONRs)',
+    safeLabel: 'One-Time Towers (4 Cutoffs)',
     spoilerLabel: 'Zot, Tower & Giant of Babel',
     pillClass: 'realm-zot-babel',
     progressClass: 'ff4-progress-crimson',
@@ -246,8 +246,8 @@ export function LunarHubView({
       value: metrics.stepsDone,
       max: orderedSteps.length,
       note: spoilerSafe
-        ? '24 verified stops across all 3 realms with live PONR gates and boss quick-cards.'
-        : '24 verified stops across Blue Planet, Underworld & Red Moon with live PONR gates and boss quick-cards.',
+        ? '24 verified stops across all 3 realms with live One-Time Cutoff gates and boss quick-cards.'
+        : '24 verified stops across Blue Planet, Underworld & Red Moon with live One-Time Cutoff gates and boss quick-cards.',
     },
     {
       view: 'chests' as const,
@@ -299,7 +299,7 @@ export function LunarHubView({
   return (
     <div className="space-y-6">
       {/* Hero Twin-Moon Baron & Lunar Crystal Observatory */}
-      <section className="ff4-window overflow-hidden">
+      <section className="ff4-window ff4-window-hero overflow-hidden">
         <div className="ff4-window-header px-3.5 py-5 sm:px-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-start gap-3.5">
@@ -372,7 +372,7 @@ export function LunarHubView({
                   />
                   {nextGate ? (
                     <span className="ml-2 font-mono text-amber-200">
-                      · {nextGate.isPermanentPonr ? 'Next PONR Gate' : 'Next Gate'}:{' '}
+                      · {nextGate.isPermanentPonr ? 'Next One-Time Cutoff' : 'Next Gate'}:{' '}
                       {nextGate.remaining} remaining
                     </span>
                   ) : (
@@ -504,7 +504,7 @@ export function LunarHubView({
               Choose Your Completion Playstyle
             </h2>
             <p className="text-xs text-ink-muted">
-              Scopes live PONR cutoff gates and dashboard progress without hiding permanent missable warnings.
+              Scopes live One-Time Cutoff gates and dashboard progress without hiding permanent missable warnings.
             </p>
           </div>
         </div>

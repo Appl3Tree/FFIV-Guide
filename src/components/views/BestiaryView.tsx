@@ -330,29 +330,32 @@ export function BestiaryView({
             aria-label="Bestiary completion"
           />
 
-          {/* Patch v1.0.2 EXP & Global Persistence Banner */}
+          {/* EXP & Global Save Banner */}
           <div className="ff4-lunar-banner flex items-start gap-2.5 rounded-lg p-3 text-xs">
             <Info
               className="mt-0.5 h-4 w-4 shrink-0 text-indigo-800 dark:text-amber-200"
               aria-hidden="true"
             />
             <p className="leading-relaxed text-ink-secondary">
-              <strong className="text-ink">Patch v1.0.2 EXP &amp; Global Save Note:</strong> Patch
-              v1.0.2+ (all current Steam / PS4 / Switch / Xbox / Mobile builds) scales enemy EXP by{' '}
-              <span className="font-mono font-bold text-ink">~0.70×</span> vs. launch v1.0.0 tables
-              (e.g., Goblin <span className="font-mono">28 → 20</span>, Trap Door{' '}
-              <span className="font-mono">30,000 → 21,000</span>, Flan Princess{' '}
-              <span className="font-mono">10,000 → 7,000</span>). The PR Bestiary saves{' '}
-              <strong className="text-ink">globally across save slots</strong>; defeating{' '}
+              <strong className="text-ink">EXP &amp; Global Save Note:</strong> Current Pixel
+              Remaster builds on all platforms award about{' '}
+              <span className="font-mono font-bold text-ink">30% less EXP</span> than the original
+              2021 launch release (for example, Goblin gives{' '}
+              <span className="font-mono">20</span> instead of <span className="font-mono">28</span>,
+              Trap Door gives <span className="font-mono">21,000</span> instead of{' '}
+              <span className="font-mono">30,000</span>, and Flan Princess gives{' '}
+              <span className="font-mono">7,000</span> instead of{' '}
+              <span className="font-mono">10,000</span>). Your Pixel Remaster Bestiary saves{' '}
+              <strong className="text-ink">across all save slots</strong>. Defeating{' '}
               {spoilerSafe ? 'the final lunar sovereign' : 'Zeromus'} logs both{' '}
-              <span className="font-mono">#196</span> &amp;{' '}
+              <span className="font-mono">#196</span> and{' '}
               <span className="font-mono">#197</span>, and{' '}
-              <strong className="text-ink">Field Research- Professional</strong> pops upon returning
-              to the Title Screen after credits.
+              <strong className="text-ink">Field Research- Professional</strong> unlocks when you
+              return to the Title Screen after the credits.
             </p>
           </div>
 
-          {/* PR Slot-3 ~1.01% 4 Secret Rare-Drop Summons + Pink Tail Siren Farming Guide Card */}
+          {/* Pixel Remaster ~1.01% 4 Secret Rare-Drop Summons + Pink Tail Siren Farming Guide Card */}
           <section
             aria-label="Pixel Remaster Rare Summon and Pink Tail Siren Farming Guide"
             className="ff4-panel-muted space-y-2.5 p-3.5 text-xs"
@@ -361,7 +364,7 @@ export function BestiaryView({
               <h2 className="flex items-center gap-1.5 font-display text-sm font-bold text-ink">
                 <Sparkles className="h-4 w-4 text-paladin" aria-hidden="true" />
                 <span>
-                  PR Slot-3 (~1.01%) Farming Guide: 4 Secret Rare-Drop Summons &amp; Pink Tail
+                  Rare Drop Farming Guide (~1.01%): 4 Secret Summons &amp; Pink Tail
                 </span>
               </h2>
               <span className="rounded bg-amber-300 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-950">
@@ -369,9 +372,10 @@ export function BestiaryView({
               </span>
             </div>
             <p className="leading-relaxed text-ink-secondary">
-              PR promoted all <strong className="text-ink">4 Secret Rare-Drop Summons</strong> and{' '}
-              <strong className="text-ink">Pink Tail</strong> from Slot 4 (0.09%) to{' '}
-              <strong className="text-ink">Slot 3 (~1.01% per kill; ~4.95% per 5-Flan pack)</strong>.
+              Pixel Remaster raised the drop odds for all{' '}
+              <strong className="text-ink">4 Secret Rare-Drop Summons</strong> and{' '}
+              <strong className="text-ink">Pink Tail</strong> from 0.09% up to{' '}
+              <strong className="text-ink">about 1.01% per kill (~4.95% per 5-Flan battle)</strong>.
               Stock 30+ <strong className="text-ink">Sirens</strong> at Hummingway Home on the Moon:
             </p>
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">

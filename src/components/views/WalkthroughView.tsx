@@ -59,6 +59,7 @@ interface WalkthroughViewProps {
   focusedStepId: string | null;
   onToggleKeepAwake: () => void;
   onChangeFocusedStepId: (stepId: string) => void;
+  onChangePlatform: (platform: GuidePlatform) => void;
   onToggleChecked: (id: string, value?: boolean) => void;
   onToggleFocusMode: () => void;
   onNavigate: (view: ActiveView, targetId?: string) => void;
@@ -121,6 +122,7 @@ export function WalkthroughView({
   focusedStepId,
   onToggleKeepAwake,
   onChangeFocusedStepId,
+  onChangePlatform,
   onToggleChecked,
   onToggleFocusMode,
   onNavigate,
@@ -354,11 +356,35 @@ export function WalkthroughView({
               Chronological 100% Walkthrough
             </h1>
             <p className="text-xs text-violet-100 sm:text-sm">
-              24 verified stops · {TOTAL_CHESTS} chests ({TOTAL_MISSABLE_CHESTS} missable) · {TOTAL_HIDDEN_ITEMS} hidden items · live One-Time Cutoff gates, boss cards, and area details.
+              Follow the Pixel Remaster route for all {TOTAL_CHESTS} chests ({TOTAL_MISSABLE_CHESTS} missable) and {TOTAL_HIDDEN_ITEMS} hidden items. Choose your edition to see its extra steps.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <div
+              className="flex flex-wrap items-center gap-1"
+              role="group"
+              aria-label="Game edition"
+            >
+              {(
+                [
+                  ['pixel-remaster', 'Pixel Remaster'],
+                  ['3d-remake', '3D Remake'],
+                  ['psp-complete', 'PSP Complete'],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={platform === key}
+                  onClick={() => onChangePlatform(key)}
+                  className={`ff4-rail-btn text-xs ${platform === key ? 'ff4-rail-btn-active' : ''}`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
             <button
               type="button"
               onClick={() => {
@@ -612,6 +638,8 @@ export function WalkthroughView({
           {visibleSteps.map((step) => {
             const stepDone = Boolean(checked[step.checkId]);
             const realm = REALM_LABELS[step.realmTag];
+            const editionDirections =
+              platform === 'pixel-remaster' ? undefined : step.editionDirections?.[platform];
 
             const linkedChestLocs = (step.linkedChestLocationIds ?? [])
               .map((id) => CHEST_LOCATION_BY_ID[id])
@@ -685,7 +713,7 @@ export function WalkthroughView({
                           <strong className="text-white">
                             {step.cumulativeChests}/{TOTAL_CHESTS}
                           </strong>{' '}
-                          ch
+                          chests
                           {step.chestDelta > 0 && ` (+${step.chestDelta})`}
                         </span>
                         <span>·</span>
@@ -693,12 +721,12 @@ export function WalkthroughView({
                           <strong className="text-white">
                             {step.cumulativeHiddenItems}/{TOTAL_HIDDEN_ITEMS}
                           </strong>{' '}
-                          hid
+                          hidden items
                           {step.hiddenItemDelta > 0 && ` (+${step.hiddenItemDelta})`}
                         </span>
                         {step.missableChestCount > 0 && (
                           <span className="rounded bg-amber-300 px-1.5 py-0.5 text-[10px] font-bold text-slate-950">
-                            {step.missableChestCount}m ch
+                            {step.missableChestCount} missable chests
                           </span>
                         )}
                       </div>
@@ -729,9 +757,9 @@ export function WalkthroughView({
                           ONE-TIME DUNGEON — PERMANENT POINT OF NO RETURN
                         </p>
                         <p className="mt-0.5 leading-relaxed">
-                          This dungeon seals or collapses permanently once cleared. Confirm all{' '}
-                          <strong>{step.missableChestCount} missable chests</strong> and every local
-                          Bestiary entry before triggering the final boss or exit cutscene.
+                          You can only enter this dungeon once. Check off the{' '}
+                          <strong>{step.missableChestCount} missable chests</strong> and the Bestiary
+                          entries in the warning below before you go too far to turn back.
                         </p>
                       </div>
                     </div>
@@ -753,6 +781,19 @@ export function WalkthroughView({
                   {/* Summary */}
                   <p className="text-sm leading-relaxed text-ink-secondary">{step.summary}</p>
 
+                  {editionDirections && (
+                    <div className="recovery-3d-psp space-y-2 rounded-lg border-2 p-3.5">
+                      <h3 className="font-display text-xs font-bold uppercase tracking-wider text-ink">
+                        {platform === '3d-remake' ? '3D Remake Only' : 'PSP Complete Collection Only'}
+                      </h3>
+                      <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-secondary">
+                        {editionDirections.map((line) => (
+                          <li key={line}>{renderDirectionLine(line)}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
                   {/* Numbered Route Directions */}
                   <div className="ff4-panel p-3.5">
                     <h3 className="font-display text-xs font-bold uppercase tracking-wider text-lunar">
@@ -765,7 +806,7 @@ export function WalkthroughView({
                     </ol>
                   </div>
 
-                  {/* Live Pre-Cutoff / PONR Gate */}
+                  {/* Cutoff Checklist */}
                   {step.gate && (
                     <div id={`gate-${step.gate.id}`} className="scroll-mt-24 space-y-2">
                       {gateBlockMessage &&
@@ -821,7 +862,7 @@ export function WalkthroughView({
                   {step.bossCards && step.bossCards.length > 0 && (
                     <div className="space-y-2.5">
                       <h3 className="font-display text-xs font-bold uppercase tracking-wider text-lunar">
-                        Boss Quick-Cards
+                        Boss Fight Tips
                       </h3>
                       <div className="grid gap-3 lg:grid-cols-2">
                         {step.bossCards.map((boss) => (
@@ -829,7 +870,11 @@ export function WalkthroughView({
                             key={boss.id}
                             boss={boss}
                             spoilerSafe={spoilerSafe}
-                            onJumpToBestiary={(no) => onNavigate('bestiary', no)}
+                            onJumpToBestiary={
+                              boss.id === 'boss-elemental-lords-rematch'
+                                ? undefined
+                                : (no) => onNavigate('bestiary', no)
+                            }
                           />
                         ))}
                       </div>
@@ -844,7 +889,7 @@ export function WalkthroughView({
                     />
                   )}
 
-                  {/* Zero-Redirect Inline Collapsible Walkthrough Dossiers */}
+                  {/* Local Checklists */}
                   <div className="grid gap-2.5 md:grid-cols-2">
                     {linkedChestLocs.length > 0 && (
                       <details className="ff4-details">
@@ -852,11 +897,11 @@ export function WalkthroughView({
                           <span className="flex items-center gap-2">
                             <Package className="h-4 w-4 text-lunar" aria-hidden="true" />
                             <span>
-                              Chest &amp; Hidden Sweeps (
+                              Chests &amp; Hidden Items (
                               {linkedChestLocs.filter((c) => Boolean(checked[c.id])).length}/
                               {linkedChestLocs.length} ·{' '}
-                              {linkedChestLocs.reduce((acc, c) => acc + c.chestCount, 0)} ch /{' '}
-                              {linkedChestLocs.reduce((acc, c) => acc + c.hiddenItemCount, 0)} hid)
+                              {linkedChestLocs.reduce((acc, c) => acc + c.chestCount, 0)} chests /{' '}
+                              {linkedChestLocs.reduce((acc, c) => acc + c.hiddenItemCount, 0)} hidden)
                             </span>
                           </span>
                           <ChevronDown
@@ -867,10 +912,10 @@ export function WalkthroughView({
                         <div className="space-y-2 p-3">
                           {linkedChestLocs.map((loc) => {
                             const tagParts: string[] = [];
-                            if (loc.chestCount > 0) tagParts.push(`${loc.chestCount} ch`);
-                            if (loc.hiddenItemCount > 0) tagParts.push(`${loc.hiddenItemCount} hid`);
+                            if (loc.chestCount > 0) tagParts.push(`${loc.chestCount} chests`);
+                            if (loc.hiddenItemCount > 0) tagParts.push(`${loc.hiddenItemCount} hidden`);
                             if (loc.missableChestCount > 0) {
-                              tagParts.push(`${loc.missableChestCount}m ch`);
+                              tagParts.push(`${loc.missableChestCount} missable`);
                             }
                             return (
                               <CheckBoxRow
@@ -888,12 +933,18 @@ export function WalkthroughView({
                                 )}
                                 badge={<RecoveryBadge status={loc.recovery} compact />}
                                 subtitle={
-                                  <>
+                                  <span className="mt-0.5 block space-y-1.5">
                                     <span className="block text-ink-secondary">
                                       <strong>Notable:</strong> {loc.notableLoot.join(', ')}
                                     </span>
-                                    <span className="block">{loc.notes}</span>
-                                  </>
+                                    <button
+                                      type="button"
+                                      className="ff4-btn px-2 py-0.5 text-[11px]"
+                                      onClick={() => onNavigate('chests', loc.id)}
+                                    >
+                                      Area Details
+                                    </button>
+                                  </span>
                                 }
                               />
                             );
@@ -993,7 +1044,7 @@ export function WalkthroughView({
                                       {full.isRare && (
                                         <span className="ff4-pill recovery-pre-moon">
                                           <Flame className="h-3 w-3" aria-hidden="true" />
-                                          <span>Rare{full.rareRate ? ` · ${full.rareRate}` : ''}</span>
+                                          <span>Rare</span>
                                         </span>
                                       )}
                                     </span>
@@ -1025,15 +1076,13 @@ export function WalkthroughView({
                                           {full.statusImmunities}
                                         </span>
                                       </span>
-                                      {full.drops.length > 0 && (
-                                        <span className="block text-ink-secondary">
-                                          <strong className="text-ink">Drops / Steals:</strong>{' '}
-                                          {full.drops
-                                            .map((d) => `${d.item} (${d.kind})`)
-                                            .join(', ')}
-                                        </span>
-                                      )}
-                                      <span className="block text-ink-muted">{full.notes}</span>
+                                      <button
+                                        type="button"
+                                        className="ff4-btn px-2 py-0.5 text-[11px]"
+                                        onClick={() => onNavigate('bestiary', full.no)}
+                                      >
+                                        Bestiary Details
+                                      </button>
                                     </span>
                                   }
                                 />
@@ -1050,7 +1099,10 @@ export function WalkthroughView({
                           <span className="flex items-center gap-2">
                             <Sparkles className="h-4 w-4 text-lunar" aria-hidden="true" />
                             <span>
-                              Spells &amp; Summons Unlocked (
+                              {linkedSpells.some((spell) => spell.school === 'summon')
+                                ? 'Summons'
+                                : 'Spells'}{' '}
+                              (
                               {linkedSpells.filter((s) => Boolean(checked[s.id])).length}/
                               {linkedSpells.length})
                             </span>
@@ -1083,7 +1135,7 @@ export function WalkthroughView({
                                   </span>
                                 ) : undefined
                               }
-                              subtitle={`${spell.source} — ${spell.effect}`}
+                              subtitle={spell.effect}
                             />
                           ))}
                         </div>
@@ -1096,7 +1148,7 @@ export function WalkthroughView({
                           <span className="flex items-center gap-2">
                             <Users className="h-4 w-4 text-lunar" aria-hidden="true" />
                             <span>
-                              Party Dossiers (
+                              Party Members (
                               {linkedParty.filter((p) => Boolean(checked[p.checkId])).length}/
                               {linkedParty.length})
                             </span>
@@ -1114,20 +1166,19 @@ export function WalkthroughView({
                               checked={Boolean(checked[member.checkId])}
                               onToggle={() => onToggleChecked(member.checkId)}
                               compact
-                              monoTag={member.jobTitle}
+                              monoTag={
+                                member.id === 'party-cecil' && step.order < 10
+                                  ? 'Dark Knight'
+                                  : member.jobTitle
+                              }
                               label={
                                 <SpoilerText
                                   safeText={member.name}
-                                  spoilerText={member.spoilerName}
+                                  spoilerText={member.id === 'party-fusoya' ? member.spoilerName : undefined}
                                   spoilerSafe={spoilerSafe}
                                 />
                               }
-                              subtitle={
-                                <>
-                                  <span className="block">{member.joinLeaveTimeline}</span>
-                                  <span className="block text-ink-muted">{member.gearStripNote}</span>
-                                </>
-                              }
+                              subtitle={member.introTip}
                             />
                           ))}
                         </div>
@@ -1176,20 +1227,6 @@ export function WalkthroughView({
                       </details>
                     )}
                   </div>
-
-                  {/* Edition Delta Note */}
-                  {step.editionNote && (
-                    <div
-                      className={`rounded-md p-3 text-xs ${
-                        platform !== 'pixel-remaster'
-                          ? 'recovery-3d-psp border-2'
-                          : 'ff4-panel-muted'
-                      }`}
-                    >
-                      <strong className="text-ink">3D Remake / PSP Complete Note:</strong>{' '}
-                      <span className="text-ink-secondary">{step.editionNote}</span>
-                    </div>
-                  )}
 
                   {/* Focus Mode Primary Complete & Advance Bar */}
                   {focusMode && (

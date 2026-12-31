@@ -64,7 +64,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'None',
     [d('Potion'), d('Tent'), d('Goblin'), d('Hourglass'), s('Potion')],
-    'Drops Goblin secret summon (PR Slot 3 ~1.01%). Use Siren on Baron Overworld for guaranteed Goblin x6 packs. Launch v1.0.0 EXP: 28.',
+    'Goblin can drop an item that teaches Rydia the Goblin summon (about 1.01% per kill in Pixel Remaster). Use Siren near Baron to call six Goblins. At launch it gave 28 EXP.',
   ],
   [
     '002',
@@ -78,7 +78,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'None',
     [d('Phoenix Down'), d('Gold Needle'), d('Cockatrice'), s('Phoenix Down')],
-    'Drops Cockatrice secret summon (PR Slot 3 ~1.01%).',
+    'Can drop the Cockatrice summon item (about 1.01% per kill in Pixel Remaster).',
   ],
   [
     '003',
@@ -148,7 +148,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'None',
     [d('Eye Drops'), d('Phoenix Down'), d('Alarm Clock'), d('Gold Needle')],
-    'Canonical PR name is Flying Eyes (3D Remake calls it Eyewing Moth).',
+    'Called Eyewing Moth in the 3D Remake.',
   ],
   [
     '008',
@@ -485,7 +485,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'None',
     [d('Phoenix Down'), d('Gold Needle'), d('Cockatrice')],
-    'Drops Cockatrice secret summon (PR Slot 3 ~1.01%). Use Siren near Mysidia for guaranteed Cockatrice x3 packs!',
+    'Can drop the Cockatrice summon item (about 1.01% per kill in Pixel Remaster). Use Siren near Mysidia to call three Cockatrices.',
   ],
   [
     '032',
@@ -852,7 +852,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'None',
     [d('Hi-Potion'), d('Unicorn Horn'), d('Mind Flayer'), d('Gold Hourglass')],
-    'Drops Mind Flayer secret summon (PR Slot 3 ~1.01%). Use Siren on Magnetic Cavern B1 for guaranteed Mind Flayer x2!',
+    'Can drop the Mind Flayer summon item (about 1.01% per kill in Pixel Remaster). Use Siren on Magnetic Cavern B1 to call two Mind Flayers.',
     { isRare: true, rareRate: 'Rare spawn (100% w/ Siren on Magnetic Cavern B1); Mind Flayer summon ~1.01%' },
   ],
   [
@@ -897,7 +897,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     [d('Potion'), d('Hi-Potion')],
     'Flan-type (254 DEF). NOT missable — spawns freely on the Moon later.',
   ],
-  // --- PONR #1: TOWER OF ZOT (10 STRICTLY MISSABLE ENTRIES: #061-#070) ---
+  // --- Cutoff #1: TOWER OF ZOT (10 STRICTLY MISSABLE ENTRIES: #061-#070) ---
   [
     '061',
     'Puppet',
@@ -911,7 +911,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     [d('Decoy'), s('Decoy')],
     'PERMANENTLY MISSABLE (Tower of Zot 1/10): Vanishes forever after defeating Barbariccia on 6F.',
-    { isMissable: true, missableCutoff: 'PONR #1 — Tower of Zot 6F (Barbariccia)' },
+    { isMissable: true, missableCutoff: 'Cutoff #1 — Tower of Zot 6F (Barbariccia)' },
   ],
   [
     '062',
@@ -926,7 +926,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     [d('Rod'), d('Silver Armlet'), d('Ether'), d('Dry Ether')],
     'PERMANENTLY MISSABLE (Tower of Zot 2/10): Spawns on 3F–5F only; casts Toad/Bio.',
-    { isMissable: true, missableCutoff: 'PONR #1 — Tower of Zot 6F (Barbariccia)' },
+    { isMissable: true, missableCutoff: 'Cutoff #1 — Tower of Zot 6F (Barbariccia)' },
   ],
   [
     '063',
@@ -941,7 +941,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'KO, Poison (Undead)',
     [d('Tent'), d('Cottage')],
     'PERMANENTLY MISSABLE (Tower of Zot 3/10): Undead knight on 3F–5F only.',
-    { isMissable: true, missableCutoff: 'PONR #1 — Tower of Zot 6F (Barbariccia)' },
+    { isMissable: true, missableCutoff: 'Cutoff #1 — Tower of Zot 6F (Barbariccia)' },
   ],
   [
     '064',
@@ -956,7 +956,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     [d('Tent'), d('Cottage')],
     'PERMANENTLY MISSABLE (Tower of Zot 4/10): Found across 1F–5F.',
-    { isMissable: true, missableCutoff: 'PONR #1 — Tower of Zot 6F (Barbariccia)' },
+    { isMissable: true, missableCutoff: 'Cutoff #1 — Tower of Zot 6F (Barbariccia)' },
   ],
   [
     '065',
@@ -971,7 +971,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     [d('Bell of Silence'), d('Unicorn Horn'), d('Hourglass'), d('Ether')],
     'PERMANENTLY MISSABLE (Tower of Zot 5/10): Spawns on 1F–2F and 4F; verify before reaching 5F!',
-    { isMissable: true, missableCutoff: 'PONR #1 — Tower of Zot 6F (Barbariccia)' },
+    { isMissable: true, missableCutoff: 'Cutoff #1 — Tower of Zot 6F (Barbariccia)' },
   ],
   [
     '066',
@@ -986,7 +986,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     [d('Tent'), d('Cottage')],
     'PERMANENTLY MISSABLE (Tower of Zot 6/10): Spawns on 3F–5F; uses Slap.',
-    { isMissable: true, missableCutoff: 'PONR #1 — Tower of Zot 6F (Barbariccia)' },
+    { isMissable: true, missableCutoff: 'Cutoff #1 — Tower of Zot 6F (Barbariccia)' },
   ],
   [
     '067',
@@ -1001,7 +1001,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     [d('Healing Staff'), d('Rune Armlet'), d('Rune Staff'), d('Grimoire')],
     'PERMANENTLY MISSABLE (Tower of Zot 7/10; final chance in Babel Underworld): Summons Puppet/Evil Doll.',
-    { isMissable: true, missableCutoff: 'PONR #1 — Tower of Zot (last chance: PONR #2 Babel Underworld)' },
+    { isMissable: true, missableCutoff: 'Cutoff #1 — Tower of Zot (last chance: Cutoff #2 Babel Underworld)' },
   ],
   [
     '068',
@@ -1016,7 +1016,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     [d('Ice Arrow'), d('Antarctic Wind'), d('Arctic Wind'), d('White Fang')],
     'PERMANENTLY MISSABLE (Tower of Zot 8/10): Absorbs Ice; weak to Fire Sword / Fira.',
-    { isMissable: true, missableCutoff: 'PONR #1 — Tower of Zot 6F (Barbariccia)' },
+    { isMissable: true, missableCutoff: 'Cutoff #1 — Tower of Zot 6F (Barbariccia)' },
   ],
   [
     '069',
@@ -1031,7 +1031,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     [d('Ice Arrow'), d('Antarctic Wind'), d('Arctic Wind'), d('White Fang')],
     'PERMANENTLY MISSABLE (Tower of Zot 9/10): Absorbs Ice; uses Blizzard/Frost.',
-    { isMissable: true, missableCutoff: 'PONR #1 — Tower of Zot 6F (Barbariccia)' },
+    { isMissable: true, missableCutoff: 'Cutoff #1 — Tower of Zot 6F (Barbariccia)' },
   ],
   [
     '070',
@@ -1046,7 +1046,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     [d('Mythril Shield'), d('Mythril Hammer'), d('Hi-Potion'), d('X-Potion')],
     'PERMANENTLY MISSABLE (Tower of Zot 10/10): ONLY spawns on 1F–2F! Do not leave 2F without logging Hell Turtle.',
-    { isMissable: true, missableCutoff: 'PONR #1 — Tower of Zot 6F (1F–2F only!)' },
+    { isMissable: true, missableCutoff: 'Cutoff #1 — Tower of Zot 6F (1F–2F only!)' },
   ],
   // --- EBLAN & UNDERWORLD ---
   [
@@ -1061,7 +1061,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'None',
     [d('Phoenix Down'), d('Gold Needle'), d('Cockatrice')],
-    'Drops Cockatrice secret summon (PR Slot 3 ~1.01%).',
+    'Can drop the Cockatrice summon item (about 1.01% per kill in Pixel Remaster).',
   ],
   [
     '072',
@@ -1243,7 +1243,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'None',
     [],
-    'Wait for it to hatch on the Three-Tile Peninsula to spawn #103 Green Dragon or #124 Yellow Dragon (logs both Mystery Egg and hatched dragon in PR!).',
+    'Let it hatch on the Three-Tile Peninsula to meet #103 Green Dragon or #124 Yellow Dragon. Pixel Remaster logs both Mystery Egg and the dragon for the Bestiary.',
     { isRare: true, rareRate: 'Hatches into Green/Yellow Dragon on Three-Tile Peninsula' },
   ],
   [
@@ -1274,7 +1274,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     [d('Potion'), d('Hi-Potion')],
     'Flan-type (254 DEF). NOT missable — spawns on the Moon later.',
   ],
-  // --- PONR #2: TOWER OF BABEL UNDERWORLD (5 RANDOM MISSABLES: #087, #088, #090, #093, #101) ---
+  // --- Cutoff #2: TOWER OF BABEL UNDERWORLD (5 RANDOM MISSABLES: #087, #088, #090, #093, #101) ---
   [
     '087',
     'Naga',
@@ -1288,7 +1288,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     [d('Antidote'), d('Unicorn Horn'), d('Poison Arrow')],
     'PERMANENTLY MISSABLE (Babel Underworld 1/5): ONLY appears when #101 Security Eye triggers Alert! Hit a lone Security Eye on 6F–8F or open the 4F NE Ice Shield monster chest.',
-    { isMissable: true, missableCutoff: 'PONR #2 — Tower of Babel Underworld (8F / 1F Exit)' },
+    { isMissable: true, missableCutoff: 'Cutoff #2 — Tower of Babel Underworld (8F / 1F Exit)' },
   ],
   [
     '088',
@@ -1303,7 +1303,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     [d('Decoy'), s('Decoy')],
     'PERMANENTLY MISSABLE (Babel Underworld 2/5): Spawns on 1F–2F of the first Tower of Babel climb.',
-    { isMissable: true, missableCutoff: 'PONR #2 — Tower of Babel Underworld (8F / 1F Exit)' },
+    { isMissable: true, missableCutoff: 'Cutoff #2 — Tower of Babel Underworld (8F / 1F Exit)' },
   ],
   [
     '089',
@@ -1332,7 +1332,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     [d('Fire Lance'), d('Flame Sword'), d('Flame Shield'), d('Flame Mail')],
     'PERMANENTLY MISSABLE (Babel Underworld 3/5): Absorbs Fire; weak to Icebrand/Shiva.',
-    { isMissable: true, missableCutoff: 'PONR #2 — Tower of Babel Underworld (8F / 1F Exit)' },
+    { isMissable: true, missableCutoff: 'Cutoff #2 — Tower of Babel Underworld (8F / 1F Exit)' },
   ],
   [
     '091',
@@ -1360,7 +1360,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'None',
     [d('Bomb Fragment'), d('Antarctic Wind'), d('Bomb'), d('Bomb Core')],
-    'Drops Bomb secret summon (PR Slot 3 ~1.01%)! NOT missable — farm on Western Lunar Path or Moon surface.',
+    'Can drop the Bomb summon item (about 1.01% per kill in Pixel Remaster). If you miss it here, look on the Western Lunar Path or the surface of the Moon.',
   ],
   [
     '093',
@@ -1375,7 +1375,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     [d('Fire Arrow'), d('Bomb Fragment'), d('Bomb Arm'), d('Red Fang')],
     'PERMANENTLY MISSABLE (Babel Underworld 4/5): Absorbs all three primary elements; use physicals or Bio.',
-    { isMissable: true, missableCutoff: 'PONR #2 — Tower of Babel Underworld (8F / 1F Exit)' },
+    { isMissable: true, missableCutoff: 'Cutoff #2 — Tower of Babel Underworld (8F / 1F Exit)' },
   ],
   [
     '094',
@@ -1391,7 +1391,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     [d('Medusa Arrow'), d('Gorgon Blade')],
     'Uses Stone Gaze; weak to Ice.',
   ],
-  // --- PONR #3: TOWER OF BABEL OVERWORLD & TRAP FLOORS (5 MISSABLES: #095, #096, #097, #099, #105) ---
+  // --- Cutoff #3: TOWER OF BABEL OVERWORLD & TRAP FLOORS (5 MISSABLES: #095, #096, #097, #099, #105) ---
   [
     '095',
     'Sorcerer',
@@ -1405,7 +1405,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     [d('Healing Staff'), d('Rune Staff'), d('Grimoire')],
     'PERMANENTLY MISSABLE (Babel Overworld 1/5): Can summon Mythril Golem or Green Dragon.',
-    { isMissable: true, missableCutoff: 'PONR #3 — Tower of Babel Overworld (Falcon Escape)' },
+    { isMissable: true, missableCutoff: 'Cutoff #3 — Tower of Babel Overworld (Falcon Escape)' },
   ],
   [
     '096',
@@ -1420,7 +1420,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'KO, Poison (Undead)',
     [d('Tent'), d('Cottage')],
     'PERMANENTLY MISSABLE (Babel Overworld 2/5): Undead knight on B1F–B5F.',
-    { isMissable: true, missableCutoff: 'PONR #3 — Tower of Babel Overworld (Falcon Escape)' },
+    { isMissable: true, missableCutoff: 'Cutoff #3 — Tower of Babel Overworld (Falcon Escape)' },
   ],
   [
     '097',
@@ -1435,7 +1435,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     [d("Lamia's Harp"), d('Ruby Ring'), d('Light Curtain'), d('Angel Arrow')],
     'PERMANENTLY MISSABLE (Babel Overworld 3/5): ONLY spawns on the post-Rubicante trap drop (8F–6F)! Do NOT exit the 6F SE door until logged.',
-    { isMissable: true, missableCutoff: 'PONR #3 — Tower of Babel Trap Drop 6F Exit' },
+    { isMissable: true, missableCutoff: 'Cutoff #3 — Tower of Babel Trap Drop 6F Exit' },
   ],
   [
     '098',
@@ -1464,7 +1464,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     [d('Thunder Arrow'), d("Zeus's Wrath"), d('Rage of the Gods'), d('Blue Fang')],
     'PERMANENTLY MISSABLE (Babel Overworld 4/5): Absorbs Lightning; weak to Holy.',
-    { isMissable: true, missableCutoff: 'PONR #3 — Tower of Babel Overworld (Falcon Escape)' },
+    { isMissable: true, missableCutoff: 'Cutoff #3 — Tower of Babel Overworld (Falcon Escape)' },
   ],
   [
     '100',
@@ -1492,8 +1492,8 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'None',
     [d('Siren'), s('Siren')],
-    'PERMANENTLY MISSABLE (Babel Underworld 5/5): 254 Magic DEF. Alert summons #087 Naga! Steal/Drop: Siren (unlimited steals in PR; Patch v1.0.2 fixed Steal triggering Alert).',
-    { isMissable: true, missableCutoff: 'PONR #2 — Tower of Babel Underworld (8F / 1F Exit)' },
+    'This enemy has 254 Magic Defense, and its Alert can call #087 Naga. It drops Sirens, which you can also steal repeatedly in Pixel Remaster. Steal no longer triggers Alert in the current release. Don’t miss this enemy before leaving the tower.',
+    { isMissable: true, missableCutoff: 'Cutoff #2 — Tower of Babel Underworld (8F / 1F Exit)' },
   ],
   [
     '102',
@@ -1521,7 +1521,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'None',
     [d('Blue Fang'), d('Silver Apple'), d('Siren')],
-    'NOT missable in PR! Even if skipped in Tower of Babel, waiting for #084 Mystery Egg to hatch on the Three-Tile Peninsula logs Green Dragon cleanly. Drops Siren (PR Slot 3 ~1.01%).',
+    'Green Dragon isn’t missable in Pixel Remaster. If you missed it in the tower, let #084 Mystery Egg hatch on the Three-Tile Peninsula. Green Dragon can drop Siren (about 1.01% per kill).',
     { isRare: true, rareRate: '1.6% Babel trap floors; 6.2% via Mystery Egg on Three-Tile Peninsula' },
   ],
   [
@@ -1551,7 +1551,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     [d('Mythril Knife'), d('Mythril Shield'), d('Mythril Armor'), d('Mythril Sword')],
     'PERMANENTLY MISSABLE (Babel Overworld 5/5): Log on 8F–6F trap drop before exiting the 6F SE door to the Falcon!',
-    { isMissable: true, missableCutoff: 'PONR #3 — Tower of Babel Trap Drop 6F Exit' },
+    { isMissable: true, missableCutoff: 'Cutoff #3 — Tower of Babel Trap Drop 6F Exit' },
   ],
   [
     '106',
@@ -1818,7 +1818,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'Absorbs Lightning',
     'None',
     [d('Blue Fang'), d('Silver Apple'), d('Siren')],
-    'Guaranteed with Siren on the Three-Tile Peninsula south of Sylvan Cave! Drops Siren (PR Slot 3 ~1.01%).',
+    'Use Siren on the Three-Tile Peninsula south of Sylvan Cave to call Yellow Dragon. It can drop another Siren (about 1.01% per kill in Pixel Remaster).',
     { isRare: true, rareRate: 'Rare Underworld spawn (100% w/ Siren on Three-Tile Peninsula)' },
   ],
   [
@@ -1847,7 +1847,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'None',
     [],
-    'Targets 1 ally -> 9th Dimension (instant KO). Morphs into Chimera Brain/Yellow Dragon below ~700 HP. Launch v1.0.0 EXP: 30,000.',
+    'Uses Ninth Dimension to instantly knock out the ally it marks. Below about 700 HP it can turn into Chimera Brain or Yellow Dragon. At launch it gave 30,000 EXP.',
   ],
   // --- RED MOON & LUNAR PATHS ---
   [
@@ -1946,7 +1946,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'None',
     [d('Bomb Fragment'), d('Antarctic Wind'), d('Bomb'), d('Bomb Core')],
-    'Drops Bomb secret summon (PR Slot 3 ~1.01%)! Best farmed alongside #092 Balloon on Western Lunar Path.',
+    'Can drop the Bomb summon item (about 1.01% per kill in Pixel Remaster). Look for it and #092 Balloon on the Western Lunar Path.',
   ],
   [
     '134',
@@ -1962,7 +1962,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     [d("Spider's Silk"), d('Gaia Drum'), d('Siren')],
     'Found on the Underworld Three-Tile Peninsula; rare Slot 4 Siren drop.',
   ],
-  // --- PONR #4: AWAKENED COLOSSUS / GIANT OF BABEL (7 MISSABLES: #135-#141) ---
+  // --- Cutoff #4: AWAKENED COLOSSUS / GIANT OF BABEL (7 MISSABLES: #135-#141) ---
   [
     '135',
     'Beamer',
@@ -1970,13 +1970,13 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     2239,
     890,
     4,
-    'Awakened Colossus (PONR #4)',
+    'Awakened Colossus (Cutoff #4)',
     'None',
     'None',
     'None',
     [d('Tent'), d('Rage of the Gods')],
     'PERMANENTLY MISSABLE (Colossus 1/7): Log before triggering the CPU boss fight!',
-    { isMissable: true, missableCutoff: 'PONR #4 — Awakened Colossus (CPU Boss)' },
+    { isMissable: true, missableCutoff: 'Cutoff #4 — Awakened Colossus (CPU Boss)' },
   ],
   [
     '136',
@@ -1985,13 +1985,13 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     6789,
     1220,
     4,
-    'Awakened Colossus (PONR #4)',
+    'Awakened Colossus (Cutoff #4)',
     'None',
     'None',
     'None',
     [d('Tent'), d('Cottage')],
     'PERMANENTLY MISSABLE (Colossus 2/7): Mechanical knight; also summoned by #138 Searcher.',
-    { isMissable: true, missableCutoff: 'PONR #4 — Awakened Colossus (CPU Boss)' },
+    { isMissable: true, missableCutoff: 'Cutoff #4 — Awakened Colossus (CPU Boss)' },
   ],
   [
     '137',
@@ -2000,13 +2000,13 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     5599,
     985,
     4,
-    'Awakened Colossus (PONR #4)',
+    'Awakened Colossus (Cutoff #4)',
     'None',
     'None',
     'None',
     [d('Thunder Arrow'), d("Zeus's Wrath"), d('Rage of the Gods'), d('Blue Fang')],
     'PERMANENTLY MISSABLE (Colossus 3/7): Heavy machine; weak to Thundaga/Ramuh.',
-    { isMissable: true, missableCutoff: 'PONR #4 — Awakened Colossus (CPU Boss)' },
+    { isMissable: true, missableCutoff: 'Cutoff #4 — Awakened Colossus (CPU Boss)' },
   ],
   [
     '138',
@@ -2015,13 +2015,13 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     10503,
     900,
     4,
-    'Awakened Colossus (PONR #4)',
+    'Awakened Colossus (Cutoff #4)',
     'None',
     'None',
     'None',
     [d('Siren'), s('Siren')],
     'PERMANENTLY MISSABLE (Colossus 4/7): Steal unlimited Sirens! Alert summons #141 Mech Dragon / #140 Giant Soldier / #137 Mech Soldier / #136 Centaurion.',
-    { isMissable: true, missableCutoff: 'PONR #4 — Awakened Colossus (CPU Boss)' },
+    { isMissable: true, missableCutoff: 'Cutoff #4 — Awakened Colossus (CPU Boss)' },
   ],
   [
     '139',
@@ -2036,7 +2036,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     [d('Siren'), s('Siren')],
     'PERMANENTLY MISSABLE (Colossus 5/7): ONLY appears in the Inner Path Elixir monster chest (Chest #8 of 8)!',
-    { isMissable: true, missableCutoff: 'PONR #4 — Awakened Colossus (CPU Boss)' },
+    { isMissable: true, missableCutoff: 'Cutoff #4 — Awakened Colossus (CPU Boss)' },
   ],
   [
     '140',
@@ -2045,13 +2045,13 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     21700,
     1500,
     4,
-    'Awakened Colossus (PONR #4)',
+    'Awakened Colossus (Cutoff #4)',
     'None',
     'None',
     'None',
     [d('Cottage'), d('Ogrekiller'), d('Poison Axe'), d('Rune Axe')],
     'PERMANENTLY MISSABLE (Colossus 6/7): Heavy bruiser; also summoned by #138 Searcher.',
-    { isMissable: true, missableCutoff: 'PONR #4 — Awakened Colossus (CPU Boss)' },
+    { isMissable: true, missableCutoff: 'Cutoff #4 — Awakened Colossus (CPU Boss)' },
   ],
   [
     '141',
@@ -2068,7 +2068,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'PERMANENTLY MISSABLE (Colossus 7/7): Hardest missable spawn — farm on the Stairwell (12.5%) or trigger #138 Searcher Alert before fighting CPU!',
     {
       isMissable: true,
-      missableCutoff: 'PONR #4 — Awakened Colossus (CPU Boss)',
+      missableCutoff: 'Cutoff #4 — Awakened Colossus (CPU Boss)',
       isRare: true,
       rareRate: '12.5% Stairwell / 6.2% Inner Path / 1.6% Stomach (or Searcher Alert)',
     },
@@ -2086,7 +2086,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'None',
     [d('Artemis Arrow'), d('Lunar Curtain'), d('Minerva Bustier'), d("Artemis's Bow"), s('Artemis Arrow')],
-    '254 Magic DEF. Steal unlimited Artemis Arrows (PR arrows are never consumed!) and rare-drop Artemis’s Bow / Minerva Bustier.',
+    'Has 254 Magic Defense. You can steal Artemis Arrows repeatedly, though one arrow is enough in Pixel Remaster because they never run out. Artemis’s Bow and Minerva Bustier are rare drops.',
   ],
   [
     '143',
@@ -2170,7 +2170,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'None',
     [d('Potion'), d('Tent'), d('Goblin'), d('Hourglass')],
-    'High-level goblin variant; also drops Goblin secret summon (PR Slot 3 ~1.01%).',
+    'This stronger Goblin can also drop the Goblin summon item (about 1.01% per kill in Pixel Remaster).',
   ],
   [
     '149',
@@ -2299,7 +2299,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'None',
     [d('Dry Ether'), d('Elixir'), d('Pink Tail'), d('Fuma Shuriken')],
-    'PR Slot 3 (~1.01% per kill = ~4.95% per 5-Flan Siren battle) drops Pink Tail -> trade at Adamant Grotto for Adamant Armor (100 DEF)! Equip Ribbons (B7) to block Berserk (Princess’s Song). Launch v1.0.0 EXP: 10,000.',
+    'Pink Tail drops about 1.01% of the time per kill in Pixel Remaster, or about 4.95% per five-Flan Siren battle. Trade it at Adamant Grotto for Adamant Armor (100 Defense). Equip the Ribbons from B7 to block Berserk from Princess’s Song. At launch it gave 10,000 EXP.',
     { isRare: true, rareRate: '1.6% natural / 100% w/ Siren on B5 SE room; Pink Tail ~1.01%/kill' },
   ],
 
@@ -2573,7 +2573,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'All standard status ailments',
     [d("Dr. Lugae's Key")],
-    'PR NOTE: NO Reversal Gas in Pixel Remaster (that is 3D Remake exclusive)! Counters hits with Sleeping Gas; beat with Bio, Jump, Thunder Claw/Arrows, and Esuna. 100% drops Dr. Lugae’s Key.',
+    'Reversal Gas is exclusive to the 3D Remake. In Pixel Remaster, Dr. Lugae counters hits with Sleeping Gas. Use Bio, Jump, Thunder Claw or Thunder Arrow, and Esuna. Dr. Lugae’s Key is a guaranteed drop.',
     { isBoss: true },
   ],
   [
@@ -2589,7 +2589,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'All standard status ailments',
     [],
     'PERMANENTLY MISSABLE (KILL-ORDER): Kill #174 Barnabas BEFORE #173 Doctor and wait one turn for Doctor to merge into Barnabas-Z!',
-    { isBoss: true, isMissable: true, missableCutoff: 'PONR #2 — Tower of Babel Underworld 8F (Kill-Order)' },
+    { isBoss: true, isMissable: true, missableCutoff: 'Cutoff #2 — Tower of Babel Underworld 8F (Kill-Order)' },
   ],
   [
     '177',
@@ -2678,7 +2678,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'All standard ailments (except Slow!)',
     [],
-    'Story boss DPS race. NOT immune to Slow — cast Slow / Spider’s Silk on turn 1! Then spam Leviathan, Jump, and physicals before it reaches 10 steps (Crush instant-kills 1 ally/turn). Launch v1.0.0 EXP: 23,000.',
+    'Cast Slow or use Spider’s Silk at the start, then use Leviathan, Jump, and regular attacks to win before the wall takes ten steps. After that, Crush instantly knocks out one ally per turn. At launch it gave 23,000 EXP.',
     { isBoss: true },
   ],
   [
@@ -2718,12 +2718,12 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     35000,
     10333,
     4,
-    'Awakened Colossus (Core — triggers PONR #4 collapse!)',
+    'Awakened Colossus (Core — triggers Cutoff #4 collapse!)',
     'None',
     'None',
     'All standard status ailments',
     [],
-    'Story boss (triggers permanent Colossus collapse!). Kill Defense Node ONLY, keep Attack Node alive, and burn CPU down with physicals / Bahamut (CPU has Reflect).',
+    'Entering the Core starts this fight, after which you can’t return to the Colossus. Defeat Defense Node first, then use regular attacks or Throw to get around CPU’s Reflect. Leave Attack Node alive until CPU falls. Use Bahamut only if it won’t take out Attack Node too.',
     { isBoss: true },
   ],
   [
@@ -2798,7 +2798,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'All standard status ailments',
     [],
-    'Optional sealed-weapon boss (Power Unleashed 2/4). Opens with Mega Flare (heal fast with Curaja). Safe plan: skip Summons (counters with Mega Flare!) and use physicals/Throw + Flare/Bio bounced off ally Reflect. Conditional Reflect plan (mynockx/GCGX PR verified): once party Reflect is up and item/Asura healing is ready, summoning Bahamut bounces his Mega Flare counter back onto him.',
+    'Guards one of four sealed weapons for Power Unleashed. Heal the opening Mega Flare with Curaja. For a safer fight, skip summons and use regular attacks, Throw, or Flare and Bio bounced off an ally’s Reflect. If the whole party has Reflect and you can heal with items or Asura, summon Bahamut to bounce the dragon’s Mega Flare counter back at it.',
     { isBoss: true, spoilerName: 'Dark Bahamut' },
   ],
   [

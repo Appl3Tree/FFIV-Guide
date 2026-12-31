@@ -479,12 +479,12 @@ export function PartyAndAugmentsView({
         </div>
       </section>
 
-      {/* 12 Character Dossiers */}
-      <section className="space-y-3" aria-label="12 Playable character dossiers">
+      {/* 12 Playable Characters */}
+      <section className="space-y-3" aria-label="12 Playable character guides">
         <div className="ff4-window space-y-3 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-display text-base font-bold text-ink">
-              All 12 Playable Character Dossiers
+              All 12 Playable Characters
             </h2>
             <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
               <Search
@@ -647,7 +647,7 @@ export function PartyAndAugmentsView({
         )}
       </section>
 
-      {/* Tabbed GameFAQs Mechanics, Stat Growth, 39 3D Augments, Chocobo & Developer's Office Reference Hub */}
+      {/* Tabbed Mechanics, Stat Growth, 39 3D Augments, Chocobo & Developer's Office Reference Hub */}
       <section
         className="ff4-window overflow-hidden"
         aria-label="Character mechanics, Lv.70+ stat growth, 39 3D Augments, Chocobo & Developer's Office reference"
@@ -656,10 +656,10 @@ export function PartyAndAugmentsView({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-display text-base font-bold text-white sm:text-lg">
-                Deep Mechanics &amp; Multi-Edition Reference Ledger
+                Abilities, Stats &amp; Edition Extras
               </h2>
               <p className="text-xs text-violet-100">
-                Complete 12-Character Command Mechanics, PR Lv.70+ Stat Growth, all 39 3D Remake Augments + 13 Namingway Steps, Chocobo Mechanics, Developer&apos;s Office &amp; PSP Trials.
+                Complete 12-Character Command Mechanics, Pixel Remaster Lv.70+ Stat Growth, all 39 3D Remake Augments and 13 Namingway Steps, Chocobo Mechanics, Developer&apos;s Office, and PSP Trials.
               </p>
             </div>
           </div>
@@ -671,10 +671,10 @@ export function PartyAndAugmentsView({
           >
             {(
               [
-                ['commands', '12 Command Mechanics', Swords],
+                ['commands', 'Battle Commands', Swords],
                 ['growth', 'Lv.70+ Stat Growth', TrendingUp],
                 ['augments', `39 3D Augments + Namingway (${counts.namingwayDone}/13)`, Sparkles],
-                ['world', "Chocobo, Dev Office & PSP", BookOpen],
+                ['world', 'Chocobos, Secret Room & PSP Extras', BookOpen],
               ] as const
             ).map(([key, label, Icon], idx) => (
               <button
@@ -714,15 +714,15 @@ export function PartyAndAugmentsView({
               }`}
             >
               <div className="ff4-lunar-banner rounded-md p-3 text-xs leading-relaxed text-ink-secondary">
-                <strong className="text-ink">Key PR vs. 3D Corrections:</strong> In Pixel Remaster /
-                2D, <strong className="text-ink">Porom&apos;s Cry</strong> halves flee/escape time
-                (it only halves enemy DEF in 3D Remake!),{' '}
-                <strong className="text-ink">Palom &amp; Porom&apos;s Twincast</strong> rolls{' '}
-                <span className="font-mono font-bold text-ink">74.6% Pyro</span> (10 MP each) /{' '}
+                <strong className="text-ink">Key Pixel Remaster vs. 3D Differences:</strong> In Pixel
+                Remaster and classic 2D editions, <strong className="text-ink">Porom&apos;s Cry</strong>{' '}
+                cuts your escape time in half (it only lowers enemy Defense in the 3D Remake).{' '}
+                <strong className="text-ink">Palom &amp; Porom&apos;s Twincast</strong> casts{' '}
+                <span className="font-mono font-bold text-ink">74.6% Pyro</span> (10 MP each),{' '}
                 <span className="font-mono font-bold text-ink">25% Comet</span> (20 MP each, ignores
-                Reflect) / <span className="font-mono font-bold text-ink">0.4% Fail</span> — NOT
-                50-MP Flare — and <strong className="text-ink">Edward&apos;s Sing</strong> targets
-                ALL enemies in PR!
+                Reflect), or <span className="font-mono font-bold text-ink">0.4% Fail</span> — never
+                50-MP Flare. Also, <strong className="text-ink">Edward&apos;s Sing</strong> targets
+                every enemy at once in Pixel Remaster.
               </div>
 
               <div
@@ -736,9 +736,9 @@ export function PartyAndAugmentsView({
                     <tr className="border-b-2 ff4-divider font-display text-[11px] uppercase tracking-wider text-lunar">
                       <th className="py-2 pr-3">Hero</th>
                       <th className="py-2 pr-3">Command</th>
-                      <th className="py-2 pr-3">CT</th>
-                      <th className="py-2 pr-3">Pixel Remaster / 2D Mechanics</th>
-                      <th className="py-2">3D Remake / PSP Delta</th>
+                      <th className="py-2 pr-3">Charge Time</th>
+                      <th className="py-2 pr-3">Pixel Remaster / Classic 2D</th>
+                      <th className="py-2">3D Remake / PSP Differences</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y ff4-divider">
@@ -794,11 +794,13 @@ export function PartyAndAugmentsView({
                   varies HP/MP).{' '}
                   <strong className="text-ink">Lv. 71–99 (29 level-ups):</strong> Each level rolls 1
                   of 8 growth patterns — and <strong className="text-ink">Pixel Remaster replaced EVERY classic SNES/GBA negative stat roll with 0</strong>!
-                  Use PR <span className="font-mono font-bold text-ink">0× EXP Boost</span> while
-                  farming Pink Tail / rare drops, then{' '}
-                  <span className="font-mono font-bold text-ink">0.5× / 1× EXP</span> + Quicksave
-                  for single-level rolling (avoid multi-level jumps at 4× EXP!). Post-Lv. 99 HP/MP
-                  still cap via <strong className="text-ink">Silver Apple (+50 HP)</strong>,{' '}
+                  Use the Pixel Remaster{' '}
+                  <span className="font-mono font-bold text-ink">0× EXP Boost</span> while farming
+                  Pink Tail or rare drops, then switch to{' '}
+                  <span className="font-mono font-bold text-ink">0.5× or 1× EXP</span> with
+                  Quicksave to roll one level at a time (avoid multi-level jumps at 4× EXP). Even
+                  after Lv. 99, you can still raise HP and MP with{' '}
+                  <strong className="text-ink">Silver Apple (+50 HP)</strong>,{' '}
                   <strong className="text-ink">Golden Apple (+100 HP)</strong>, and{' '}
                   <strong className="text-ink">Soma Drop (+10 MP)</strong>.
                 </p>
@@ -815,7 +817,7 @@ export function PartyAndAugmentsView({
                     <tr className="border-b-2 ff4-divider font-display text-[11px] uppercase tracking-wider text-lunar">
                       <th className="py-2 pr-3">Final-Five Hero</th>
                       <th className="py-2 pr-3">Fixed Lv.70 Base</th>
-                      <th className="py-2 pr-3">PR Lv.71–99 Patterns (STR/AGI/STA/INT/SPI)</th>
+                      <th className="py-2 pr-3">Lv.71–99 Patterns (STR/AGI/STA/INT/SPI)</th>
                       <th className="py-2 pr-3">Recommended 29 Rolls</th>
                       <th className="py-2">Target Lv.99 w/ Gear</th>
                     </tr>
@@ -864,7 +866,7 @@ export function PartyAndAugmentsView({
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-display text-sm font-bold text-ink">
-                  3D Remake Departing-Ally Augment Inheritance Thresholds
+                  Augments from Departing Allies (3D Remake)
                 </h3>
                 <RecoveryBadge status="3d-psp-only" compact />
               </div>
@@ -937,12 +939,12 @@ export function PartyAndAugmentsView({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 className="font-display text-sm font-bold text-ink">
-                    Complete 39-Augment 3D Remake Catalog (ROM-Verified Lv.71+ Bonuses)
+                    Complete 39-Augment 3D Remake List (Lv.71+ Stat Bonuses)
                   </h3>
                   <p className="text-xs text-ink-muted">
-                    Lv.71–99 stat bonuses ONLY apply when equipped in the 4 customizable battle slots
-                    at level-up (NOT Auto-Battle). Dummied unobtainable Augments: Gil Toss &amp; MP
-                    Efficiency.
+                    Lv.71–99 stat bonuses only apply when an Augment is equipped in one of the 4
+                    battle command slots at level-up (not Auto-Battle). Gil Toss and MP Efficiency
+                    cannot be obtained.
                   </p>
                 </div>
                 <span className="font-mono text-xs font-bold text-lunar">
@@ -951,13 +953,13 @@ export function PartyAndAugmentsView({
               </div>
 
               <div className="ff4-panel-muted rounded-md p-3 text-xs leading-relaxed text-ink-secondary">
-                <strong className="text-ink">ROM-Verified Corrections vs. Older English FAQs:</strong>{' '}
-                <span className="font-mono font-semibold text-paladin">Dualcast</span> ={' '}
-                <span className="font-mono font-bold text-ink">MP+5, INT+1, SPI+1</span> (adds SPI+1)
-                · <span className="font-mono font-semibold text-paladin">Bless</span> ={' '}
-                <span className="font-mono font-bold text-ink">SPI+1</span> (NOT INT+1) ·{' '}
-                <span className="font-mono font-semibold text-paladin">Eye Gouge</span> ={' '}
-                <span className="font-mono font-bold text-ink">SPD+1</span> (NOT MP+5, INT+1).
+                <strong className="text-ink">Three Useful Lv.71+ Bonuses:</strong>{' '}
+                <span className="font-mono font-semibold text-paladin">Dualcast</span> grants{' '}
+                <span className="font-mono font-bold text-ink">MP+5, INT+1, SPI+1</span> ·{' '}
+                <span className="font-mono font-semibold text-paladin">Bless</span> grants{' '}
+                <span className="font-mono font-bold text-ink">SPI+1</span> (not INT+1) ·{' '}
+                <span className="font-mono font-semibold text-paladin">Eye Gouge</span> grants{' '}
+                <span className="font-mono font-bold text-ink">SPD+1</span> (not MP+5, INT+1).
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -987,7 +989,7 @@ export function PartyAndAugmentsView({
                       ['Inherited', 'Inherited'],
                       ['Quest', 'Namingway Quest'],
                       ['missable', 'Missable'],
-                      ['rom-fixed', 'ROM-Corrected (3)'],
+                      ['rom-fixed', 'Key Bonus Notes (3)'],
                     ] as const
                   ).map(([key, label]) => (
                     <button
@@ -1054,7 +1056,7 @@ export function PartyAndAugmentsView({
                           <span>{aug.statBonus}</span>
                           {aug.romVerifiedCorrection && (
                             <span className="ml-1.5 rounded bg-amber-300 px-1 py-0.5 text-[9px] font-bold text-slate-950">
-                              ROM
+                              Note
                             </span>
                           )}
                         </td>
@@ -1103,12 +1105,11 @@ export function PartyAndAugmentsView({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 className="font-display text-sm font-bold text-ink">
-                    3D Remake Namingway Sequential Quest ({counts.namingwayDone}/
+                    Namingway’s Quest (3D Remake, {counts.namingwayDone}/
                     {NAMINGWAY_STEPS.length})
                   </h3>
                   <p className="text-xs text-ink-muted">
-                    Each step unlocks sequentially (saved per active account/guest profile on this
-                    device; cleared by Reset Progress).
+                    Do the steps in order. Your checklist is saved on this device for each account and is cleared when you reset your progress.
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -1182,7 +1183,7 @@ export function PartyAndAugmentsView({
                       <th className="py-2 pr-3">Chocobo</th>
                       <th className="py-2 pr-3">Locations / Summon</th>
                       <th className="py-2 pr-3">Primary Effect</th>
-                      <th className="py-2">Rules &amp; PR Notes</th>
+                      <th className="py-2">Rules &amp; Pixel Remaster Notes</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y ff4-divider">
@@ -1217,7 +1218,7 @@ export function PartyAndAugmentsView({
                   Dwarven Castle Secret Pub &amp; Developer&apos;s Office
                 </h3>
                 <span className="rounded bg-amber-300 px-2 py-0.5 font-mono text-[10px] font-bold text-slate-950">
-                  PR Plaque: &ldquo;{DEVELOPERS_OFFICE_DELTA.prPlaque}&rdquo;
+                  Pixel Remaster Plaque: &ldquo;{DEVELOPERS_OFFICE_DELTA.prPlaque}&rdquo;
                 </span>
               </div>
 

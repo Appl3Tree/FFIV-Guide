@@ -235,10 +235,10 @@ export function PartyTimelineAndAugmentSchematic({
         </text>
         <text x="952" y="38" fontSize="10.2" textAnchor="end" className="svg-mono">
           {platform === 'pixel-remaster'
-            ? 'PR: AUTO-UNEQUIP ON DEPARTURE'
+            ? 'PIXEL REMASTER: AUTO-UNEQUIP ON DEPARTURE'
             : platform === '3d-remake'
               ? '3D REMAKE: GIVE 2 AUGMENTS BEFORE EXIT'
-              : 'PSP: MANUAL GEAR STRIP + MYSIDIA SWAP'}
+              : 'PSP: MANUAL UNEQUIP + MYSIDIA SWAP'}
         </text>
         <text x="28" y="56" fontSize="11" className="svg-subtitle">
           Final Five permanence vs. Temporary Departures · Crimson diamonds mark departure gear-strip windows in older 2D / PSP · Click any row to inspect
@@ -462,7 +462,7 @@ export function PartyTimelineAndAugmentSchematic({
 
         <polygon points="402,582 408,588 402,594 396,588" strokeWidth="1.2" className="svg-strip-marker" />
         <text x="415" y="592" fontSize="10" className="svg-subtitle">
-          Departure (PR auto-unequips; older 2D / PSP manual strip!)
+          Departure (Pixel Remaster returns gear automatically; older 2D / PSP require manual unequip)
         </text>
       </svg>
     </div>

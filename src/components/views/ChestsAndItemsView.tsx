@@ -46,30 +46,30 @@ const CATEGORY_META: Record<
   { heading: string; description: string; placeholder: string }
 > = {
   weapon: {
-    heading: 'Pixel Remaster Weapons Catalog',
+    heading: 'Pixel Remaster Weapons List',
     description:
-      'Iconic & progression PR Swords, Holy Swords, Spears, Claws, Bows, Infinite Arrows, Whips, Katanas, Rods, Staves, and Edge\'s missable 255-ATK Knife.',
+      'All Pixel Remaster Swords, Holy Swords, Spears, Claws, Bows, Infinite Arrows, Whips, Katanas, Rods, Staves, and Edge\'s missable 255-ATK Knife.',
     placeholder:
-      'Search Excalibur, Ragnarok, Holy Lance, Knife, Masamune, Murasame, or dropper...',
+      'Search Excalibur, Ragnarok, Holy Lance, Knife, Masamune, Murasame, or enemy...',
   },
   armor: {
-    heading: 'Pixel Remaster Armor & Shields Catalog',
+    heading: 'Pixel Remaster Armor & Shields List',
     description:
-      'Complete Genji, Crystal, Dragon, Ribbon (×2 B7 + rare drop), Protect Ring, Cursed Ring, Glass Mask, and Adamant Armor (100 DEF via Pink Tail).',
+      'Complete Genji, Crystal, Dragon, Ribbon (×2 on B7 plus rare drop), Protect Ring, Cursed Ring, Glass Mask, and Adamant Armor (100 DEF via Pink Tail).',
     placeholder:
       'Search Adamant Armor, Crystal Mail, Ribbon, Genji, Cursed Ring, Glass Mask...',
   },
   consumable: {
     heading: 'Pixel Remaster Consumables & Battle Items',
     description:
-      'Sirens (3,000 Gil at Hummingway Home), Apples, Soma Drops, Curtains, Fangs, Stardust, Bacchus\'s Cider, Hermes Shoes, and Rare Summon items (no Megalixir in PR).',
+      'Sirens (3,000 Gil at Hummingway Home), Apples, Soma Drops, Curtains, Fangs, Stardust, Bacchus\'s Cider, Hermes Shoes, and Rare Summon items (Megalixir does not exist in Pixel Remaster).',
     placeholder:
-      'Search Siren, Elixir, Lunar Curtain, Stardust, Golden Apple, Fang, or dropper...',
+      'Search Siren, Elixir, Lunar Curtain, Stardust, Golden Apple, Fang, or enemy...',
   },
   'key-item': {
-    heading: 'Pixel Remaster Key Items (All 16 Progression & Sidequest Items)',
+    heading: 'Pixel Remaster Key Items (All 16 Story & Sidequest Items)',
     description:
-      'Every PR key item from Bomb Ring, Sand Ruby, Baron Key, and Twin Harp through Rat Tail, Adamantite, Frying Pan, Pink Tail, Crystal, and Dark Matter.',
+      'Every Pixel Remaster key item from Bomb Ring, Sand Ruby, Baron Key, and Twin Harp through Rat Tail, Adamantite, Frying Pan, Pink Tail, Crystal, and Dark Matter.',
     placeholder:
       'Search Rat Tail, Adamantite, Frying Pan, Pink Tail, Crystal, Dark Matter, Luca...',
   },
@@ -572,10 +572,10 @@ export function ChestsAndItemsView({
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-1">
               <h1 className="font-display text-xl font-bold text-white sm:text-2xl">
-                {TOTAL_CHESTS} Chests, {TOTAL_HIDDEN_ITEMS} Hidden Items &amp; PR Encyclopedia
+                {TOTAL_CHESTS} Chests, {TOTAL_HIDDEN_ITEMS} Hidden Items &amp; Item Guide
               </h1>
               <p className="text-xs text-violet-100 sm:text-sm">
-                Every Pixel Remaster chest sweep ({TOTAL_MISSABLE_CHESTS} permanently missable) and Item Detector hidden pickup (0 missable) plus lazy-loaded PR Weapons, Armor, Consumables &amp; all 16 Key Items.
+                Every Pixel Remaster chest sweep ({TOTAL_MISSABLE_CHESTS} permanently missable) and Item Detector hidden pickup (0 missable), plus complete Weapons, Armor, Consumables, and all 16 Key Items.
               </p>
             </div>
             <div className="rounded bg-black/30 px-3 py-1.5 text-right font-mono text-xs text-violet-100">
@@ -629,7 +629,7 @@ export function ChestsAndItemsView({
               <div className="grid gap-3 sm:grid-cols-3">
                 <div className="ff4-panel space-y-1 p-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-ink-secondary">Total PR Chests</span>
+                    <span className="font-semibold text-ink-secondary">Total Chests</span>
                     <span className="font-mono font-bold text-ink">
                       {totals.doneChests} / {totals.totalChests}
                     </span>

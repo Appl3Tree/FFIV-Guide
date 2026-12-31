@@ -174,7 +174,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     xboxGamerscore: 80,
     missable: false,
     howToUnlock:
-      'Use Sirens (3,000 gil at Hummingway Home) in the B5 SE room of the Deepest Lunar Vault to fight Flan Princess x5 until Pink Tail drops (PR Slot 3 ~1.01% per kill), then trade at Adamant Grotto.',
+      'Use Sirens (3,000 gil at Hummingway Home) in the B5 southeast room of the Deepest Lunar Vault to fight five Flan Princesses at a time until Pink Tail drops (about 1.01% per kill in Pixel Remaster), then trade it at Adamant Grotto.',
     linkedView: 'walkthrough',
     linkedAnchor: 'step-24-lunar-subterrane',
   },
@@ -202,7 +202,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     xboxGamerscore: 30,
     missable: false,
     howToUnlock:
-      'Learn all 11 non-secret summons: Chocobo, Mist Dragon, Shiva, Ifrit, Ramuh, Titan (story), Sylph (Sylvan Cottage — NOT missable in PR), Asura, Leviathan (Land of Summons), Odin (Castle Baron East Tower B2), and Bahamut (Cave of Bahamut).',
+      'Learn all 11 non-secret summons: Chocobo, Mist Dragon, Shiva, Ifrit, Ramuh, Titan (story), Sylph (Sylvan Cottage — not missable in Pixel Remaster), Asura, Leviathan (Land of Summons), Odin (Castle Baron East Tower B2), and Bahamut (Cave of Bahamut).',
     linkedView: 'magic',
   },
   {
@@ -215,7 +215,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     xboxGamerscore: 80,
     missable: false,
     howToUnlock:
-      'Obtain all 4 rare-drop summon items (PR Slot 3 ~1.01%) AND use each item from your inventory so Rydia learns it: Goblin (#001 Goblin / Siren Baron), Bomb (#092 Balloon & #133 Dark Grenade on Moon — NOT #027 Bomb), Cockatrice (#031 Cockatrice / Siren Mysidia), and Mind Flayer (#057 Mind Flayer / Siren Magnetic Cavern B1).',
+      'Find all 4 rare-drop summon items (about 1.01% per kill in Pixel Remaster) and use each item from your inventory so Rydia learns it: Goblin (#001 Goblin with a Siren near Baron), Bomb (#092 Balloon and #133 Dark Grenade on the Moon — not #027 Bomb), Cockatrice (#031 Cockatrice with a Siren near Mysidia), and Mind Flayer (#057 Mind Flayer with a Siren on Magnetic Cavern B1–B3).',
     linkedView: 'magic',
     linkedAnchor: 'secret-summons',
   },
@@ -229,7 +229,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     xboxGamerscore: 30,
     missable: false,
     howToUnlock:
-      'Level the final 5 party members (Cecil, Kain, Rydia, Rosa, Edge) to Lv. 70. Official PR Boosts (4x EXP) do NOT disable trophies.',
+      'Level the final 5 party members (Cecil, Kain, Rydia, Rosa, Edge) to Lv. 70. Official Pixel Remaster Boosts (up to 4x EXP) do not disable trophies.',
     linkedView: 'party',
   },
   {
@@ -417,7 +417,7 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
     pixelRemaster:
       'Automatic unequip! Every departing party member automatically returns all equipped weapons and armor to your inventory.',
     remake3d:
-      'Manual strip advised before departures (per Action’s DS guide), PLUS departing allies leave behind 1–3 inherited Augments based on how many Augments you gave them.',
+      'Manual unequip is advised before departures, and departing allies leave behind 1–3 inherited Augments based on how many Augments you gave them.',
     pspComplete:
       'MANUAL STRIP REQUIRED! Older 2D / GBA / PSP builds permanently keep equipped gear on leaving characters (strip before exit scenes!).',
   },
@@ -425,9 +425,9 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
     id: 'delta-dr-lugae',
     topic: 'Dr. Lugae Boss Mechanics',
     pixelRemaster:
-      'NO Reversal Gas in PR! Counters hits with Sleeping Gas and cycles Poison Gas, Beam, Laser, Flame Thrower, and Panacea.',
+      'No Reversal Gas in Pixel Remaster. Counters hits with Sleeping Gas and cycles through Poison Gas, Beam, Laser, Flame Thrower, and Panacea.',
     remake3d:
-      'Uses 3D-exclusive Reversal Gas, inverting damage and healing (Cure damages, attacks heal, Life/Raise unusable).',
+      'Uses 3D-exclusive Reversal Gas, reversing damage and healing (Cure hurts, attacks heal, and Life/Raise cannot be used normally).',
     pspComplete:
       'Classic 2D moveset (no Reversal Gas); counters with Sleeping Gas and status/machine attacks.',
   },
@@ -435,17 +435,17 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
     id: 'delta-rare-drops',
     topic: 'Rare Summons, Pink Tail & Sirens',
     pixelRemaster:
-      'Massive QoL buff (Patches v1.0.1/v1.0.2): 4 rare summons & Pink Tail promoted from Slot 4 (0.09%) to Slot 3 (~1.01% per kill), and Hummingway Home sells Sirens for 3,000 gil.',
+      'Major drop-rate boost: all 4 secret summons and Pink Tail moved from a 0.09% ultra-rare drop up to about 1.01% per kill (~4.95% per 5-Flan battle), and Hummingway Home sells Sirens for 3,000 gil.',
     remake3d:
-      'Original ultra-rare 0.4% drop rates (boostable to 0.8% via Treasure Hunter Augment); Sirens purchasable at Hummingway Abode; adds Rainbow Pudding drop for Puddingway.',
+      'Original ultra-rare 0.4% drop rates (boostable to 0.8% with the Treasure Hunter Augment); Sirens are sold at Hummingway Abode; adds Rainbow Pudding drop for Puddingway.',
     pspComplete:
-      'Classic 0.09% Slot 4 drop rate (~1/64 * 5% roll) with Sirens farmed from Searchers/Security Eyes or found in chests.',
+      'Classic 0.09% ultra-rare drop rate, with Sirens farmed from Searchers and Security Eyes or found in chests.',
   },
   {
     id: 'delta-bestiary-exp',
     topic: 'Bestiary Count & EXP Curve',
     pixelRemaster:
-      '197 entries (global across save files). Patch v1.0.2 reduced enemy EXP by ~30% vs launch v1.0.0; official Boosts (0x–4x EXP/Gil, Encounters Off) never disable achievements.',
+      '197 entries shared across save files. Current Pixel Remaster builds award about 30% less enemy EXP than the original 2021 launch release; official Boosts (0x–4x EXP/Gil and Encounters Off) never disable achievements.',
     remake3d:
       '200 entries (adds Mopingway, Geryon, Proto-Babil; requires killing enemies, so Barnabas-Z & Calcobrena need strict kill order or NG+).',
     pspComplete:
@@ -485,7 +485,7 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
     id: 'delta-summon-trophies',
     topic: 'Summon Classification & Sylph Cutoff',
     pixelRemaster:
-      '15 total summons: 11 non-secret (incl. Sylph) for Summon Master + 4 rare-drop item summons for Summon Collector. Sylph is NOT missable in PR (Sylphs still grant it late-game), though Yang’s 255-ATK Knife IS missable before going to the Moon.',
+      '15 total summons: 11 non-secret (including Sylph) for Summon Master, plus 4 rare-drop item summons for Summon Collector. Sylph is not missable in Pixel Remaster (the Sylphs still grant it late-game), though Yang’s 255-ATK Knife is missable if you fly to the Moon first.',
     remake3d:
       '16 total summons (adds customizable Whyt). Sylph + Yang’s Focus/Kick/Brace Augments require the Frying Pan quest before the late-game lockout.',
     pspComplete:

@@ -23,16 +23,16 @@ export function PreCutoffGateCard({
   const totalScoped = remainingIds.length + completedIds.length;
   const safeToAdvance = isSafe && remainingIds.length === 0;
 
-  const shellClass = safeToAdvance
-    ? 'ff4-gate-safe'
-    : gate.isPermanentPonr
-      ? 'ff4-gate-ponr'
-      : 'ff4-gate-pending';
-
   return (
     <section
-      aria-label={`Before you advance gate: ${gate.title}`}
-      className={`rounded-lg p-3.5 transition-colors ${shellClass}`}
+      aria-label={`Before you advance: ${gate.title}`}
+      className={`rounded-lg p-3.5 transition-colors ${
+        safeToAdvance
+          ? 'ff4-gate-safe'
+          : gate.isPermanentPonr
+            ? 'ff4-gate-ponr'
+            : 'ff4-gate-pending'
+      }`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
@@ -82,7 +82,7 @@ export function PreCutoffGateCard({
       {completedIds.length > 0 && (
         <details className="ff4-details mt-3">
           <summary>
-            <span>Completed Gate Checks ({completedIds.length}) — click to review or undo</span>
+            <span>Completed Items ({completedIds.length})</span>
             <ChevronDown className="ff4-details-chevron h-4 w-4 shrink-0" aria-hidden="true" />
           </summary>
           <div className="space-y-1.5 p-2.5">

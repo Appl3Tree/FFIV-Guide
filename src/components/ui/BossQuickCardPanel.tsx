@@ -21,7 +21,7 @@ export function BossQuickCardPanel({
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 rounded bg-indigo-950 px-1.5 py-0.5 font-mono text-[11px] font-bold text-amber-200 dark:bg-amber-300/25 dark:text-amber-100">
               <Swords className="h-3 w-3" aria-hidden="true" />
-              <span>BOSS #{boss.bestiaryNo}</span>
+              <span>{onJumpToBestiary ? `Boss #${boss.bestiaryNo}` : 'Boss'}</span>
             </span>
             <h4 className="font-display text-base font-bold text-ink">
               <SpoilerText
@@ -64,7 +64,7 @@ export function BossQuickCardPanel({
         <div className="rounded-md bg-black/[0.03] p-2 dark:bg-white/[0.04]">
           <dt className="flex items-center gap-1 font-semibold uppercase tracking-wide text-ink-muted">
             <Shield className="h-3.5 w-3.5 text-indigo-800 dark:text-violet-300" aria-hidden="true" />
-            <span>Elem. Resists</span>
+            <span>Elemental Resistance</span>
           </dt>
           <dd className="mt-0.5 font-medium text-ink">{boss.elementalResistances}</dd>
         </div>
@@ -82,7 +82,7 @@ export function BossQuickCardPanel({
         <div className="rounded-md border-l-2 border-rose-700 bg-rose-800/10 p-2 dark:border-rose-400 dark:bg-rose-500/15">
           <p className="flex items-center gap-1.5 font-bold text-rose-950 dark:text-rose-100">
             <Skull className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Kill-Move Watch: {boss.killMoveWarning}</span>
+            <span>Watch Out: {boss.killMoveWarning}</span>
           </p>
         </div>
 

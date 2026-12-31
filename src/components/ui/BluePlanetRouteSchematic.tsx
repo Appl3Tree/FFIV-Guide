@@ -81,7 +81,7 @@ function shortNodeLabel(step: WalkthroughStep, spoilerSafe: boolean): string {
 
 function nodeFooterLeft(step: WalkthroughStep, spoilerSafe: boolean): string {
   if (step.missableChestCount > 0) {
-    return `${step.missableChestCount}m chests`;
+    return `${step.missableChestCount} missable`;
   }
   return realmShortLabel(step.realmTag, spoilerSafe);
 }
@@ -112,7 +112,7 @@ export function BluePlanetRouteSchematic({
         viewBox="0 0 980 656"
         className="h-auto w-full min-w-[700px] select-none"
         role="group"
-        aria-label="Interactive Final Fantasy IV 3-Realm Progression and Point-of-No-Return Schematic showing all 24 chronological stops and 4 crimson One-Time Cutoff dungeons"
+        aria-label="Final Fantasy IV route map with 24 stops and four one-time dungeons"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -152,11 +152,11 @@ export function BluePlanetRouteSchematic({
         {/* Header */}
         <text x="28" y="38" fontSize="14.5" className="svg-title">
           {spoilerSafe
-            ? 'BLUE PLANET · SUBTERRANEAN · FINAL REALM — 24-STOP CUTOFF SCHEMATIC'
-            : 'BLUE PLANET · UNDERWORLD · RED MOON — 24-STOP CUTOFF SCHEMATIC'}
+            ? 'THE ROUTE AND ITS POINTS OF NO RETURN'
+            : 'BLUE PLANET · UNDERWORLD · RED MOON'}
         </text>
         <text x="952" y="38" fontSize="10.5" textAnchor="end" className="svg-mono">
-          3-REALM ROUTE · NOT A GEOGRAPHIC MAP
+          STOPS IN PLAY ORDER
         </text>
         <text x="28" y="58" fontSize="11" className="svg-subtitle">
           24 Chronological Stops · {TOTAL_CHESTS} Chests ({TOTAL_MISSABLE_CHESTS} Missable) ·{' '}
@@ -218,14 +218,6 @@ export function BluePlanetRouteSchematic({
           const isActive = activeStepId === step.id;
           const ponr = Boolean(step.gate?.isPermanentPonr || step.isOneTimeDungeon);
 
-          const boxClass = isActive
-            ? 'svg-node-box svg-node-active'
-            : isDone
-              ? 'svg-node-box svg-node-done'
-              : ponr
-                ? 'svg-node-box svg-node-ponr'
-                : 'svg-node-box';
-
           const orderTag = `#${String(step.order).padStart(2, '0')}`;
           const displayTitle = spoilerSafe ? step.title : step.spoilerTitle ?? step.title;
           const footerLeft = nodeFooterLeft(step, spoilerSafe);
@@ -257,7 +249,15 @@ export function BluePlanetRouteSchematic({
                 height={NODE_H}
                 rx="7"
                 strokeWidth={isActive ? '2.4' : ponr ? '1.9' : '1.4'}
-                className={boxClass}
+                className={
+                  isActive
+                    ? 'svg-node-box svg-node-active'
+                    : isDone
+                      ? 'svg-node-box svg-node-done'
+                      : ponr
+                        ? 'svg-node-box svg-node-ponr'
+                        : 'svg-node-box'
+                }
               />
 
               {/* Top Row */}
@@ -331,7 +331,7 @@ export function BluePlanetRouteSchematic({
             {spoilerSafe ? 'Act 4 Colossus (8)' : 'Giant of Babel (8)'}
           </text>
           <text x="794" y="564" fontSize="8.8" className="svg-subtitle">
-            38 ch · 29 Bestiary · 0 hid
+            38 chests · 29 enemies · 0 hidden
           </text>
         </g>
 

@@ -319,7 +319,7 @@ export default function App() {
   }
 
   const syncBadgeLabel = useMemo(() => {
-    if (!firebaseEnabled) return 'Local';
+    if (!firebaseEnabled) return 'On Device';
     if (syncStatus === 'conflict') return 'Conflict';
     if (syncStatus === 'syncing') return 'Syncing';
     if (syncStatus === 'synced' && user) return 'Synced';
@@ -356,7 +356,7 @@ export default function App() {
       {/* Main Twin-Moon Baron Command Menu */}
       <nav aria-label="Guide sections" className="ff4-window p-2.5">
         <p className="px-2 pb-2 font-display text-[11px] font-bold uppercase tracking-widest text-lunar">
-          Twin-Moon Ledger
+          Guide Sections
         </p>
         <ul className="space-y-1">
           {navItems.map((item) => {
@@ -442,7 +442,7 @@ export default function App() {
     magic: 'Magic, Summons & 15 Shops',
     party: '12 Party Members, Gear & Augments',
     bestiary: 'Bestiary Tracker',
-    achievements: 'Trophies & Edition Deltas',
+    achievements: 'Trophies & Editions',
   };
 
   return (
@@ -524,13 +524,13 @@ export default function App() {
               className={`ff4-rail-btn ${spoilerSafe ? 'ff4-rail-btn-active' : ''}`}
               aria-label={
                 spoilerSafe
-                  ? 'Spoiler-Safe Mode is ON. Activate to reveal late-game names.'
-                  : 'Spoiler-Safe Mode is OFF. Activate to redact late-game names.'
+                  ? 'Show late-game names'
+                  : 'Hide late-game names'
               }
               title={
                 spoilerSafe
-                  ? 'Spoiler-Safe Mode is ON (click to reveal late-game names globally)'
-                  : 'Spoiler-Safe Mode is OFF (click to redact late-game plot names)'
+                  ? 'Show late-game names throughout the guide'
+                  : 'Hide late-game names throughout the guide'
               }
             >
               {spoilerSafe ? (
@@ -547,12 +547,8 @@ export default function App() {
               type="button"
               onClick={() => updatePreferences({ theme: theme === 'dark' ? 'light' : 'dark' })}
               className="ff4-rail-btn"
-              aria-label={`Switch to ${theme === 'dark' ? 'Mount Ordeals Paladin light' : 'Lunar Eclipse dark'} theme`}
-              title={
-                theme === 'dark'
-                  ? 'Switch to Mount Ordeals Paladin (Light)'
-                  : 'Switch to Lunar Eclipse (Dark)'
-              }
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
             >
               {theme === 'dark' ? (
                 <Sun className="h-3.5 w-3.5 text-amber-200" aria-hidden="true" />
@@ -583,10 +579,10 @@ export default function App() {
               }`}
               aria-label={
                 firebaseEnabled
-                  ? `Cloud progress sync: ${syncBadgeLabel}`
-                  : 'Local browser save status'
+                  ? `Cloud account: ${syncBadgeLabel}`
+                  : 'Progress saved on this device'
               }
-              title="Cloud progress sync"
+              title={firebaseEnabled ? 'Cloud account' : 'Progress saved on this device'}
             >
               {firebaseEnabled ? (
                 <Cloud className="h-3.5 w-3.5 text-amber-200" aria-hidden="true" />
@@ -645,7 +641,7 @@ export default function App() {
             <Suspense
               fallback={
                 <div className="ff4-window p-6 text-center font-mono text-xs text-ink-muted">
-                  Loading Twin-Moon ledger section…
+                  Loading guide section…
                 </div>
               }
             >
@@ -677,6 +673,9 @@ export default function App() {
                   focusedStepId={focusedStepId}
                   onToggleKeepAwake={toggleKeepAwake}
                   onChangeFocusedStepId={setFocusedStepId}
+                  onChangePlatform={(nextPlatform) =>
+                    updatePreferences({ platform: nextPlatform })
+                  }
                   onToggleChecked={toggleChecked}
                   onToggleFocusMode={toggleFocusMode}
                   onNavigate={navigateTo}

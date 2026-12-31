@@ -76,7 +76,7 @@ for (const step of WALKTHROUGH_STEPS) {
     step.location,
     step.summary,
     step.partyChangeNote ?? '',
-    step.editionNote ?? '',
+    ...Object.values(step.editionDirections ?? {}).flat(),
     ...step.directions,
     ...step.pickupChecks.map((p) => `${p.label} ${p.location} ${p.note ?? ''}`),
     ...(step.bossCards ?? []).map((b) => `${b.name} ${b.tactics} ${b.killMoveWarning}`),

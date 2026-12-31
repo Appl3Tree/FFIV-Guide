@@ -13,19 +13,19 @@ const RECOVERY_CONFIG: Record<
   'permanent-missable': {
     label: 'Permanent Missable',
     shortLabel: 'Missable',
-    hint: 'Locked out forever after its one-visit dungeon, kill-order window, or collapse trigger closes.',
+    hint: 'You can’t get this later if you miss it here.',
     className: 'recovery-missable',
   },
   'pre-moon-cutoff': {
     label: 'Pre-Moon Cutoff',
     shortLabel: 'Pre-Moon',
-    hint: 'Complete before boarding the Lunar Whale / clearing the Act 4 Colossus (e.g., Yang Frying Pan → Knife).',
+    hint: 'Finish this before using the Lunar Whale to travel to the Moon.',
     className: 'recovery-pre-moon',
   },
   revisitable: {
     label: 'Revisitable',
     shortLabel: 'Revisitable',
-    hint: 'Accessible later in the run, including from a post-credits Clear Save outside the Crystal Palace.',
+    hint: 'You can come back for this later.',
     className: 'recovery-revisitable',
   },
   '3d-psp-only': {

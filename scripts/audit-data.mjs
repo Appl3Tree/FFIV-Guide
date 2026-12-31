@@ -206,8 +206,8 @@ assert.equal(BESTIARY_BY_NO['001'].name, 'Goblin');
 assert.equal(BESTIARY_BY_NO['007'].name, 'Flying Eyes');
 assert.ok(!BESTIARY_BY_NO['103'].isMissable, '#103 Green Dragon is NOT missable in PR (Mystery Egg)');
 assert.ok(
-  BESTIARY_BY_NO['175'].notes.includes('NO Reversal Gas'),
-  '#175 Dr. Lugae must explicitly note NO Reversal Gas in PR',
+  BESTIARY_BY_NO['175'].notes.includes('Reversal Gas is exclusive to the 3D Remake'),
+  '#175 Dr. Lugae must distinguish 3D Remake Reversal Gas from Pixel Remaster',
 );
 assert.ok(
   BESTIARY_BY_NO['175'].drops.some((d) => d.kind === 'drop' && d.item === "Dr. Lugae's Key"),

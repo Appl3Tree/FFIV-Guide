@@ -230,7 +230,7 @@ export function LunarHubView({
       done: metrics.secretSummonsDone,
       total: metrics.secretSummonsTotal,
       detail:
-        'Goblin, Bomb, Cockatrice & Mind Flayer — PR Slot-3 (~1.01%) drop rate; use item from menu for Summon Collector.',
+        'Goblin, Bomb, Cockatrice, and Mind Flayer (~1.01% drop rate in Pixel Remaster). Use each item from your inventory for Summon Collector.',
       view: 'magic',
       anchorId: 'secret-summons',
       progressClass: 'ff4-progress-paladin',
@@ -246,8 +246,8 @@ export function LunarHubView({
       value: metrics.stepsDone,
       max: orderedSteps.length,
       note: spoilerSafe
-        ? '24 verified stops across all 3 realms with live One-Time Cutoff gates and boss quick-cards.'
-        : '24 verified stops across Blue Planet, Underworld & Red Moon with live One-Time Cutoff gates and boss quick-cards.',
+        ? '24 step-by-step stops across all 3 realms with live One-Time Cutoff gates and boss quick-cards.'
+        : '24 step-by-step stops across Blue Planet, Underworld, and Red Moon with live One-Time Cutoff gates and boss quick-cards.',
     },
     {
       view: 'chests' as const,
@@ -256,7 +256,7 @@ export function LunarHubView({
       count: `${metrics.chestsDone}/${metrics.totalChests} ch · ${metrics.hiddenDone}/${metrics.totalHidden} hid`,
       value: metrics.chestsDone + metrics.hiddenDone,
       max: metrics.totalChests + metrics.totalHidden,
-      note: `All ${TOTAL_CHESTS} chests (${TOTAL_MISSABLE_CHESTS} missable), ${TOTAL_HIDDEN_ITEMS} hidden items (0 missable), and full PR Weapons, Armor, Consumables & 16 Key Items.`,
+      note: `All ${TOTAL_CHESTS} chests (${TOTAL_MISSABLE_CHESTS} missable), ${TOTAL_HIDDEN_ITEMS} hidden items (0 missable), plus complete Pixel Remaster Weapons, Armor, Consumables, and 16 Key Items.`,
     },
     {
       view: 'magic' as const,
@@ -265,7 +265,7 @@ export function LunarHubView({
       count: `${metrics.spellsDone} / ${MAGIC_SPELLS.length} spells`,
       value: metrics.spellsDone,
       max: MAGIC_SPELLS.length,
-      note: 'All 69 PR abilities (24 White, 24 Black, 15 Summons incl. 4 secret rare drops, 6 Ninjutsu) + 15 shops.',
+      note: 'All 69 Pixel Remaster abilities (24 White, 24 Black, 15 Summons including 4 secret rare drops, 6 Ninjutsu) and 15 shops.',
     },
     {
       view: 'party' as const,
@@ -274,7 +274,7 @@ export function LunarHubView({
       count: `${metrics.partyDone} / ${PARTY_MEMBERS.length} heroes`,
       value: metrics.partyDone,
       max: PARTY_MEMBERS.length,
-      note: 'Interactive 12-character timeline, PR auto-unequip vs 2D strip alerts, 3D Augments + 13 Namingway steps & PSP trials.',
+      note: 'Interactive 12-character timeline, Pixel Remaster auto-unequip vs. older 2D gear rules, 3D Remake Augments, 13 Namingway steps, and PSP trials.',
     },
     {
       view: 'bestiary' as const,
@@ -283,7 +283,7 @@ export function LunarHubView({
       count: `${metrics.bestiaryDone} / ${BESTIARY_COUNT} entries`,
       value: metrics.bestiaryDone,
       max: BESTIARY_COUNT,
-      note: 'All 197 PR monsters (#001–#197), 29 missables + 2 flee cautions, Patch v1.0.2 EXP note & Pink Tail Siren guide.',
+      note: 'All 197 Pixel Remaster monsters (#001–#197), 29 missables, 2 flee cautions, current EXP values, and Pink Tail Siren farming guide.',
     },
     {
       view: 'achievements' as const,
@@ -292,7 +292,7 @@ export function LunarHubView({
       count: `${metrics.achievementsDone} / ${ACHIEVEMENTS.length} trophies`,
       value: metrics.achievementsDone,
       max: ACHIEVEMENTS.length,
-      note: 'All 30 PS4/Steam trophies (1P/6G/9S/14B) vs 29 Xbox (1,000G) plus Pixel Remaster vs 3D Remake & PSP deltas.',
+      note: 'All 30 PS4/Steam trophies (1P/6G/9S/14B) vs. 29 Xbox achievements (1,000G), plus Pixel Remaster vs. 3D Remake and PSP differences.',
     },
   ] as const;
 
@@ -306,13 +306,13 @@ export function LunarHubView({
               <TwinMoonCrest className="h-12 w-12 shrink-0" decorative={false} />
               <div className="space-y-1">
                 <p className="font-mono text-xs font-semibold uppercase tracking-widest text-amber-200">
-                  Baron &amp; Lunar Crystal Observatory · Zero-Missable Ledger
+                  Baron &amp; Lunar Crystal Observatory · Zero-Missable Route
                 </p>
                 <h1 className="font-display text-2xl font-bold text-white sm:text-3xl">
                   Final Fantasy IV · Twin-Moon Paladin 100% Guide
                 </h1>
                 <p className="max-w-2xl text-xs leading-relaxed text-violet-100 sm:text-sm">
-                  Pixel Remaster baseline tracking all {TOTAL_CHESTS} treasure chests ({TOTAL_MISSABLE_CHESTS} missable), {TOTAL_HIDDEN_ITEMS} hidden items (0 missable), {BESTIARY_COUNT} bestiary entries (29 missable + 2 flee cautions), {MAGIC_SPELLS.length} spells &amp; summons, 12 party arcs, and 30 achievements—with 3D Remake &amp; PSP Complete Collection notes.
+                  Track all {TOTAL_CHESTS} chests ({TOTAL_MISSABLE_CHESTS} missable), {TOTAL_HIDDEN_ITEMS} hidden items, {BESTIARY_COUNT} Bestiary entries, {MAGIC_SPELLS.length} spells and summons, 12 party members, and 30 achievements in Pixel Remaster. Use the edition buttons for 3D Remake or PSP Complete Collection notes.
                 </p>
               </div>
             </div>
@@ -481,10 +481,10 @@ export function LunarHubView({
             />
             <div className="min-w-0 flex-1 space-y-1">
               <p className="font-bold text-ink">
-                Pixel Remaster Baseline: Auto-Unequip on Departure, 3,000-Gil Sirens &amp; ~1.01% Slot-3 Rare Summons / Pink Tail
+                Pixel Remaster: Gear, Arrows &amp; Rare Drops
               </p>
               <p className="leading-relaxed text-ink-secondary">
-                Departing allies automatically return equipped gear in PR, <strong className="text-ink">Hummingway Home</strong> sells <strong className="text-ink">Sirens (3,000 Gil)</strong>, Arrows are infinite, and all <strong className="text-ink">4 Secret Rare-Drop Summons + Pink Tail</strong> sit in Slot 3 (<strong className="text-ink">~1.01%</strong> per kill).
+                Departing allies automatically return equipped gear in Pixel Remaster, <strong className="text-ink">Hummingway Home</strong> sells <strong className="text-ink">Sirens (3,000 Gil)</strong>, Arrows are infinite, and all <strong className="text-ink">4 Secret Rare-Drop Summons and Pink Tail</strong> drop at about <strong className="text-ink">1.01%</strong> per kill.
                 {platform === '3d-remake'
                   ? ` 3D Remake Active: Plan 2 Augments on departing allies (Yang, Twins, Tellah, Cid, ${spoilerSafe ? 'Lunar Elder' : 'FuSoYa'}) before they leave, steal Darkness from Odin, watch for Dr. Lugae's Reversal Gas, and follow the 13-step Namingway quest.`
                   : platform === 'psp-complete'
@@ -501,10 +501,10 @@ export function LunarHubView({
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-base font-bold text-ink">
-              Choose Your Completion Playstyle
+              Choose What to Track
             </h2>
             <p className="text-xs text-ink-muted">
-              Scopes live One-Time Cutoff gates and dashboard progress without hiding permanent missable warnings.
+              Pick a goal to change what counts toward your progress. Every goal warns you about things you can miss for good.
             </p>
           </div>
         </div>

@@ -1,6 +1,6 @@
 # Final Fantasy IV Pixel Remaster — Content Verification Log
 
-Every numeric stat, chest tally, hidden-item count, Bestiary entry, shop price, spell learn level, and trophy requirement in `FFIV-Guide` has been cross-verified across multiple independent primary references (PC/Console Pixel Remaster datamines, JP Pixel Remaster databases, PSNProfiles API data, TrueAchievements Xbox API data, and GameFAQs PR guides).
+This log records the sources for Pixel Remaster stats, treasure, Bestiary entries, spells, and achievements, and for the separate 3D Remake and PSP Complete Collection notes. See [Unknown / Unverified Data](#unknown--unverified-data) for values not confirmed or for which sources disagree.
 
 ---
 
@@ -54,6 +54,23 @@ Every numeric stat, chest tally, hidden-item count, Bestiary entry, shop price, 
 | **Porom `Cry` & Twin `Twincast` Mechanics** | Older descriptions assigned 3D Remake’s DEF-halving to PR `Cry` and listed `Flare` as a Twincast output. | **Verified 2D/PR Algorithm (`Deathlike2` FAQ 54945, `GCGX`, FF Wiki):** In PR, Porom’s **`Cry`** halves **flee/escape timer** (halving enemy DEF is 3D Remake only!). **`Twincast`** rolls **`74.6% Pyro`** (10 MP each, Pow 120) / **`25% Comet`** (20 MP each, ignores Reflect) / **`0.4% Fail`** — never 50-MP `Flare`. |
 | **Dwarven Castle Developer’s Office** | Players expect the classic SNES/GBA/PSP secret staff battles behind Dwarven Castle’s 2F East Lali-ho Pub. | **REMOVED in Pixel Remaster (`GCGX` `develop.html`):** Entering the SE hidden wall in the Lali-ho Pub reveals only a memorial plaque: **`"Site of the 1991 Developers' Office"`**. Classic 7 joke staff battles (Katsuhisa Higuchi HP 2 `Lustful Lali-ho` drop; Tetsuya Takahashi HP 65,000 beaten via `Break`) and 3D Remake `Mopingway` / `Reach` Augment are documented in `DEVELOPERS_OFFICE_DELTA` & `EDITION_DELTAS`. |
 | **3D Remake 39 Augments ROM Stat Bonuses** | Older English GameFAQs FAQs (`mystery500`, `LunarianFuSoYa`) misstate Lv.71+ bonuses on `Dualcast`, `Bless`, and `Eye Gouge`. | **Verified against Japanese DS ROM tables (`cour89.com`, `ff4.wikidot.com`) & FF Wiki:** **`Dualcast`** = `MP+5, INT+1, SPI+1`; **`Bless`** = `SPI+1` (not `INT+1`); **`Eye Gouge`** = `SPD+1` (not `MP+5, INT+1`). Stat bonuses apply only when equipped in the 4 customizable battle slots at level-up. |
+
+---
+
+## Unknown / Unverified Data
+
+| Data point | Evidence and what the guide shows |
+|---|---|
+| **Spear and Artemis’s Bow accuracy (Pixel Remaster)** | [Vorxu’s weapon table](https://vorxu.com/final-fantasy-4-pixel-remaster/weapons) gives **99%** and **90%**. [GCGX’s Pixel Remaster weapon table](https://gcgx.games/ff4/re/weapon.html) gives **90** and **70**. Neither discrepancy is resolved by the other weapon fields; omit the two accuracy values pending a direct check, not the weapons’ other stats. |
+| **Fire Lance’s battle item cast** | The English description says **Fire**; the battle effect is **Fira** in [GCGX’s weapon table](https://gcgx.games/ff4/re/weapon.html) and [Vorxu’s effect column](https://vorxu.com/final-fantasy-4-pixel-remaster/weapons). Show the actual cast and note that the in-game description differs. |
+| **Ogrekiller’s price** | [Vorxu’s equipment data](https://vorxu.com/final-fantasy-4-pixel-remaster/weapons) and the Tomra shop list used by the guide give **45,000 gil**. GCGX’s general Pixel Remaster weapon table gives **25,000**. The guide retains the listed Tomra price, not the conflicting general-table value; the B2 chest is a free source. |
+| **Rosa’s earliest Teleport unlock (Pixel Remaster)** | [Vorxu’s character table](https://vorxu.com/final-fantasy-4-pixel-remaster/characters) lists it among Lv. 10 starting spells, whereas [GCGX’s starting list](https://gcgx.games/ff4/rosa.html) does not. It is available by her Tower of Zot return. The route does not rely on her casting it earlier, and the reference no longer calls the return an exact unlock. |
+| **Palom’s Drain and Rydia’s Meteor learn levels** | GameFAQs `mynockx` lists **Lv. 27** and **Lv. 61**. [Vorxu’s character spell lists](https://vorxu.com/final-fantasy-4-pixel-remaster/characters) use **Lv. 26** and **Lv. 60**, which are used consistently in this guide’s spell and character tables. The alternative levels are not presented as interchangeable. |
+| **Edge’s Mirage MP** | The learnset once showed **15 MP**, but the spell card and [Jinsoku’s Pixel Remaster Ninjutsu table](https://jinsoku.net/ff4/skill/ninjutsu.html) agree on **6 MP** at **Lv. 38**. Both guide views now use 6 MP. |
+| **Edward’s Sing odds** | Classic sources list 25% each for Lullaby, Alluring Air, Silent Verse, or no effect, with a guaranteed Toadsong if Edward is a toad. [Vorxu’s Pixel Remaster character guide](https://vorxu.com/final-fantasy-4-pixel-remaster/characters#edward) instead reports a 50% chance of Toadsong and 12.5% for each other result. Exact current Pixel Remaster odds are not shown because the classic roll alone cannot verify them. The command still lists what it does, its harp requirement, and its targets. |
+| **Yang’s Brace/Gird success and Palom’s Bluff bonus** | [Vorxu’s character guide](https://vorxu.com/final-fantasy-4-pixel-remaster/characters) lists Pixel Remaster Gird as +5 Defense at 50% success and Bluff at +10 Intelligence. Classic 2D notes describe self-Protect and +16 Intelligence (up to 99). Do not assume those classic figures apply to Pixel Remaster or the 3D Remake. |
+| **Elemental Lords rematch** | [GCGX’s separate edition tables](https://gcgx.games/ff4/elemental_lords.html) put Rubicante second in the original Super Famicom fight but last in Pixel Remaster. The walkthrough shows the verified Pixel Remaster phase order and HP thresholds; it is not a separate Bestiary entry, so its card does not send players to the standalone Rubicante fight. |
+| **Bonus areas and unobtainable Augments** | PSP/GBA bonus dungeon floor plans and the full 3D Remake New Game+ boss routes were not checked room by room against the Pixel Remaster sources; the guide gives edition-specific access notes only. Gil Toss and MP Efficiency cannot be obtained from the 39-Augment route and are not collectible entries. |
 
 ---
 

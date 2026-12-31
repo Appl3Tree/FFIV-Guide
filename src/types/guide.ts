@@ -125,6 +125,7 @@ export interface WalkthroughStep {
   isOneTimeDungeon?: boolean;
   summary: string;
   directions: readonly string[];
+  editionDirections?: Partial<Record<Exclude<GuidePlatform, 'pixel-remaster'>, readonly string[]>>;
   inlineShops?: readonly InlineShopStop[];
   bossCards?: readonly BossQuickCard[];
   linkedBestiaryNos?: readonly string[];
@@ -134,7 +135,6 @@ export interface WalkthroughStep {
   linkedAchievementIds?: readonly string[];
   pickupChecks: readonly RoutePickupCheck[];
   gate?: PreCutoffGate;
-  editionNote?: string;
   checkId: string;
 }
 
@@ -240,6 +240,7 @@ export interface PartyMemberEntry {
   jobTitle: string;
   joinAct: 1 | 2 | 3 | 4;
   status: 'final-five' | 'temporary-departs';
+  introTip: string;
   joinLeaveTimeline: string;
   gearStripNote: string;
   signatureCommands: readonly string[];

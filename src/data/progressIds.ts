@@ -22,7 +22,7 @@ export const PLAYSTYLE_META: Record<
     label: 'Story / Casual · Zero Missables',
     shortLabel: 'Story',
     description:
-      'All 24 chronological stops, key items, and EVERY permanent missable (38 missable chests across 4 PONRs, 29 missable Bestiary entries incl. Calcobrena & Barnabas-Z, and pre-Moon Knife) — zero rare-drop grinding.',
+      'All 24 chronological stops, key items, and every permanent missable (38 missable chests across 4 permanent cutoffs, 29 missable Bestiary entries including Calcobrena and Barnabas-Z, and the pre-Moon Knife) with zero rare-drop grinding.',
   },
   platinum: {
     label: 'Platinum / Achievements',
@@ -34,7 +34,7 @@ export const PLAYSTYLE_META: Record<
     label: 'True 100% Completion',
     shortLabel: 'True 100%',
     description:
-      'Everything in Platinum plus all 69 Pixel Remaster Spells & Summons (24 White, 24 Black, 15 Summons, 6 Ninjutsu) — exact 1:1 canonical completion count.',
+      'Everything in Platinum plus all 69 Pixel Remaster Spells & Summons (24 White, 24 Black, 15 Summons, 6 Ninjutsu) — every checklist item in the guide.',
   },
 };
 

@@ -348,7 +348,7 @@ export function MagicAndShopsView({
               Magic, Summons ({MAGIC_SPELLS.length}) &amp; 15-Shop Directory
             </h1>
             <p className="text-xs text-violet-100 sm:text-sm">
-              All {counts.whiteTotal} White, {counts.blackTotal} Black, {counts.summonTotal} Summons ({counts.standardSummonTotal} standard incl. Sylph + {counts.secretSummonTotal} secret rare-drop), {counts.ninjutsuTotal} Ninjutsu, and all {TOWN_SHOPS.length} PR shops.
+              All {counts.whiteTotal} White, {counts.blackTotal} Black, {counts.summonTotal} Summons ({counts.standardSummonTotal} standard including Sylph and {counts.secretSummonTotal} secret rare drops), {counts.ninjutsuTotal} Ninjutsu, and all {TOWN_SHOPS.length} Pixel Remaster shops.
             </p>
           </div>
 
@@ -429,13 +429,13 @@ export function MagicAndShopsView({
             <p className="leading-relaxed text-ink-secondary">
               <strong className="text-ink">Summon Master</strong> tracks all{' '}
               <strong className="text-ink">{counts.standardSummonTotal} non-secret summons</strong>{' '}
-              (including <strong className="text-ink">Sylph</strong> — non-missable in PR).{' '}
+              (including <strong className="text-ink">Sylph</strong>, which is not missable in Pixel Remaster).{' '}
               <strong className="text-ink">Summon Collector</strong> tracks the{' '}
               <strong className="text-ink">
                 {counts.secretSummonTotal} Secret Rare-Drop Summons
               </strong>{' '}
-              (<strong className="text-ink">Goblin, Bomb, Cockatrice, Mind Flayer</strong> — PR Slot 3{' '}
-              <span className="font-mono">~1.01%</span>; remember to <em>use each item from the Items menu</em>).
+              (<strong className="text-ink">Goblin, Bomb, Cockatrice, Mind Flayer</strong> — about a{' '}
+              <span className="font-mono">1.01%</span> drop rate per kill in Pixel Remaster; remember to <em>use each item from the Items menu</em>).
               Tellah&apos;s MP caps at <span className="font-mono">90 MP</span> (cannot menu-cast 99-MP Meteor), and Palom + Porom&apos;s{' '}
               <strong className="text-ink">Twincast</strong> rolls{' '}
               <span className="font-mono">74.6%</span> Pyro (10 MP each) /{' '}
@@ -642,7 +642,7 @@ export function MagicAndShopsView({
                   <span>{resolveSpoilerText(shop.town, shop.spoilerTown, spoilerSafe, false)}</span>
                   {shop.isMissable && (
                     <span className="rounded bg-amber-300 px-1 py-0.5 font-mono text-[9px] font-bold text-slate-950">
-                      PONR
+                      Cutoff
                     </span>
                   )}
                 </button>
@@ -723,7 +723,7 @@ export function MagicAndShopsView({
 
                   <div className="space-y-3 p-4 sm:p-5">
                     <p className="ff4-panel-muted px-3 py-2 text-xs leading-relaxed text-ink-secondary">
-                      <strong className="text-ink">PR Note:</strong> {ls.caveat}
+                      <strong className="text-ink">Pixel Remaster Note:</strong> {ls.caveat}
                     </p>
 
                     <div

@@ -87,7 +87,7 @@ export function BackupModal({
       if ((hadActiveRead || hadPendingAction) && openRef.current) {
         setFeedback({
           kind: 'err',
-          text: 'Pending backup action cancelled because the active account session changed. Please retry.',
+          text: 'Your account changed, so the backup wasn’t loaded. Please try again.',
         });
       }
     }
@@ -118,7 +118,10 @@ export function BackupModal({
     } catch (err) {
       setFeedback({
         kind: 'err',
-        text: err instanceof Error ? err.message : 'Unable to export backup JSON.',
+        text:
+          err instanceof Error && err.message.startsWith('This save exceeds the 1 MB backup limit.')
+            ? 'This backup is too large. Shorten your notes and try again.'
+            : 'Unable to save your backup file.',
       });
     }
   }
@@ -126,11 +129,11 @@ export function BackupModal({
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(exportBackupJson(state));
-      setFeedback({ kind: 'ok', text: 'Backup JSON copied to clipboard.' });
+      setFeedback({ kind: 'ok', text: 'Backup copied to clipboard.' });
     } catch {
       setFeedback({
         kind: 'err',
-        text: 'Clipboard unavailable in this browser context. Use Download Backup instead.',
+        text: 'Clipboard is unavailable in this browser. Use Save Backup File instead.',
       });
     }
   }
@@ -138,7 +141,12 @@ export function BackupModal({
   function applyBackup(raw: string) {
     const parsed = parseBackupJson(raw);
     if (!parsed.ok) {
-      setFeedback({ kind: 'err', text: parsed.error });
+      const text =
+        parsed.error === 'This backup file contains disallowed properties and cannot be imported.' ||
+        parsed.error === 'This backup file uses an unsupported save version.'
+          ? 'This backup file is not valid for this guide. Choose a backup saved by this guide.'
+          : parsed.error;
+      setFeedback({ kind: 'err', text });
       return;
     }
     onReplaceState(parsed.state);
@@ -186,7 +194,7 @@ export function BackupModal({
       if (sessionUidRef.current !== startedUid) {
         setFeedback({
           kind: 'err',
-          text: 'Backup restore cancelled because the active account session changed. Please retry.',
+          text: 'Your account changed, so the backup wasn’t loaded. Please try again.',
         });
         return;
       }
@@ -217,7 +225,7 @@ export function BackupModal({
       className="ff4-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Backup, Restore, and Lunar Ledger Notes"
+      aria-label="Backup, Restore, and Run Notes"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -229,7 +237,7 @@ export function BackupModal({
       >
         <div className="ff4-window-header flex items-center justify-between px-4 py-3">
           <h2 className="font-display text-base font-bold text-white">
-            Save Backup &amp; Lunar Ledger Notes
+            Save Backup &amp; Run Notes
           </h2>
           <button
             type="button"
@@ -245,28 +253,28 @@ export function BackupModal({
           {/* Export */}
           <section className="space-y-2">
             <div className="flex items-center justify-between">
-              <h3 className="font-display text-sm font-bold text-ink">Export Progress</h3>
+              <h3 className="font-display text-sm font-bold text-ink">Save Progress</h3>
               <span className="font-mono text-xs text-ink-muted">{checkedCount} items checked</span>
             </div>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={handleDownload} className="ff4-btn ff4-btn-primary">
                 <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download JSON Backup</span>
+                <span>Save Backup File</span>
               </button>
               <button type="button" onClick={handleCopy} className="ff4-btn">
                 <Copy className="h-4 w-4" aria-hidden="true" />
-                <span>Copy JSON</span>
+                <span>Copy Backup</span>
               </button>
             </div>
           </section>
 
           {/* Import */}
           <section className="space-y-2 border-t ff4-divider pt-4">
-            <h3 className="font-display text-sm font-bold text-ink">Restore Backup</h3>
+            <h3 className="font-display text-sm font-bold text-ink">Load Backup</h3>
             <div className="flex flex-wrap items-center gap-2">
               <label className="ff4-btn cursor-pointer">
                 <FileUp className="h-4 w-4" aria-hidden="true" />
-                <span>Choose JSON File</span>
+                <span>Load Backup File</span>
                 <input
                   type="file"
                   accept="application/json,.json"
@@ -279,9 +287,9 @@ export function BackupModal({
               rows={3}
               value={importText}
               onChange={handleImportTextChange}
-              placeholder="Or paste exported backup JSON here..."
+              placeholder="Or paste a saved backup here..."
               className="ff4-input font-mono text-xs"
-              aria-label="Paste backup JSON"
+              aria-label="Paste backup text"
             />
             <button
               type="button"
@@ -289,11 +297,11 @@ export function BackupModal({
               onClick={() => applyBackup(importText)}
               className="ff4-btn ff4-btn-baron"
             >
-              Restore Pasted JSON
+              Restore Pasted Backup
             </button>
           </section>
 
-          {/* Party & Siren Notes */}
+          {/* Personal Run Notes */}
           <section className="space-y-2 border-t ff4-divider pt-4">
             <div className="flex items-center justify-between">
               <label
@@ -301,7 +309,7 @@ export function BackupModal({
                 className="flex items-center gap-1.5 font-display text-sm font-bold text-ink"
               >
                 <StickyNote className="h-4 w-4 text-lunar" aria-hidden="true" />
-                <span>Party, Siren &amp; Augment Notes</span>
+                <span>Personal Run Notes</span>
               </label>
               <span className="font-mono text-xs text-ink-muted">
                 {state.notes.length} / {MAX_NOTES_LENGTH}
@@ -313,7 +321,7 @@ export function BackupModal({
               maxLength={MAX_NOTES_LENGTH}
               value={state.notes}
               onChange={(e) => onUpdateNotes(e.target.value)}
-              placeholder="Track Pink Tail Siren counts, 4 secret summon drops, Yang's Frying Pan timing, or 3D Remake Augment inheritance..."
+              placeholder="Jot down party reminders, shopping goals, rare drop attempts, or anything else for your playthrough..."
               className="ff4-input text-xs"
             />
           </section>

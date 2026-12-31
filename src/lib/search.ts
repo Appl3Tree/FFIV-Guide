@@ -60,11 +60,11 @@ const ICONIC_ITEM_SUMMARIES: readonly IconicItemSummary[] = [
   { id: 'item-weapon-holy-lance', name: 'Holy Lance', subtitle: 'Spear · ATK 109 · Holy + Ranged · B7 Plague', keywords: 'weapon spear kain plague b7 power unleashed sealed', spoilerKeywords: 'Lunar Subterrane', badge: 'Weapon' },
   { id: 'item-weapon-knife', name: 'Knife', subtitle: 'Throw Ammo · ATK 255 · 9,999 Throw! MISSABLE pre-Moon cutoff', keywords: 'weapon throw spoon kitchen knife edge yang frying pan fabul missable', spoilerKeywords: 'Zeromus', badge: 'Missable' },
   { id: 'item-weapon-fuma-shuriken', name: 'Fuma Shuriken', subtitle: 'Throw Ammo · ATK 80 · 50,000 gil at Kokkol’s Smithy', keywords: 'weapon throw edge kokkol smithy flan princess shuriken', badge: 'Weapon' },
-  { id: 'item-weapon-moonring-blade', name: 'Moonring Blade', subtitle: 'Thrown · ATK 40 · Back-row Flying Slayer · Sylvan Cave (PR name for Full Moon)', keywords: 'weapon thrown boomerang edge sylvan cave non-metallic flying full moon', badge: 'Weapon' },
-  { id: 'item-weapon-dreamers-harp', name: "Dreamer's Harp", subtitle: 'Harp · ATK 8 · 2H · Sleep proc · Edward initial gear', keywords: 'weapon harp edward sing sleep non-metallic initial', badge: 'Weapon' },
+  { id: 'item-weapon-moonring-blade', name: 'Moonring Blade', subtitle: 'Thrown · ATK 40 · Back-row Flying Slayer · Sylvan Cave (called Full Moon in classic versions)', keywords: 'weapon thrown boomerang edge sylvan cave non-metallic flying full moon', badge: 'Weapon' },
+  { id: 'item-weapon-dreamers-harp', name: "Dreamer's Harp", subtitle: 'Harp · ATK 8 · 2H · Sleep chance · Edward starting gear', keywords: 'weapon harp edward sing sleep non-metallic initial', badge: 'Weapon' },
   { id: 'item-weapon-dragons-whisker', name: "Dragon's Whisker", subtitle: 'Whip · ATK 55 · Back-row Paralysis · Dragon Slayer · Drop: #150 Blue Dragon', keywords: 'weapon whip rydia blue dragon rare drop', badge: 'Weapon' },
   { id: 'item-weapon-artemiss-bow', name: "Artemis's Bow", subtitle: 'Bow · ATK 80 · Drop: #142 Selene Guardian', keywords: 'weapon bow rosa selene guardian rare drop', badge: 'Weapon' },
-  { id: 'item-weapon-artemis-arrow', name: 'Artemis Arrow', subtitle: 'Arrow · ATK 75 · Dragon Slayer · Unlimited in PR · Steal: #142 Selene Guardian', keywords: 'weapon arrow unlimited steal selene guardian dragon slayer b4 b6', badge: 'Weapon' },
+  { id: 'item-weapon-artemis-arrow', name: 'Artemis Arrow', subtitle: 'Arrow · ATK 75 · Dragon Slayer · Unlimited in Pixel Remaster · Steal: #142 Selene Guardian', keywords: 'weapon arrow unlimited steal selene guardian dragon slayer b4 b6', badge: 'Weapon' },
   { id: 'item-armor-black-cowl', name: 'Black Cowl', subtitle: 'Headgear · DEF 5 · EVA 14 · STR/AGI/STA +3 · Blocks Sleep · Sealed Cavern B2', keywords: 'armor headgear black cowl sealed cavern b2 non-metallic sleep', badge: 'Armor' },
   { id: 'item-armor-black-belt-gi', name: 'Black Belt Gi', subtitle: 'Light Armor · DEF 10 · EVA 30 · STR/STA +5 · Dwarven Castle West Tower 3F', keywords: 'armor body light gi dwarven castle west tower non-metallic', badge: 'Armor' },
   { id: 'item-armor-prisoners-wear', name: "Prisoners' Wear", subtitle: 'Light Armor · DEF 1 · EVA 10 · Blocks Sleep · Cid & Rosa initial gear', keywords: 'armor body cloth prisoners wear cid rosa sleep non-metallic', badge: 'Armor' },
@@ -129,13 +129,13 @@ function sanitizeSafeText(text: string): string {
 }
 
 const BESTIARY_EXTRA_SPOILER_KEYWORDS: Readonly<Record<string, string>> = {
-  'bestiary-135': 'Giant of Babel PONR',
-  'bestiary-136': 'Giant of Babel PONR',
-  'bestiary-137': 'Giant of Babel PONR',
-  'bestiary-138': 'Giant of Babel PONR Siren',
-  'bestiary-139': 'Giant of Babel PONR Inner Path',
-  'bestiary-140': 'Giant of Babel PONR',
-  'bestiary-141': 'Giant of Babel PONR Stairwell',
+  'bestiary-135': 'Giant of Babel Cutoff',
+  'bestiary-136': 'Giant of Babel Cutoff',
+  'bestiary-137': 'Giant of Babel Cutoff',
+  'bestiary-138': 'Giant of Babel Cutoff Siren',
+  'bestiary-139': 'Giant of Babel Cutoff Inner Path',
+  'bestiary-140': 'Giant of Babel Cutoff',
+  'bestiary-141': 'Giant of Babel Cutoff Stairwell',
   'bestiary-155': "Zemus's Mind Lunar Subterrane",
   'bestiary-156': "Zemus's Breath Lunar Subterrane",
   'bestiary-157': 'Lunar Subterrane B5 Pink Tail Siren',
@@ -196,7 +196,7 @@ function buildDocuments(): readonly SearchDocument[] {
       ...(extraSpoiler ? { spoilerKeywords: extraSpoiler } : {}),
       view: 'walkthrough',
       anchorId: step.id,
-      badge: step.isOneTimeDungeon ? 'PONR' : `Act ${step.act}`,
+      badge: step.isOneTimeDungeon ? 'Cutoff' : `Act ${step.act}`,
     });
   }
 
@@ -265,7 +265,7 @@ function buildDocuments(): readonly SearchDocument[] {
   docs.push({
     id: 'search-item-battle-usable-weapons',
     kind: 'item',
-    title: 'Battle-Usable Spell-Casting Weapons (25 PR Weapons)',
+    title: 'Battle-Usable Spell-Casting Weapons (25 Pixel Remaster Weapons)',
     subtitle: 'Free 0-MP item casts: Sleep Blade, Defender, Fire/Ice/Holy Lance, Murasame, Masamune, Dancing Dagger, Gaia Hammer, Poison Axe, Elven Bow, 8 Rods & 6 Staves',
     keywords:
       'battle-usable weapons 25 cast item 0 mp sleep blade defender fire lance fira ice lance blizzara holy lance murasame protect masamune haste dancing dagger gaia hammer quake poison axe elven bow shell rod ice rod flame rod thunder rod polymorph rod of change fairy rod lilith rod osmose stardust rod comet staff poisona healing staff mythril staff basuna kinesis staff dispel rune staff silence sages staff life',
@@ -326,7 +326,7 @@ function buildDocuments(): readonly SearchDocument[] {
   docs.push({
     id: 'search-spell-character-learnsets',
     kind: 'spell',
-    title: 'Character Spell Learnsets Matrix (All 8 PR Casters)',
+    title: 'Character Spell Learnsets (All 8 Pixel Remaster Casters)',
     subtitle: 'Level-by-level learn tables for Cecil, Rydia, Rosa, Porom, Palom, Tellah (43/48), Edge & Lunar Elder',
     keywords:
       'character learnsets spell matrix level by level white black summon ninjutsu cecil rydia rosa porom palom tellah 90 mp missing 5 spells edge lunar elder',
@@ -479,7 +479,7 @@ function buildDocuments(): readonly SearchDocument[] {
   docs.push({
     id: 'search-party-command-mechanics',
     kind: 'party',
-    title: '12-Character Command Mechanics Table (PR / 2D vs 3D)',
+    title: '12-Character Command Mechanics Table (Pixel Remaster vs. 3D)',
     subtitle: 'Darkness, Cover, Jump, Summon, Recall pool, Sing AoE, Cry flee-halving, Twincast Pyro/Comet, Steal, Throw & Bless',
     keywords: sanitizeSafeText(
       [
@@ -499,7 +499,7 @@ function buildDocuments(): readonly SearchDocument[] {
     id: 'search-party-lv70-growth',
     kind: 'party',
     title: 'Lv.70+ Pixel Remaster Stat Growth Tables & Max-Stat Plans',
-    subtitle: 'Final Five fixed Lv.70 bases, PR zero-negative-growth rule, 29 rolls (Rydia all-99s, Edge 0 SPI)',
+    subtitle: 'Final Five fixed Lv.70 bases, zero negative stat growth, 29 rolls (Rydia all-99s, Edge 0 SPI)',
     keywords: sanitizeSafeText(
       [
         'lv.70 lv70 lv 70 lv71 lv 99 stat growth max stats zero negative roll 29 silver apple golden apple soma drop 0x exp',
@@ -533,8 +533,8 @@ function buildDocuments(): readonly SearchDocument[] {
   docs.push({
     id: 'search-party-developers-office',
     kind: 'party',
-    title: "Dwarven Castle Developer's Office (PR Removal & Legacy Staff Room)",
-    subtitle: `PR plaque: "${DEVELOPERS_OFFICE_DELTA.prPlaque}" · Legacy 7 staff joke battles, Lustful Lali-ho & 3D Reach Augment`,
+    title: "Dwarven Castle Developer's Office (Pixel Remaster Plaque & Classic Staff Room)",
+    subtitle: `Pixel Remaster plaque: "${DEVELOPERS_OFFICE_DELTA.prPlaque}" · Classic 7 staff joke battles, Lustful Lali-ho & 3D Reach Augment`,
     keywords: sanitizeSafeText(
       [
         "developers office developer's office 1991 plaque lali-ho pub dwarven castle removed pr lustful lali-ho reach augment mopingway nobuo uematsu hironobu sakaguchi",
@@ -553,11 +553,11 @@ function buildDocuments(): readonly SearchDocument[] {
   docs.push({
     id: 'search-party-augments-3d-catalog',
     kind: 'party',
-    title: '39-Augment 3D Remake Catalog (ROM-Verified Lv.71+ Bonuses)',
-    subtitle: 'All 39 obtainable 3D Augments, inheritance thresholds, Dualcast/Bless/Eye Gouge ROM stat fixes & NG+ carry-over',
+    title: '39-Augment 3D Remake List (Lv.71+ Stat Bonuses)',
+    subtitle: 'All 39 obtainable 3D Augments, inheritance thresholds, Dualcast/Bless/Eye Gouge stat bonus notes & NG+ carry-over',
     keywords: sanitizeSafeText(
       [
-        '39 augments 3d remake ds catalog dualcast bless eye gouge rom verified stat bonus gil toss mp efficiency dummied',
+        '39 augments 3d remake ds list catalog dualcast bless eye gouge stat bonus',
         ...AUGMENTS_3D_CATALOG.map((a) => `${a.name} ${a.statBonus}`),
       ].join(' '),
     ),

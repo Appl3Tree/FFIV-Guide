@@ -354,7 +354,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
   },
   {
     id: 'loc-tower-of-zot',
-    name: 'Tower of Zot (PONR #1)',
+    name: 'Tower of Zot (Cutoff #1)',
     act: 2,
     realm: 'Overworld',
     chestCount: 6,
@@ -385,14 +385,14 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
   },
   {
     id: 'loc-babel-underworld',
-    name: 'Tower of Babel — Underworld (PONR #2)',
+    name: 'Tower of Babel — Underworld (Cutoff #2)',
     act: 3,
     realm: 'Underworld',
     chestCount: 16,
     hiddenItemCount: 0,
     missableChestCount: 16,
     notableLoot: [
-      'Emergency Exit, Hi-Potion & Ether (1F — PR verified)',
+      'Emergency Exit, Hi-Potion & Ether (1F)',
       'Icebrand & Ice Lance (2F monster chests)',
       'Cat Claw (3F)',
       'Killer Bow (4F SE)',
@@ -432,7 +432,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
   },
   {
     id: 'loc-babel-overworld',
-    name: 'Tower of Babel — Overworld & Trap Floors (PONR #3)',
+    name: 'Tower of Babel — Overworld & Trap Floors (Cutoff #3)',
     act: 3,
     realm: 'Overworld',
     chestCount: 8,
@@ -569,7 +569,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
   },
   {
     id: 'loc-giant-of-babel',
-    name: 'Awakened Colossus (PONR #4)',
+    name: 'Awakened Colossus (Cutoff #4)',
     spoilerName: 'Giant of Babel',
     act: 4,
     realm: 'Moon',
@@ -626,10 +626,11 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
     jobTitle: 'Dark Knight → Light-Ascended Knight',
     joinAct: 1,
     status: 'final-five',
+    introTip: 'Front-row swordsman and party leader. Darkness spends a bit of HP to hit all enemies.',
     joinLeaveTimeline:
       'Permanent protagonist (Stops 1–24). Transforms at Mt. Ordeals Hall of Mirrors (Stop 10), resetting to Lv. 1 with Holy swords, Cover, and low-tier White Magic.',
     gearStripNote:
-      'PR: Auto-unequips old Dark Knight armor cleanly upon Mt. Ordeals transformation (safe to sell after Stop 10). Older 2D: Dark gear stays in inventory after transformation.',
+      'Pixel Remaster: Automatically returns old Dark Knight armor to your inventory upon Mt. Ordeals transformation (safe to sell after Stop 10). Older 2D: Dark gear stays in inventory after transformation.',
     signatureCommands: ['Darkness (Act 1)', 'Cover (Post-Ordeals)', 'White Magic (Post-Ordeals)'],
     prCommands: [
       {
@@ -661,10 +662,11 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
     jobTitle: 'Dragoon',
     joinAct: 1,
     status: 'final-five',
+    introTip: 'Front-row Dragoon whose Jump command lifts him out of harm’s way before crashing down for double damage.',
     joinLeaveTimeline:
       'Joins Stop 1 -> Leaves Stop 2 (Mist) -> Rejoins Stop 15 (Tower of Zot) -> Leaves Stop 21 (Sealed Cavern exit) -> Rejoins permanently Stop 22 (after Colossus CPU).',
     gearStripNote:
-      'PR: Auto-unequips on both departures (Stops 2 & 21). Older 2D/SNES/GBA/PSP: MUST strip before entering Mist Village AND before exiting Sealed Cavern!',
+      'Pixel Remaster: Automatically returns equipped gear on both departures (Stops 2 & 21). Older 2D/SNES/GBA/PSP: Manually unequip him before entering Mist Village and before exiting Sealed Cavern.',
     signatureCommands: ['Jump'],
     prCommands: [
       {
@@ -690,17 +692,18 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
     jobTitle: 'Summoner / Black Mage',
     joinAct: 1,
     status: 'final-five',
+    introTip: 'Back-row mage and summoner. Keep her in the back row and use her Rod from Items when saving MP.',
     joinLeaveTimeline:
       'Joins Stop 3 (Kaipo) -> Leaves Stop 8 (ship voyage after Fabul) -> Rejoins permanently Stop 16 (mid-Golbez battle in Dwarven Castle; loses White Magic, gains Shiva/Ifrit/Ramuh/Titan/Mist Dragon).',
     gearStripNote:
-      'PR: Auto-unequips at Stop 8 sea voyage. Older 2D/GBA/PSP: Strip before boarding the ship east of Fabul!',
+      'Pixel Remaster: Automatically returns equipped gear at Stop 8 sea voyage. Older 2D/GBA/PSP: Unequip before boarding the ship east of Fabul.',
     signatureCommands: ['Black Magic', 'Summon', 'White Magic (Act 1 only)'],
     prCommands: [
       {
         name: 'Summon (Call)',
         ct: 'Varies by Eidolon',
         prMechanics:
-          'Calls any acquired Eidolon (all 15 in PR: 11 standard incl. Sylph + 4 rare-drop item summons). Blocked by Silence; internal summon power scales from Power / 8. Watch endgame boss counter scripts (B5 Vault Dragon & B12 Finale counter Summons!).',
+          'Calls any acquired Eidolon (all 15 in Pixel Remaster: 11 standard including Sylph, plus 4 rare-drop item summons). Blocked by Silence; internal summon power scales from Power / 8. Watch endgame boss counter scripts (B5 Vault Dragon and the B12 final boss counter Summons).',
         delta3d: 'Adds customizable Whyt Eidolon (16 total summons).',
       },
     ],
@@ -716,17 +719,18 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
     jobTitle: 'Sage',
     joinAct: 1,
     status: 'temporary-departs',
+    introTip: 'Veteran back-row Sage who casts both White and Black Magic, plus Recall for a random spell.',
     joinLeaveTimeline:
       'Joins Stop 4 (Underground Waterway) -> Leaves Stop 5 (Damcyan 3F) -> Rejoins Stop 10 (Mt. Ordeals) -> Departs permanently Stop 15 (Tower of Zot Golbez scene).',
     gearStripNote:
-      'PR: Auto-unequips on both exits (Stops 5 & 15). Older 2D/GBA/PSP: MUST strip before Damcyan 3F AND before Tower of Zot 5F Golbez cutscene!',
+      'Pixel Remaster: Automatically returns equipped gear on both exits (Stops 5 & 15). Older 2D/GBA/PSP: Manually unequip before Damcyan 3F and before Tower of Zot 6F.',
     signatureCommands: ['White Magic', 'Black Magic', 'Recall'],
     prCommands: [
       {
         name: 'Recall (Remember)',
         ct: 'CT 1',
         prMechanics:
-          'Pre-Ordeals only (permanently lost after Mt. Ordeals summit!). Blocked by Silence; consumes MP normally; casts AoE even on single-target spells (Tornado, Death). Exact 2D/PR pool (rand 0..160): 20% Fail · 15% each Fire, Blizzard, Thunder, Toad · 5% each Break, Bio, Tornado, Death.',
+          'Available before Mt. Ordeals only (lost after the summit). Blocked by Silence and uses MP normally. Even single-target spells such as Tornado and Death hit all enemies. From a 0–160 roll: 20% failure; 15% each for Fire, Blizzard, Thunder, and Toad; 5% each for Break, Bio, Tornado, and Death.',
         delta3d:
           'CT 3 (Augment +5 MP, +1 INT): 31% Toad · 10% each Fire/Blizzard/Thunder · 6% each -ra · 4% each -ga · 3% each Bubble/Bravery/Faith.',
       },
@@ -744,17 +748,18 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
     jobTitle: 'Bard',
     joinAct: 1,
     status: 'temporary-departs',
+    introTip: 'Keep Edward in back. Use Sing to try to inflict a status effect, Heal to share a Potion, or Hide to leave the fight until you choose Return.',
     joinLeaveTimeline:
       'Joins Stop 5 (Damcyan Castle) -> Leaves Stop 8 (ship voyage after Fabul; recuperates in Troia Castle and aids via Twin Harp in Stop 14).',
     gearStripNote:
-      'PR: Auto-unequips on Fabul ship departure. Older 2D/GBA/PSP: Strip Lamia’s Harp and Ruby Ring before boarding the ship east of Fabul!',
+      'Pixel Remaster: Automatically returns equipped gear on the Fabul ship departure. Older 2D/GBA/PSP: Unequip Lamia’s Harp and Ruby Ring before boarding the ship east of Fabul.',
     signatureCommands: ['Sing', 'Hide', 'Salve (Heal)'],
     prCommands: [
       {
         name: 'Sing (Bardsong)',
         ct: 'CT 0',
         prMechanics:
-          'Requires a 2H Harp equipped; blocked by Silence. In PR, targets ALL enemies! Classic/GCGX roll: 25% each Lullaby (Sleep), Alluring Air (Confuse), Silent Verse (Silence), or Nothing — if Edward is Toad, 100% Toadsong! (Vorxu PR notes 50% Toad / 12.5% ×4.)',
+          'Requires a two-handed harp and is blocked by Silence. In Pixel Remaster, Sing targets all enemies and can inflict Sleep, Confuse, Silence, or Toad. In classic 2D, the chance is 25% each for Lullaby, Alluring Air, Silent Verse, or no effect; if Edward is a toad, he always sings Toadsong.',
         delta3d:
           'Player picks from 8 learned Bardsongs: Lv 9 Lullaby/Silent Verse/Alluring Air (70%), Lv 10 Life’s Anthem (Regen), Lv 20 Toadsong, Lv 30 Hog Call, Lv 40 Hastemarch (party Haste), Lv 50 Hero’s Rime (+10% all stats). PSP Harmony Ring -> Chant.',
       },
@@ -787,10 +792,11 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
     jobTitle: 'White Mage',
     joinAct: 1,
     status: 'final-five',
+    introTip: 'Dedicated back-row White Mage and archer. Use Aim for 100%-accurate bow shots and Pray for free healing attempts.',
     joinLeaveTimeline:
-      'Joins Stop 6 (Kaipo after Sand Ruby) -> Sits out Fabul defense & leaves Stop 8 -> Rejoins permanently Stop 15 (Tower of Zot 6F; automatically learns Teleport).',
+      'Rosa joins in Kaipo after you use the Sand Ruby (Stop 6) and leaves during the defense of Fabul (Stop 8). She rejoins permanently on Tower of Zot 6F (Stop 15), with Teleport available by then.',
     gearStripNote:
-      'PR: Auto-unequips cleanly; RE-EQUIP HER IMMEDIATELY upon rescuing her in Tower of Zot before Barbariccia! Older 2D/GBA/PSP/3D: Strip BEFORE volunteering to the King of Fabul (she leaves during the defense and is unavailable at the dock)!',
+      'Pixel Remaster: Automatically returns equipped gear when she leaves — just remember to re-equip her right after rescuing her in Tower of Zot before walking south. Older 2D/GBA/PSP/3D: Unequip her before volunteering to the King of Fabul.',
     signatureCommands: ['White Magic', 'Aim', 'Pray'],
     prCommands: [
       {
@@ -809,7 +815,7 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
       },
     ],
     roleTips:
-      'Indispensable endgame healer and buffer (Slow, Float, Reflect, Haste, Curaja, Full-Life). Because PR arrows are never consumed, equip Elven/Yoichi/Artemis’s Bow + Holy/Artemis/Yoichi Arrows from the back row (or Rune/Sage’s Staff for Spirit bonus).',
+      'Indispensable endgame healer and buffer (Slow, Float, Reflect, Haste, Curaja, Full-Life). Because arrows are never consumed in Pixel Remaster, equip Elven, Yoichi, or Artemis’s Bow with Holy, Yoichi, or Artemis Arrows from the back row (or Rune/Sage’s Staff for a Spirit boost).',
     augments3d: 'Final-five member; prime recipient for Omnicasting, Dualcast, Bless, and MP+50%.',
     pspNote: 'Swappable in Mysidia; Lunar Ruins trial vs Lunar Asura awards White Ring.',
   },
@@ -820,17 +826,18 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
     jobTitle: 'Monk',
     joinAct: 1,
     status: 'temporary-departs',
+    introTip: 'High-HP front-row Monk who dual-wields elemental claws and clears enemy groups with Kick.',
     joinLeaveTimeline:
       'Joins Stop 7 (Mt. Hobs) -> Leaves Stop 8 (Fabul ship) -> Rejoins Stop 11 (Baron Inn) -> Leaves Stop 17 (Tower of Babel Underworld 5F cannon room).',
     gearStripNote:
-      'PR: Auto-unequips on both exits (Stops 8 & 17). Older 2D/GBA/PSP: MUST strip elemental claws & Kenpo Gi before Fabul ship AND before entering Babel 5F cannon room!',
+      'Pixel Remaster: Automatically returns equipped gear on both exits (Stops 8 & 17). Older 2D/GBA/PSP: Unequip elemental claws and Kenpo Gi before boarding the Fabul ship and before opening the Babel 5F cannon room.',
     signatureCommands: ['Focus', 'Kick', 'Brace'],
     prCommands: [
       {
         name: 'Focus (Build Up)',
         ct: 'CT 4',
         prMechanics:
-          'Enters Charging state (M.DEF mult = 0 while charging), then strikes at 2× Attack Power (respects row, procs equipped claw status).',
+          'Enters Charging state (Magic Defense multiplier drops to 0 while charging), then strikes at 2× Attack Power (respects row and triggers equipped claw statuses).',
         delta3d:
           'CT 1; stackable up to 3× on next Attack or Kick. (GBA/PSP Deadly: 3× ATK at CT 8.)',
       },
@@ -839,13 +846,13 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
         ct: 'CT 1',
         prMechanics:
           'Physical AoE hitting all enemies: (AtkPow/2 − DEF) × AtkMult + rand. Deals 0 damage to Flans and cannot crit.',
-        delta3d: 'CT 2; applies equipped Claw element and status proc to all enemies.',
+        delta3d: 'CT 2; applies equipped Claw element and status chance to all enemies.',
       },
       {
         name: 'Brace (Endure)',
         ct: 'CT 1',
         prMechanics:
-          'Casts self-Protect (blocked by Silence; Vorxu PR notes +5 DEF at ~50% success).',
+          'Raises Yang’s own Defense by 5 about half the time in Pixel Remaster. Silence blocks it.',
         delta3d: 'Reliably cuts incoming damage by 75% (missable inherited Augment).',
       },
     ],
@@ -863,24 +870,25 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
     jobTitle: 'Black Mage',
     joinAct: 1,
     status: 'temporary-departs',
+    introTip: 'Fast-learning back-row Black Mage who learns Fira, Blizzara, and Thundara early and pairs with Porom for Twincast.',
     joinLeaveTimeline:
       'Joins Stop 9 (Mysidia) -> Departs Stop 11 (Castle Baron corridor immediately after defeating Cagnazzo).',
     gearStripNote:
-      'PR: Auto-unequips after Cagnazzo. Older 2D/GBA/PSP: MUST strip Flame/Ice/Thunder Rods & Wizard’s Hat BEFORE entering Castle Baron throne room!',
+      'Pixel Remaster: Automatically returns equipped gear after Cagnazzo. Older 2D/GBA/PSP: Unequip Flame/Ice/Thunder Rods and Wizard’s Hat before entering Castle Baron’s throne room.',
     signatureCommands: ['Black Magic', 'Bluff', 'Twincast (Pyro / Comet w/ Porom)'],
     prCommands: [
       {
         name: 'Bluff (Strengthen)',
         ct: 'CT 4',
         prMechanics:
-          'Raises Palom’s INT for the rest of battle (classic 2D: +16 INT stackable to 99; Vorxu PR: +10 INT per cast).',
+          'Raises Palom’s Intelligence for the rest of the battle: +10 per use in Pixel Remaster or +16 in classic 2D. It stacks up to 99.',
         delta3d: 'CT 1; temporarily doubles INT (2×) for the next magic attack.',
       },
       {
         name: 'Twincast (w/ Porom)',
         ct: 'Shared lock',
         prMechanics:
-          'Initiated from either twin; locks both (aborted if either KO’d/petrified). Exact PR roll (0..255): 74.6% Pyro (10 MP each, Pow 120, reflects in PR) · 25% Comet (20 MP each, Pow 20 PR / 80 2D, ignores Reflect!) · 0.4% Fail — NOT 50-MP Flare! Scales off higher-slot twin’s INT.',
+          'Started by either twin and locks both until cast (cancels if either is KO’d or petrified). Pixel Remaster odds: 74.6% Pyro (10 MP each, Power 120, reflects in Pixel Remaster) · 25% Comet (20 MP each, Power 20 in Pixel Remaster / 80 in classic 2D, ignores Reflect) · 0.4% Fail — never 50-MP Flare. Scales off the higher-slot twin’s INT.',
         delta3d:
           'Both allies must select Twincast (HP/MP sync check); unlocks Pyroblast, Comet, Twin Meteor, Bubble, Faith, Bravery & Ultima depending on pair.',
       },
@@ -899,18 +907,19 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
     jobTitle: 'White Mage',
     joinAct: 1,
     status: 'temporary-departs',
+    introTip: 'Back-row White Mage healer who pairs with Palom for Twincast and speeds up escapes with Cry.',
     joinLeaveTimeline:
       'Joins Stop 9 (Mysidia) -> Departs Stop 11 (Castle Baron corridor immediately after defeating Cagnazzo).',
     gearStripNote:
-      'PR: Auto-unequips after Cagnazzo. Older 2D/GBA/PSP: MUST strip Healing Staff & armor BEFORE entering Castle Baron throne room!',
+      'Pixel Remaster: Automatically returns equipped gear after Cagnazzo. Older 2D/GBA/PSP: Unequip Healing Staff and armor before entering Castle Baron’s throne room.',
     signatureCommands: ['White Magic', 'Cry', 'Twincast (Pyro / Comet w/ Palom)'],
     prCommands: [
       {
         name: 'Cry (Fake Tears)',
         ct: 'CT 4',
         prMechanics:
-          'In Pixel Remaster / 2D, Cry HALVES party flee/escape time (flusters enemies; stackable; does not cut dropped gil). It does NOT lower enemy defense in PR!',
-        delta3d: 'CT 1; completely reworked in 3D Remake to HALVE all enemies’ Defense (-50% DEF).',
+          'In Pixel Remaster and classic 2D, Cry halves your party’s flee/escape time (stackable; does not lower dropped gil). It does not lower enemy Defense in Pixel Remaster.',
+        delta3d: 'CT 1; completely reworked in 3D Remake to halve all enemies’ Defense (-50% DEF).',
       },
       {
         name: 'Twincast (w/ Palom)',
@@ -922,7 +931,7 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
       },
     ],
     roleTips:
-      'Keeps the party upright across Mt. Ordeals and Castle Baron with Cura, Protect, Slow, and Cry (PR halves flee/escape time; 3D Remake halves enemy DEF!). Pair with Palom for Twincast (Pyro / Comet) burst.',
+      'Keeps the party healthy across Mt. Ordeals and Castle Baron with Cura, Protect, Slow, and Cry (halves flee/escape time in Pixel Remaster; halves enemy Defense in the 3D Remake). Pair with Palom for Twincast burst damage.',
     augments3d:
       'Inherited Augments (Mysidia Elder after Cagnazzo): Twincast (0), Cry (>=1), plus Dualcast if twins receive 3 total Augments (>=1 each)!',
     pspNote:
@@ -935,10 +944,11 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
     jobTitle: 'Engineer',
     joinAct: 2,
     status: 'temporary-departs',
+    introTip: 'Sturdy front-row hammer fighter and airship engineer whose Peep command inspects enemy HP and weaknesses for 0 MP.',
     joinLeaveTimeline:
       'Joins Stop 11 (after Cagnazzo, piloting Enterprise) -> Leaves Stop 16 (Dwarven Castle before the Crystal Room battles).',
     gearStripNote:
-      'PR: Auto-unequips upon leaving in Dwarven Castle. Older 2D/GBA/PSP: Strip Mythril/Gaia Hammer & Mythril armor before leaving Cid with the dwarves!',
+      'Pixel Remaster: Automatically returns equipped gear upon leaving in Dwarven Castle. Older 2D/GBA/PSP: Unequip his hammer and armor before speaking to King Giott.',
     signatureCommands: ['Peep (Scan)'],
     prCommands: [
       {
@@ -964,6 +974,7 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
     jobTitle: 'Ninja',
     joinAct: 3,
     status: 'final-five',
+    introTip: 'Fast dual-wielding Ninja with Ninjutsu elemental attacks, unlimited Steal attempts, and defense-ignoring Throw damage.',
     joinLeaveTimeline:
       'Joins permanently Stop 18 (end of Cave of Eblan at Lv. 25, just before Tower of Babel Overworld).',
     gearStripNote: 'Permanent final-five member; never leaves after joining.',
@@ -973,19 +984,19 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
         name: 'Steal (Sneak)',
         ct: 'CT 0',
         prMechanics:
-          'Unlimited retries per battle in PR. Base rate: 5% if Enemy Lv ≥ Edge Lv, else 4 × (Edge Lv − Enemy Lv)% capped at 95%. Steals Slot-1 / most common item (use on #142 Selene Guardian for Artemis Arrows and #100/#101/#138 for Sirens!).',
+          'Unlimited retries per battle in Pixel Remaster. Base rate: 5% if Enemy Lv ≥ Edge Lv, else 4 × (Edge Lv − Enemy Lv)% capped at 95%. Steals the enemy’s Slot-1 / common item (great on #142 Selene Guardian for Artemis Arrows and #100/#101/#138 for Sirens).',
         delta3d: 'Same core odds; GBA/PSP adds Mug/Plunder via Hanzo Gloves.',
       },
       {
         name: 'Throw (Dart)',
         ct: 'CT 0',
         prMechanics:
-          'Consumes throwable weapon (Shuriken ATK 40, Fuma Shuriken ATK 80, missable Knife ATK 255). Ignores row, DEF, counters & most stats: Damage = Edge Lv × Weapon ATK + rand(0..98).',
+          'Consumes a throwing weapon (Shuriken ATK 40, Fuma Shuriken ATK 80, missable Knife ATK 255). Ignores row, DEF, counters, and most stats: Damage = Edge Lv × Weapon ATK + rand(0..98).',
         delta3d: 'CT 1 launch; remains premier uncountered endgame burst.',
       },
     ],
     roleTips:
-      'Dual-wields Katanas (Murasame + Masamune) and delivers uncountered 9,999 damage against the final boss by Throwing Yang’s missable Knife (255 ATK) and Fuma Shurikens (ATK 80)! Use Steal (unlimited per battle in PR!) for Sirens and Artemis Arrows.',
+      'Dual-wields Katanas (Murasame + Masamune) and delivers uncountered 9,999 damage against the final boss by Throwing Yang’s missable Knife (255 ATK) and Fuma Shurikens (ATK 80). Use Steal (unlimited retries per battle in Pixel Remaster) for Sirens and Artemis Arrows.',
     augments3d: 'Final-five member; steals the permanently missable Darkness Augment from Odin!',
     pspNote: 'Swappable in Mysidia; Lunar Ruins trial vs Lunar Ifrit awards Hanzo Gloves.',
   },
@@ -997,19 +1008,20 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
     jobTitle: 'Lunarian Sage',
     joinAct: 4,
     status: 'temporary-departs',
+    introTip: 'Master back-row sage who joins knowing every White and Black spell plus Bless for gradual party HP recovery.',
     joinLeaveTimeline:
       'Joins Stop 22 (Crystal Palace on the Red Moon) -> Departs permanently at the end of Stop 22 (after Colossus CPU battle, when Kain rejoins).',
     gearStripNote:
-      'PR: Auto-unequips after the Colossus CPU battle. Older 2D/GBA/PSP: Strip before triggering the CPU boss fight!',
+      'Pixel Remaster: Automatically returns equipped gear after the Colossus CPU battle. Older 2D/GBA/PSP: Unequip him before triggering the CPU boss fight.',
     signatureCommands: ['All 24 White Magic', 'All 24 Black Magic', 'Bless (Regen)'],
     prCommands: [
       {
         name: 'Bless (Regen)',
         ct: 'CT 0',
         prMechanics:
-          'Grants party-wide gradual HP recovery over time (0 MP; classic SNES timer never expired!).',
+          'Restores HP to the party gradually for 0 MP. In the original SNES release, the effect doesn’t wear off during battle.',
         delta3d:
-          'CT 2; completely changed in 3D Remake to gradually restore party MP instead of HP (+1 SPI ROM-verified Lv.71+ bonus!).',
+          'CT 2; completely changed in 3D Remake to gradually restore party MP instead of HP (+1 SPI Lv.71+ bonus).',
       },
     ],
     roleTips:
@@ -1192,7 +1204,7 @@ export const LV70_STAT_GROWTH: readonly Lv70StatGrowthEntry[] = [
       "1× all+1 + 13× (+2,0,+2,+2,+2) + 15× (+3,+3,0,+3,+3) [Whip] OR 13× (+2,0,+2,+2,+2) + 14× (+3,+3,0,+3,+3) + 2 free [Artemis's Bow]",
     targetLv99:
       "99 / 99 / 99 / 99 / 99 (ONLY Final-Five hero who reaches ALL 99s! Works w/ Dragon's Whisker or Artemis's Bow + Adamant Armor + Protect Ring)",
-    notes: 'Rydia’s massive +3 patterns make her the sole PR character capable of 99 in every single base stat.',
+    notes: 'Rydia’s strong +3 patterns make her the only Pixel Remaster character who can reach 99 in every base stat.',
   },
   {
     id: 'growth-edge',
@@ -1235,9 +1247,9 @@ export const CHOCOBO_MECHANICS: readonly ChocoboMechanicEntry[] = [
   {
     id: 'chocobo-black',
     kind: 'Black Chocobo',
-    locations: 'Chocobo Village (north of Troia) — also appears late-game in the Baron Chocobo Forest (GCGX)',
+    locations: 'Chocobo Village (north of Troia); also appears late in the game in the Baron Chocobo Forest',
     effect: 'Flies at low altitude across oceans (cannot cross mountains); required to reach Magnetic Cavern.',
-    rules: 'Can ONLY land on forest tiles, stays parked where you land, and flies straight back to its home forest when remounted.',
+    rules: 'Can only land on forest tiles, stays parked where you land, and flies straight back to its home forest when remounted.',
   },
   {
     id: 'chocobo-fat',
@@ -1245,17 +1257,17 @@ export const CHOCOBO_MECHANICS: readonly ChocoboMechanicEntry[] = [
     locations:
       'Bare 4-tile "chocobo-smelling" patch in any forest (Chocobo Village: front toe of front leg; hidden Gysahl Greens on back leg front toe + 2 at upper neck path), Dwarven Castle B1F, permanently inside the Lunar Whale (no Greens needed!), or anywhere via Gysahl Whistle (20,000G Hummingway Home / Lunar Vault B9 chest)',
     effect: 'Item storage bank holding 128 item types × 99 copies each ("Mmm... I can’t eat another bite...").',
-    rules: 'PR QoL: Since Pixel Remaster removed the classic inventory slot cap, Fat Chocobo is mainly for decluttering or banking overflow past 99 copies of an item.',
+    rules: 'Helpful tip: Since Pixel Remaster removed the classic inventory slot cap, Fat Chocobo is mainly for decluttering or banking overflow past 99 copies of an item.',
   },
 ];
 
 /**
- * Dwarven Castle Developer's Office — PR Removal Plaque & Legacy Staff Battles Reference.
+ * Dwarven Castle Developer's Office — Pixel Remaster Removal Plaque & Legacy Staff Battles Reference.
  */
 export const DEVELOPERS_OFFICE_DELTA: DevelopersOfficeDelta = {
   location:
     'Dwarven Castle 2F East -> hidden wall passage BETWEEN the Weapon & Armor shops -> Lali-ho Pub -> second secret passage in the Pub’s southeast (bottom-right) corner.',
-  prStatus: 'REMOVED in Pixel Remaster (just like Easy Type). Do not hunt for staff fights in PR!',
+  prStatus: 'Removed in Pixel Remaster — there are no staff battles to hunt for here.',
   prPlaque: 'Site of the 1991 Developers\' Office',
   legacyMainFloor:
     'In classic SNES (JP), PS1, GBA, and PSP Complete Collection, random encounters trigger on the main floor against 7 staff joke bosses (none resist statuses; most auto-end in 1–4 turns):',
@@ -1263,7 +1275,7 @@ export const DEVELOPERS_OFFICE_DELTA: DevelopersOfficeDelta = {
     {
       name: 'Katsuhisa Higuchi',
       hp: '2',
-      note: 'Self-destructs on physical hit -> 100% drop: Lustful Lali-ho (separate from PR’s 3 Act 4 hidden Grimoires!).',
+      note: 'Self-destructs on a physical hit and always drops Lustful Lali-ho (separate from Pixel Remaster’s 3 Act 4 hidden Grimoires).',
     },
     { name: 'Hiroyuki Ito', hp: '1,969', note: 'Joke encounter; battle ends automatically on turn 2.' },
     { name: 'Akihiko Matsui', hp: '1', note: 'Flees automatically on turn 3.' },

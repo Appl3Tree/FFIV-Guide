@@ -138,7 +138,7 @@ export function AchievementsView({
         <div className="ff4-window-header flex flex-wrap items-center justify-between gap-3 px-3.5 py-4 sm:px-5">
           <div className="space-y-1">
             <h1 className="font-display text-xl font-bold text-white sm:text-2xl">
-              Achievements, Trophies &amp; Edition Deltas
+              Achievements, Trophies &amp; Edition Differences
             </h1>
             <p className="text-xs text-violet-100 sm:text-sm">
               All 30 PS4 / Steam trophies (1P / 6G / 9S / 14B) vs. 29 Xbox achievements (1,000G) plus Pixel Remaster vs. 3D Remake &amp; PSP Complete differences.
@@ -334,7 +334,7 @@ export function AchievementsView({
           <div className="flex items-center gap-2">
             <Layers className="h-4 w-4 text-amber-200" aria-hidden="true" />
             <h2 className="font-display text-base font-bold text-white">
-              Edition Deltas: Pixel Remaster vs. 3D Remake vs. PSP Complete Collection
+              Edition Differences: Pixel Remaster vs. 3D Remake vs. PSP Complete Collection
             </h2>
           </div>
 

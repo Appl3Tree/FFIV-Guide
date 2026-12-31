@@ -1904,7 +1904,7 @@ const RAW_ITEMS: readonly RawItemTuple[] = [
     'Chest only',
     'Edge',
     'Edge-exclusive top ninja tunic with massive 70 EVA and 24 DEF.',
-    'Sealed Cavern & Deepest Lunar Vault B1 chests.',
+    'Deepest Lunar Vault B1 monster chest (Giant Warrior x2).',
     [],
     'revisitable',
   ],

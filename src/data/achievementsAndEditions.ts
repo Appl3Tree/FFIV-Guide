@@ -417,7 +417,7 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
     pixelRemaster:
       'Automatic unequip! Every departing party member automatically returns all equipped weapons and armor to your inventory.',
     remake3d:
-      'Automatic unequip on departure, PLUS departing allies leave behind 1–3 inherited Augments based on how many Augments you gave them.',
+      'Manual strip advised before departures (per Action’s DS guide), PLUS departing allies leave behind 1–3 inherited Augments based on how many Augments you gave them.',
     pspComplete:
       'MANUAL STRIP REQUIRED! Older 2D / GBA / PSP builds permanently keep equipped gear on leaving characters (strip before exit scenes!).',
   },

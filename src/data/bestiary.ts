@@ -2798,7 +2798,7 @@ const RAW_BESTIARY: readonly RawBestiaryTuple[] = [
     'None',
     'All standard status ailments',
     [],
-    'Optional sealed-weapon boss (Power Unleashed 2/4). Opens with Mega Flare (cast Reflect on party or heal up fast). NEVER cast Summons (triggers Mega Flare counter!); bounce Flare/Bio off ally Reflect + physicals.',
+    'Optional sealed-weapon boss (Power Unleashed 2/4). Opens with Mega Flare (heal fast with Curaja). Safe plan: skip Summons (counters with Mega Flare!) and use physicals/Throw + Flare/Bio bounced off ally Reflect. Conditional Reflect plan (mynockx/GCGX PR verified): once party Reflect is up and item/Asura healing is ready, summoning Bahamut bounces his Mega Flare counter back onto him.',
     { isBoss: true, spoilerName: 'Dark Bahamut' },
   ],
   [

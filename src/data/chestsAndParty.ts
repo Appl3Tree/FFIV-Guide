@@ -25,10 +25,10 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     chestCount: 18,
     hiddenItemCount: 2,
     missableChestCount: 0,
-    notableLoot: ['480 Gil (1F switch)', 'Ether', 'Elixir (East Tower B1F pot)', 'Bacchus’s Cider', 'Hermes Shoes', 'Unicorn Horn'],
+    notableLoot: ['480 Gil, Ether & Tent (1F treasury switch)', 'Elixir (East Tower B1F pot)', 'Bacchus’s Cider', 'Hermes Shoes', 'Unicorn Horn'],
     walkthroughStepId: 'step-11-baron-return',
     notes:
-      'Split across two visits: 3 chests on 1st visit (1F treasury switch behind guard) + 15 chests & 2 hidden items on 2nd visit (6 hidden stash + 4 East Tower 1F + 2 East Tower 2F + 3 East Tower 3F; pots in B1F & 3F). Odin waits in East Tower B2F late-game.',
+      'Split across two visits: 3 chests on 1st visit (1F treasury switch beside door outline: 480 Gil, Ether, Tent — NOT Potion!) + 15 chests & 2 hidden items on 2nd visit (6 east hidden stash + 4 East Tower 1F + 2 East Tower 2F + 3 East Tower 3F; pots in B1F & 3F). Odin waits in East Tower B2F late-game.',
     recovery: 'revisitable',
   },
   {
@@ -39,10 +39,10 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     chestCount: 6,
     hiddenItemCount: 8,
     missableChestCount: 0,
-    notableLoot: ['Phoenix Down x2', 'Gold Needle', 'Tent', 'Hourglass', '1,000 Gil (weapon shop passage)', 'Zeus’s Wrath'],
+    notableLoot: ['Dwarven Bread, Tent & Eye Drops (Inn secret room)', 'Phoenix Down x2', 'Gold Needle', 'Hourglass', '2,000 Gil & Zeus’s Wrath (weapon shop passage)', '1,000 Gil (west building)'],
     walkthroughStepId: 'step-11-baron-return',
     notes:
-      'Split across two visits: 3 chests (Inn wall-sword secret passage) & all 8 hidden items (3 pots, 2 waterfall pond, 3 NE tree path) on 1st visit + 3 chests on 2nd visit behind Baron Key doors (2 in weapon/armor shop passage + 1 western building).',
+      'Split across two visits: 3 chests (Inn crossed-swords secret room: Dwarven Bread, Tent, Eye Drops) & all 8 hidden items (3 Potion pots [Rosa’s house, Inn exterior, Inn bedroom], 2 SE pond via NE water [Tent, Hourglass], 3 NE tree path [Gold Needle, Phoenix Down x2]) on 1st visit + 3 chests on 2nd visit behind Baron Key doors (2 in weapon/armor shop passage + 1 western building).',
     recovery: 'revisitable',
   },
   {
@@ -147,7 +147,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     missableChestCount: 0,
     notableLoot: ['Holy Arrow', 'Tent', 'Potion', 'Gold Needle', '960 Gil'],
     walkthroughStepId: 'step-07-mt-hobs',
-    notes: 'West Trail (4 chests) + Summit path (1 chest). Revisitable anytime.',
+    notes: 'Trail / west door (4 chests: Tent, Potion, Gold Needle, 960 Gil) + Summit / east door (1 chest: Holy Arrow). Revisitable anytime.',
     recovery: 'revisitable',
   },
   {
@@ -198,7 +198,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     chestCount: 4,
     hiddenItemCount: 0,
     missableChestCount: 0,
-    notableLoot: ['Potion x2', 'Ether', 'Hi-Potion'],
+    notableLoot: ['Potion x2', 'Ether x2'],
     walkthroughStepId: 'step-10-mt-ordeals',
     notes: 'Entrance (2 chests) + Mountain Pass (2 chests). Revisitable anytime.',
     recovery: 'revisitable',
@@ -228,7 +228,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     chestCount: 4,
     hiddenItemCount: 3,
     missableChestCount: 0,
-    notableLoot: ['Ruby Ring', 'Polymorph Rod', 'Tiara', 'Clothes', 'Bomb Fragment x3 (hidden)'],
+    notableLoot: ['Gold Hairpin', 'Clothes', 'Ruby Ring', 'Polymorph Rod (Rod of Change)', 'Bomb Fragment x3 (hidden)'],
     walkthroughStepId: 'step-12-enterprise-sweep',
     notes: 'Rebuilt on 2nd visit once you have the Enterprise: 4 chests + 3 hidden Bomb Fragments (2 via secret east passage from shop well, 1 in NE dark grass by water).',
     recovery: 'revisitable',
@@ -452,7 +452,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     chestCount: 4,
     hiddenItemCount: 2,
     missableChestCount: 0,
-    notableLoot: ['2,000 Gil', 'Dry Ether', 'Bomb Core', 'Antarctic Wind & Bestiary (NW house pots)'],
+    notableLoot: ['Bomb Fragment', "Zeus's Wrath", 'Dry Ether', '2,000 Gil', 'Antarctic Wind & Bestiary (NW house pots)'],
     walkthroughStepId: 'step-20-underworld-sidequests',
     notes: 'All 4 chests and both hidden pots are inside the northwest house.',
     recovery: 'revisitable',
@@ -505,7 +505,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     chestCount: 2,
     hiddenItemCount: 1,
     missableChestCount: 0,
-    notableLoot: ['Elixir', 'Cabin / Cottage', 'Grimoire (1F bookshelf — Act 4 unlock)'],
+    notableLoot: ['Hell Claw', 'Cat Claw', 'Grimoire (1F bookshelf — Act 4 unlock)'],
     walkthroughStepId: 'step-20-underworld-sidequests',
     notes:
       '2 chests next to sleeping Yang. Return in Act 4 after Bahamut + the Colossus to claim the final hidden Grimoire from the 1F bookshelf.',
@@ -519,7 +519,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     chestCount: 19,
     hiddenItemCount: 0,
     missableChestCount: 0,
-    notableLoot: ['Light Sword', 'Kotetsu', 'Black Cowl', 'Black Garb', 'Light Curtain', 'Elixir', 'Fuma Shuriken'],
+    notableLoot: ['Light Sword', 'Kotetsu x2', 'Black Cowl', 'Light Curtain', 'Elixir', 'Fuma Shuriken', 'Bell of Silence'],
     walkthroughStepId: 'step-21-sealed-cavern',
     notes: 'B1 (5), B2 (9), B3 (5); B4–B5 have 0 chests. Every door is a Trap Door (#126). Revisitable via Falcon.',
     recovery: 'revisitable',
@@ -705,7 +705,7 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
       },
     ],
     roleTips:
-      'Keep in the back row with Whips (Blitz Whip / Dragon’s Whisker) or Stardust Rod. Chocobo bypasses Antlion counters; Bio/Shiva/Ramuh/Leviathan/Bahamut dominate Acts 3–4. Avoid casting summons on B5 Vault Dragon or final boss (harsh counters).',
+      'Keep in the back row with Whips (Blitz Whip / Dragon’s Whisker) or Stardust Rod. Chocobo bypasses Antlion counters; Bio/Shiva/Ramuh/Leviathan/Bahamut dominate Acts 3–4. Avoid summons on the final boss (Bio counter); on B5 Vault Dragon, only summon Bahamut when party Reflect is active to bounce the Mega Flare counter.',
     augments3d: 'Final-five member; prime recipient for Dualcast, Fast Talker, Bluff, and Limit Break. Gains customizable Whyt summon.',
     pspNote: 'Swappable in Mysidia; Lunar Ruins trial vs Lunar Mist Dragon awards Mist Ring.',
   },
@@ -790,7 +790,7 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
     joinLeaveTimeline:
       'Joins Stop 6 (Kaipo after Sand Ruby) -> Sits out Fabul defense & leaves Stop 8 -> Rejoins permanently Stop 15 (Tower of Zot 6F; automatically learns Teleport).',
     gearStripNote:
-      'PR: Auto-unequips when leaving after Fabul; RE-EQUIP HER IMMEDIATELY upon rescuing her in Tower of Zot before fighting Barbariccia! Older 2D: Strip before boarding Fabul ship.',
+      'PR: Auto-unequips cleanly; RE-EQUIP HER IMMEDIATELY upon rescuing her in Tower of Zot before Barbariccia! Older 2D/GBA/PSP/3D: Strip BEFORE volunteering to the King of Fabul (she leaves during the defense and is unavailable at the dock)!',
     signatureCommands: ['White Magic', 'Aim', 'Pray'],
     prCommands: [
       {
@@ -1061,8 +1061,8 @@ export const NAMINGWAY_STEPS: readonly {
   {
     step: 5,
     name: 'Campingway',
-    location: 'Any Chocobo Forest',
-    reward: 'Give him a Tent to advance the questline.',
+    location: 'Chocobo Forest (south of Mt. Ordeals)',
+    reward: 'Buys your entire Tent stack for a flat 300 gil (bring 1 Tent for best profit) to advance the questline.',
   },
   {
     step: 6,

@@ -34,15 +34,17 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeHiddenItems: 9,
     missableChestCount: 0,
     summary:
-      'Clear the Red Wings airship prologue, sweep the first 3 Castle Baron chests behind the treasury switch, loot 3 Inn secret-passage chests + all 8 hidden items in Town of Baron, and visit the southwest Chocobo Forest.',
+      'Clear the Red Wings prologue, open Castle Baron’s 3 treasury chests (480 Gil, Ether, Tent), loot Baron Inn’s secret room (Dwarven Bread, Tent, Eye Drops) plus all 8 Town of Baron hidden items, and visit Chocobo Forest #1.',
     directions: [
-      'Complete the Red Wings prologue battles (#003 Floating Eyeball and #037 Zu auto-log here) and receive the Bomb Ring from the King of Baron.',
-      'Before resting in Cecil’s West Tower bedroom, walk to the 1F treasury room on the east side and press the hidden wall switch behind the guard to loot 3 chests (480 Gil, Potion, Tent).',
-      'Speak with Rosa and Cid, sleep in Cecil’s room, and depart Castle Baron with Kain (you can return for the remaining 15 Castle Baron chests in Act 2).',
-      'In Town of Baron: inspect the entrance pot, Inn pot, and the 4-pot cluster north of the Inn for 3 hidden Potions.',
-      'Inside Baron Inn, examine the crossed swords on the wall to open a secret passage with 3 chests (Town of Baron 3/6; the remaining 3 unlock with Baron Key in Act 2).',
-      'Walk into the northeast waterfall pond for 2 hidden items (Tent, Hourglass), then take the hidden northeast tree path around the water for 3 more hidden items (Phoenix Down x2, Gold Needle) — 8/8 Town of Baron hidden items complete!',
-      'Visit the Chocobo Forest southwest of Baron on the world map and pick up the hidden Gysahl Greens from the sparkling grass patch (1/6 Chocobo locations for Adventurous Wayfarer).',
+      'Prologue: Finish the scripted Red Wings battles to log #003 Floating Eyeball and #037 Zu. Take the Bomb Ring from the king, then go south and downstairs.',
+      'Castle Baron 1F treasury: At the east guard, press the wall switch beside the door outline. Open the left, middle, and right chests for 480 Gil, Ether, and Tent. The other 15 castle chests are covered in Stop 11.',
+      'West Tower: Go up the west stairs, past Rosa, and north along the outside walkway past Cid. Climb the tower to Cecil’s bedroom and rest; Kain joins in the morning.',
+      '3D Remake only — absent in PR: Namingway 1/13. Speak to Namingway inside the West Tower on the way to Cecil’s bedroom.',
+      'Baron town — three Potions: Check the pot outside the Inn (to the right of the town entrance), the pot by Rosa’s house (between buildings farther north), and the pot in the Inn bedroom.',
+      'Baron Inn — three chests: Follow the east wall upstairs and examine the crossed swords. Walk into the opened passage for Dwarven Bread, Tent, and Eye Drops. The three other town chests require the Baron Key.',
+      'Baron town — southeast pond: Take the stairs into the water near the dancer at the north end of town. Follow the channel south to the dead end and check both spots at the edge of the pond for Tent and Hourglass.',
+      'Baron town — northeast trees: Walk into the trees just north of the woman at the northeast opening. Follow the hidden path to the grass and check all three spots: a Phoenix Down on the way in, Gold Needle farther along, and another Phoenix Down at the south end. That’s all eight hidden items.',
+      'Supplies and Chocobo Forest #1: Top up Potions and Phoenix Downs at the item shop. Leave town and head southwest to the small forest. Take four steps north from its entrance and examine to the right for Gysahl Greens. The White Chocobo restores MP. Head northwest across the bridge to Mist Cave.',
     ],
     inlineShops: [
       {
@@ -63,14 +65,14 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     pickupChecks: [
       {
         id: 'pickup-baron-1st-six-chests',
-        label: 'Castle Baron 1F Switch (3) + Town of Baron Inn Passage (3)',
+        label: 'Castle Baron 1F Treasury (480 Gil, Ether, Tent) + Baron Inn Secret Room (Dwarven Bread, Tent, Eye Drops)',
         location: 'Castle & Town of Baron',
         category: 'chest-sweep',
         recovery: 'revisitable',
       },
       {
         id: 'pickup-baron-town-eight-hidden',
-        label: 'All 8 Hidden Items in Town of Baron (pots, waterfall, NE trees)',
+        label: 'All 8 Hidden Items in Town of Baron (3 Potion pots, SE pond Tent/Hourglass, NE trees Gold Needle/Phoenix Down x2)',
         location: 'Town of Baron',
         category: 'hidden-item',
         recovery: 'revisitable',
@@ -91,7 +93,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       },
     ],
     editionNote:
-      '3D Remake: Visit Namingway in Castle Baron West Tower to begin the 13-step Namingway quest before leaving!',
+      '3D Remake only — absent in PR: Namingway Step 1/13 starts in Castle Baron West Tower. In Pixel Remaster, Namingway is simply a classic rename NPC inside Baron’s Devil’s Road training basement.',
   },
   {
     id: 'step-02-mist-cave',
@@ -104,7 +106,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     location: 'Mist Cave · Village of Mist',
     recommendedLevel: 'Lv. 10–11',
     partyChangeNote:
-      'Kain leaves upon entering Mist Village. PR: Auto-unequips Kain’s gear cleanly. Older 2D / GBA / PSP: Strip Kain’s Spear & armor manually before entering Mist!',
+      'Kain leaves upon entering Mist Village. PR: auto-unequips Kain’s gear cleanly. Classic 2D / GBA / PSP / 3D: manually strip Kain’s Spear, Shield & armor BEFORE stepping into Mist Village!',
     chestDelta: 4,
     cumulativeChests: 10,
     hiddenItemDelta: 0,
@@ -113,10 +115,12 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Loot all 4 Mist Cave chests, defeat Mist Dragon without attacking its Mist form, and trigger the Bomb Ring event in Mist.',
     directions: [
-      'Cross the northwest mountain pass into Mist Cave and sweep all 4 chests along the single cavern floor (Potion x2, Eye Drops, Tent).',
-      'Heal to full before approaching the northern exit where Mist Dragon ambushes you.',
-      'Defeat Mist Dragon (respect its Mist phase completely!), then exit north and enter the Village of Mist.',
-      'Watch the Bomb Ring cutscene (unlocks Inflammatory Decisions) and complete the scripted encounter.',
+      '3D Remake only — absent in PR: Namingway 2/13. Talk to Mappingway just inside Mist Cave for the Wayfarer’s Map. Explore every branch for five Potions at 100%. Complete each one-time dungeon map before leaving it if you want the Treasure Hunter Augment.',
+      'Mist Cave — approach: Follow the entry path east and up the stairs to a Potion. Cross the bridge east and take the upper-right branch to Eye Drops.',
+      'Mist Cave — lower fork: Backtrack down the steps. At the next fork, take the lower steps west and up for the Tent. Return to the fork and go southeast for the second Potion.',
+      'Mist Dragon: Heal before climbing north to the mist wall. Attack with Cecil and Jump with Kain while it’s solid. Hold attacks and heal or Defend during mist form; hitting it then triggers Cold Mist.',
+      'Before entering Mist Village: PR returns Kain’s gear automatically. Classic 2D / GBA / PSP and DS: remove his spear, shield, and armor here. Exit the cave and head east into Mist to trigger the Bomb Ring scene.',
+      'Road to Kaipo: Finish the scripted encounter. When control returns, take the child north into the desert, then east and north to the oasis. Save on the world map before crossing into town.',
     ],
     bossCards: [
       {
@@ -146,7 +150,8 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
-    editionNote: '3D Remake: Talk to Mappingway inside Mist Cave (Step 2/13) for the Wayfarer’s Map.',
+    editionNote:
+      '3D Remake only — absent in PR: Mappingway (Step 2/13) unlocks map-completion rewards; PR has no floor-completion rewards or Treasure Hunter Augment.',
   },
   {
     id: 'step-03-kaipo',
@@ -167,10 +172,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Save outside Kaipo before triggering the Inn fight so you kill #021 General BEFORE the 3 Baron Soldiers, grab Kaipo’s hidden Ether, and visit sick Rosa.',
     directions: [
-      'Fight Desert Sahagin, Hundlegs, and Sand Worm in the desert outside Kaipo to log them and save on the world map.',
-      'Enter Kaipo and walk to the Inn — in the scripted night battle against #021 General + 3 Baron Soldiers, focus and KILL #021 General FIRST! If all 3 Baron Soldiers die first, General flees immediately.',
-      'After Rydia joins, inspect the top pot directly above the Weapon Shop for Kaipo’s 1 hidden Ether.',
-      'Upgrade Rydia’s gear at the shops, then visit the northeast house to check on sick Rosa (mandatory story flag so Tellah joins in the Underground Waterway!).',
+      'Outside Kaipo: Fight Hundlegs and Sand Worm here if you need their entries. Save before entering town: the inn ambush starts automatically.',
+      'Inn ambush — kill the General first: Use Cecil’s regular Attack on #021 General. Heal with Potions as needed. Do not use Darkness or kill the last soldier before General goes down, or he flees. Finish the soldiers and confirm his entry after the fight.',
+      'Morning in Kaipo: Search the upper pot behind the weapon shop for Ether. Move Rydia to the back row; she can use Rod from Items for free damage. Buy Leather Cap and Leather Garb if she needs protection; a free Iron Armlet is in the next cave.',
+      'Northeast house: Talk to Rosa about the Sand Ruby. The Underground Waterway entrance is northeast of Kaipo.',
+      '3D Remake only — absent in PR: Namingway 3/13. In Rosa’s house, have Livingway show you the Bestiary and talk to Rosa for Auto-Potion. Fat Chocobo gets the Bestiary menu after Recordingway. Keep Auto-Potion unassigned if you want to use it for a departing ally’s inheritance.',
     ],
     inlineShops: [
       {
@@ -204,7 +210,8 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
-    editionNote: '3D Remake: Speak to Livingway in Kaipo (Step 3/13) to unlock the Bestiary.',
+    editionNote:
+      '3D Remake only — absent in PR: Livingway (Step 3/13) and Rosa’s Auto-Potion Augment exist only in the 3D remake; PR Bestiary is unlocked from the start.',
   },
   {
     id: 'step-04-waterway-lake',
@@ -226,11 +233,14 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Recruit Tellah, loot all 18 Waterway chests (including the 3-chest secret room behind the wide waterfall) and all 4 Subterranean Lake Hades-set chests, then defeat Octomammoth.',
     directions: [
-      'Enter Underground Waterway north of Kaipo and recruit Tellah. Loot 4 chests in South Entrance (including Shadowblade for Cecil).',
-      'Before descending to B2, walk through the wide waterfall on the right to enter the hidden chamber holding 3 high-value chests (X-Potion, Dry Ether, Phoenix Down).',
-      'Sweep B2 (3 chests), B3 (2 chests), North B2 (2 chests), and North Entrance (4 chests) — verify 18/18 Waterway chests before jumping down the waterfall to Subterranean Lake!',
-      'Inside Subterranean Lake, loot B2 (2 chests: Hades Helm, Hades Gloves) and B1 (2 chests: Hades Armor, Hermes Shoes) and equip the full Hades set on Cecil.',
-      'Use a Tent at the save point, heal up, and defeat Octomammoth at the northern exit.',
+      'Waterway South B1 — entrance: Go north for Potion and Maiden’s Kiss. Return to the entrance, take the west fork for Tent, then continue north and speak to Tellah.',
+      'Waterway South B1 — waterfalls: Cross the bridge east of Tellah and follow the path south into the water. Climb the narrow left waterfall for Iron Armlet. Wade west and south through the wide waterfall for X-Potion, Dry Ether, and Phoenix Down. Backtrack to Tellah’s spot and take the north stairs.',
+      'Waterway South B2: Cross the water north for Potion, then wade south to the west bank for Ether. Return east and cross the south bridge to the save room; Tellah uses a Tent. Take the upper exit, turn right then up for Ice Rod, then wade south, east, and north to B3.',
+      'Waterway B3: Go south for 580 Gil and Bomb Fragment; then follow the path to North B2.',
+      'Waterway North B2: Push into the apparent dead end on the left. Follow the hidden passage all the way around to Feathered Cap on the right. Return through the passage and take the opening by the stairs for Potion. Climb to North B1.',
+      'Waterway North B1: Take the northwest branch for Ether and Antarctic Wind. Cross the east bridge and turn south for Hourglass and Shadowblade. Equip the sword. Exit north after all 18 chests; use a Tent and save on the world map before entering the separate lake to the northwest.',
+      'Subterranean Lake B2: Step in the water at the entrance to ride the falls down. Get onto dry ground and go south for Hades Helm and Hades Gloves. Take the north door to B1.',
+      'Subterranean Lake B1: Head east for Hermes Shoes and Hades Armor. Equip the Hades pieces, heal, then go north in the water to Octomammoth. Attack with Cecil’s Shadowblade; use Thunder or Chocobo and let Tellah heal. After the fight, leave through the waterfall, then curve west and north to Damcyan.',
     ],
     bossCards: [
       {
@@ -279,7 +289,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     location: 'Damcyan Castle',
     recommendedLevel: 'Lv. 14',
     partyChangeNote:
-      'Tellah leaves on 3F; Edward joins with the Hovercraft. PR: Auto-unequips Tellah. Older 2D / GBA / PSP: Strip Tellah before climbing to 3F!',
+      'Tellah leaves on 3F; Edward joins with the Hovercraft. PR: auto-unequips Tellah cleanly. Classic 2D / GBA / PSP / 3D: manually strip Tellah BEFORE climbing to 3F!',
     chestDelta: 10,
     cumulativeChests: 42,
     hiddenItemDelta: 3,
@@ -288,9 +298,10 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Sweep Damcyan’s eastern Jail secret passage (9 chests + 3 hidden pots) and the 2F Tent chest before recruiting Edward and claiming the Hovercraft.',
     directions: [
-      'After the Red Wings bombing cutscene, enter Damcyan Castle and veer right into the eastern Jail entrance FIRST.',
-      'Step through the upper-right hidden wall in the Jail for 3 chests (Ruby Ring, Feathered Cap, Crossbow), then loot all 6 chests and inspect 3 of the 4 pots in Jail B1/B2 for 3 hidden items (Holy Arrow, Iron Arrow, Elixir).',
-      'Return to the main castle, grab the 1 chest on 2F (Tent), and climb to 3F to trigger Anna’s scene — Tellah leaves, Edward joins, and you gain the Hovercraft.',
+      'Eastern jail — switch and false wall: Enter the castle grounds, step south of the main door, and follow the east exterior wall to the jail. Talk to the wounded guard and press the switch behind him at the upper-right wall. Push left through the cell wall for Crossbow and Feathered Cap, then keep going through the next wall for Ruby Ring.',
+      'Jail B1: Use the southwest stairs. The top row holds Potion, Antidote, and Eye Drops; the bottom row has Ether, Phoenix Down, and Gold Needle. Check the lower-left pot for Elixir, the upper-right pot for Holy Arrow, and the lower-right pot for Iron Arrow. Return outside to the main door.',
+      'Main castle 1F–2F: Go north and up to 2F. Open the only intact chest in its northeast corner for Tent.',
+      'Before climbing to 3F: Classic 2D / GBA / PSP and DS players should remove Tellah’s weapon, armor, and accessory. PR returns them automatically. Climb to 3F for Edward and the Hovercraft; the two pots on 3F restore HP and MP on a return visit.',
     ],
     linkedChestLocationIds: ['loc-damcyan-castle'],
     linkedPartyIds: ['party-edward'],
@@ -324,10 +335,14 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Cross the shoals in the Hovercraft, collect all 13 Antlion Cave chests (including Lamia’s Harp), defeat Antlion via Chocobo summon, and cure Rosa in Kaipo.',
     directions: [
-      'Pilot the Hovercraft east across the shallow shoals to Antlion Cave.',
-      'Collect all 6 chests on B1, 4 chests on B2 (including Lamia’s Harp for Edward and Spider’s Silk), and 3 chests in the Rest Area.',
-      'Defeat Antlion on B2 to claim the Sand Ruby (Key Item 2/16).',
-      'Exit via Emergency Exit or walk out, ride the Hovercraft back across the shoals to Kaipo, use Sand Ruby on Rosa to recruit her, and watch Edward’s solo night battle against a Desert Sahagin.',
+      'Approach: Take the Hovercraft northeast from Damcyan, cross the shoals east, and follow the shore south to Antlion Cave. Inside, hit Yellow Jelly with Thunder rather than weapons and use Blizzard on Adamantoise.',
+      'B1 — west loop: Cross the west bridge for Spider’s Silk, then drop below it for a Potion. Follow the south path east for Tent and Potion.',
+      'B1 — east loop: Loop north under the east bridge for another Potion, then use the east steps to reach Gold Needle. Go south to the B2 stairs.',
+      'B2: Head south to Antarctic Wind and take the west door for Lamia’s Harp. Equip it on Edward. Back outside, check the upper loop for the northwest Potion and northeast Spider’s Silk.',
+      'Rest Area: Take the side stairs north of the harp room back to B1 and enter the door beside them. Grab Phoenix Down, Ether, and Emergency Exit. Rest and save, return to B2, then go down the stairs at the south end.',
+      'Antlion Nest: Walk south to the center of the sand. Rydia’s Chocobo summon bypasses Counter Horn in PR. Let Cecil defend and Edward heal with items. Take the Sand Ruby.',
+      'Back to Kaipo: Use the Emergency Exit or walk out. Hover west to Damcyan, then southwest across the next shoals and southeast to Kaipo. Use the ruby on Rosa in the northeast house and use Edward’s harp in his solo night fight. Equip Rosa with Damcyan’s Crossbow and Holy Arrow.',
+      '3D Remake only — absent in PR: Pick up Item Lore at the water north of the Inn after Edward’s solo battle. If you want Salve or Hide on this run, plan to teach Edward one or two Augments before the voyage at Fabul. Doing so uses up Augments that could instead unlock Dualcast on a first run.',
     ],
     bossCards: [
       {
@@ -385,10 +400,10 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Melt the ice wall so Rydia learns Fire, loot all 5 Mt. Hobs chests, recruit Yang, and defeat Mom Bomb without casting magic on Gray Bombs.',
     directions: [
-      'Take the Hovercraft across the shoals northeast of Antlion Cave and enter Mt. Hobs.',
-      'Approach the ice wall so Rydia overcomes her fear and learns Fire automatically.',
-      'Sweep the West Trail room (4 chests: Holy Arrow, Tent, Potion, Gold Needle) and grab the 1 chest on the summit approach (960 Gil) — 5/5 Mt. Hobs chests complete.',
-      'Heal at the save point, climb to the summit to join Yang against Mom Bomb, then descend the east slope toward Fabul.',
+      'West Entrance: Hover back to Damcyan, take the northeast shoals again, and head east past the Antlion Cave turnoff to Mt. Hobs. Walk up to the ice wall: the event teaches Rydia Fire and clears the path.',
+      'Trail — west door: At the next fork, go west first. Follow the ledge to Tent, Potion, Gold Needle, and 960 Gil. Heal and save beside the chests, then go back to the fork.',
+      'Summit — east door: Open the chest on the right for Holy Arrow. Heal before the final stairs. Fight alongside Yang; heal and Defend when Mom Bomb swells. Once it splits, use Kick and single-target attacks, not spells, on the Gray Bombs.',
+      'East Entrance: Use the door beyond the summit, cross the bridge, and follow the slope down. Look for #033 Bloodbones here or later on Mt. Ordeals. Follow the overworld east to Fabul.',
     ],
     bossCards: [
       {
@@ -413,12 +428,14 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     pickupChecks: [
       {
         id: 'pickup-mt-hobs-5-chests',
-        label: 'All 5 Chests on Mt. Hobs',
+        label: 'All 5 Chests on Mt. Hobs (West Trail: Tent, Potion, Gold Needle, 960 Gil; Summit: Holy Arrow)',
         location: 'Mt. Hobs',
         category: 'chest-sweep',
         recovery: 'revisitable',
       },
     ],
+    editionNote:
+      '3D Remake only — absent in PR: Namingway does not appear on Mt. Hobs yet (Step 4/13 Recordingway is next at Fabul Inn, followed by Step 5/13 Campingway in the Chocobo Forest south of Mt. Ordeals at Stop 9).',
   },
   {
     id: 'step-08-fabul-defense',
@@ -431,7 +448,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     location: 'Fabul Castle · Fabul Chocobo Forest',
     recommendedLevel: 'Lv. 18–20',
     partyChangeNote:
-      'Rosa & Rydia sit out the defense; Yang, Edward, Rydia & Rosa all depart during the sea voyage after Fabul! PR: Auto-unequips cleanly. Older 2D / GBA / PSP: Strip ALL allies except Cecil before boarding the ship east of Fabul!',
+      'Rosa & Rydia sit out the defense; all allies except Cecil depart across the Fabul arc! PR: auto-unequips cleanly. Classic 2D / GBA / PSP / 3D: manually strip ROSA BEFORE volunteering to the King, AND manually strip YANG, EDWARD & RYDIA BEFORE boarding the ship east of Fabul!',
     chestDelta: 7,
     cumulativeChests: 67,
     hiddenItemDelta: 4,
@@ -440,11 +457,15 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Visit Fabul Chocobo Forest, survive the 7-round castle defense (killing #036 Captain FIRST in Rounds 1, 3, or 6!), loot all 7 chests & 3 hidden pots after the battle, claim Deathbringer, and sail toward Baron.',
     directions: [
-      'Before entering Fabul, detour northeast to the Fabul Chocobo Forest for its hidden Gysahl Greens (2/6 Chocobo sites).',
-      'Shop in Fabul Castle (buy Yang’s elemental Claws and Cecil’s Demon armor set), then speak to the King to volunteer for the castle defense.',
-      'During the 7-round defense: in Rounds 1, 3, and 6, ALWAYS target and kill #036 Captain BEFORE both Baron Warriors die, or he flees! Round 7 against the Dragoon is unwinnable.',
-      'After the aftermath cutscene, sweep ALL 7 chests (Throne Room secret passage x3, East Tower 3F x1, West Tower 1F x3) and 3 hidden pots (Hermes Shoes in Throne Room, Zeus’s Wrath in West Tower 1F, Bacchus’s Cider in East Tower 2F).',
-      'Rest at the Fabul Inn to receive Deathbringer from the King, then board the ship to the east.',
+      'Chocobo Forest #2: From Fabul, go east toward the coast and then north to the small forest. Four steps inside, check the grass on the right for Gysahl Greens. Return to the castle.',
+      'Castle 1F–2F: Buy Fire, Ice, or Thunder Claws for Yang; Demon Helm, Demon Armor, and Demon Gloves are optional for Cecil. Use the south door on 2F to reach the roof and both towers.',
+      'West Tower: Take the left door from the roof. On 1F, collect Bomb Fragment, Antarctic Wind, and Potion; check the leftmost pot in the upper row for Zeus’s Wrath. Remember Yang’s wife on 3F for the later Frying Pan quest.',
+      'East Tower: Take the right tower door. Check the lowest pot on 2F for Bacchus’s Cider, then take the Tent on 3F. The king’s bed is a free rest. Return to the castle’s main stairwell and save outside before volunteering.',
+      'Before speaking to the king: On classic 2D / GBA / PSP and DS, remove Rosa’s bow, arrows or staff, and armor now; she won’t be in the menu at the dock. PR returns her equipment automatically.',
+      'Fabul defense: Kill #036 Captain before both Baron Warriors in any of rounds 1, 3, or 6; use single-target attacks until he is down. Heal the trio between waves as needed. The seventh fight at the crystal is scripted to end, so conserve items.',
+      'Throne Room after the defense: Check the pot left of the throne for Hermes Shoes. Step on the switch to its right and walk east through the opening for Spider’s Silk, Demon Shield, and Ether. Talk to the attendant and rest at the Inn for Deathbringer and passage on the ship.',
+      '3D Remake only — absent in PR: Namingway 4/13. Find Recordingway in the Inn for the Event Viewer preview and Fat Chocobo Bestiary. Before approaching the ship, teach Edward one or two already-held Augments (Auto-Potion / Item Lore) if you want Salve or Hide later — Sheila hands you Counter inside the boat-approach cutscene with no menu before sailing, so Counter arrives too late to teach him.',
+      'Before boarding east of Fabul: In classic 2D / GBA / PSP and DS, remove Yang’s claws and gear, Edward’s harp and gear, and Rydia’s rod and gear. Rosa’s last window was before the defense. PR returns departing gear automatically. After the voyage, walk east from the beach to Mysidia.',
     ],
     inlineShops: [
       {
@@ -485,7 +506,8 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
-    editionNote: '3D Remake: Visit Recordingway in Fabul Inn (Step 4/13) and Campingway in any Chocobo Forest (Step 5/13).',
+    editionNote:
+      '3D Remake only — absent in PR: Recordingway (Step 4/13) is in Fabul Inn; next is Step 5/13 Campingway specifically in the Chocobo Forest south of Mt. Ordeals at Stop 9 (bring 1 Tent).',
   },
   {
     id: 'step-09-mysidia',
@@ -507,10 +529,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Meet the Elder of Mysidia, recruit Palom & Porom, stock Hi-Potions & Flame Rod (save Light armor purchases until AFTER Mt. Ordeals), and visit Mysidia Chocobo Forest.',
     directions: [
-      'Enter Mysidia and speak to the Elder in the Hall of Prayer to recruit Palom and Porom.',
-      'At the shops, buy Flame Rod (use as a 0-MP Fire item on Mt. Ordeals!), Healing Staff, Wizard’s Hat, Gaia Gear, and at least 15–20 Hi-Potions (essential for Scarmiglione Form 2!).',
-      'Skip Light Shield, Light Helm, Knight’s Armor, and Gauntlets for now — Cecil cannot equip them until after Mt. Ordeals.',
-      'Visit the Chocobo Forest southeast of Mysidia (south of Mt. Ordeals) for its hidden Gysahl Greens (3/6 Chocobo sites).',
+      'Hall of Prayer: Go north from Mysidia’s entrance to the manor and speak to the Elder for Palom and Porom. Put both in the back row. Avoid the town-center mage, tavern dancer, and bartender to keep from picking up status ailments.',
+      'Buy now: Get Flame Rod (380 gil) and Healing Staff (480 gil) at weapons, Wizard’s Hat (700 gil) and Gaia Gear (500 gil) at armor, then Hi-Potions (150 gil each) and a Tent at items. Use Flame Rod via Items for 0-MP Fire; use Palom’s Fira on groups and Porom’s Cura for healing or damaging undead.',
+      'Buy after Mt. Ordeals: Wait on Light Shield (700 gil), Light Helm (4,000 gil), Knight’s Armor (8,000 gil), and Gauntlets (3,000 gil). Cecil can equip them only after the trial. The Devil’s Road building north of the item shop is for the return visit.',
+      'Chocobo Forest #3: Walk east out of town, curve north through the trees, then keep east toward the mountain. Visit the small forest immediately south of Mt. Ordeals. Take four steps north and examine to the right for Gysahl Greens. Heal with Cure or Cura and refill MP with White Chocobo; go northeast to Mt. Ordeals.',
+      '3D Remake only — absent in PR: Namingway 5/13. After Recordingway, talk to Campingway in the center of this forest. He buys your entire Tent stack for 300 gil, so bring one if you want the best deal. The Event Viewer moves to Fat Chocobo.',
     ],
     inlineShops: [
       {
@@ -537,6 +560,8 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
+    editionNote:
+      '3D Remake only — absent in PR: Complete Step 5/13 Campingway in the Chocobo Forest south of Mt. Ordeals here (bring 1 Tent) so Jammingway appears in Baron Weapon Shop at Stop 11.',
   },
   {
     id: 'step-10-mt-ordeals',
@@ -559,26 +584,27 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Climb Mt. Ordeals, sweep all 4 chests (watch for rare #041 Lilith), defeat both forms of Scarmiglione using Hi-Potions on Form 2, complete the Hall of Mirrors, and unlock the Devil’s Road back to Baron.',
     directions: [
-      'Enter Mt. Ordeals east of Mysidia. Have Palom clear the fire wall, loot 2 chests at the Entrance, and ascend to the Pass where Tellah rejoins.',
-      'Loot the remaining 2 chests on the Pass (4/4 Mt. Ordeals chests complete) and watch for #038 Soul, #039 Ghoul, #040 Revenant, and rare #041 Lilith.',
-      'Heal at the summit save point before crossing the bridge to fight Scarmiglione Form 1 (+ 3 Skullnants).',
-      'IMPORTANT: Before stepping back onto the bridge after Form 1, rearrange your party row formation — Form 2 back-attacks you! Throw Hi-Potions at Form 2 instead of casting Fire so he never counters with Cursed Elegy (Slow).',
-      'Inside the Hall of Mirrors, simply DEFEND every turn until the trial concludes (Cecil obtains Sword of Legend and Tellah recalls his full Mt. Ordeals spellbook).',
-      'Descend Mt. Ordeals (level Cecil quickly to ~Lv. 14–16 on the way down), return to Mysidia to buy Light Shield/Helm/Knight’s Armor/Gauntlets, speak to the Elder, and step into the Devil’s Road teleporter to Baron.',
+      'Entrance: Walk up to the fire column to trigger Palom’s Blizzard. Go northwest past the first steps for a Potion, climb to the second Potion, then take the upper door.',
+      'Ridge and Pass: Follow the Ridge uphill to Tellah and the Pass. Go west and climb to the first Ether. Return to the split, climb the north steps, then go left for the second Ether just below the Summit door.',
+      'Summit: Take the east branch to rest and save. Use Fire on Lilith, Ghouls, and Revenants on the climb, but not on Souls. Lilith is rare and revisitable. Head north to the bridge and open the first fight with group Fira on the Skullnants.',
+      'Before the second bridge fight: Return to the save point, heal, and swap rows before crossing again; the next fight starts as a back attack. Use Hi-Potions or Cura on the undead boss instead of Fire to avoid Cursed Elegy.',
+      'Before the Hall of Mirrors: After the second fight, go west toward the shrine. If playing SNES or DS and you want to keep Cecil’s Dark gear, remove it before going inside. PR returns it automatically. In the trial, Defend and heal as needed; don’t attack. Equip the Sword of Legend and rebuild Cecil’s levels on the descent.',
+      '3D Remake only — absent in PR: Pick up Curse at the summit crossing after the two Scarmiglione fights. For Dualcast, keep Auto-Potion, Item Lore, and Curse for the twins; teach two to one twin and one to the other before Baron’s throne room. Tellah’s deadline is later, in Zot.',
+      'Back to Mysidia: Buy and equip Cecil’s Light Shield, Light Helm, Knight’s Armor, and Gauntlets as gil allows. Talk to the Elder at the manor, then enter the building immediately north of the item shop and step onto the white Devil’s Road circle.',
     ],
     bossCards: [
       {
         id: 'boss-scarmiglione-1',
         bestiaryNo: '177',
         name: 'Scarmiglione (Cloaked)',
-        hp: '3,500 (+ 3 Skullnants @ 200 HP)',
+        hp: '3,500 (+ Skullnants @ 200 HP)',
         weaknesses: 'None (Skullnants: Fire, Holy)',
         elementalResistances: 'None',
         statusImmunities: 'All standard status ailments',
         recommendedParty: 'Cecil (Front), Palom, Porom & Tellah (Back)',
         killMoveWarning: 'Lightning counterattack if struck by physical hits.',
         tactics:
-          'Sweep all 3 Skullnants (#042) immediately with group Fira / Cura, then burn Scarmiglione down with Fira and Cecil’s physicals.',
+          'Sweep the Skullnants (#042) immediately with group Fira / Cura, then burn Scarmiglione down with Fira and Cecil’s physicals.',
         recovery: 'revisitable',
       },
       {
@@ -602,7 +628,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     pickupChecks: [
       {
         id: 'pickup-mt-ordeals-4-chests',
-        label: 'All 4 Chests on Mt. Ordeals',
+        label: 'All 4 Chests on Mt. Ordeals (Entrance: Potion x2; Pass: Ether x2)',
         location: 'Mt. Ordeals',
         category: 'chest-sweep',
         recovery: 'revisitable',
@@ -615,6 +641,8 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
+    editionNote:
+      '3D Remake only — absent in PR: Grab the Curse Augment on the summit crossing after Scarmiglione; save 3 Augments for Palom & Porom before Cagnazzo (Stop 11) and defer Tellah’s Augment inheritance to Tower of Zot (Stop 15).',
   },
 
   // =========================================================================
@@ -631,7 +659,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     location: 'Town of Baron · Old Waterway · Castle Baron',
     recommendedLevel: 'Lv. 19–22',
     partyChangeNote:
-      'Yang rejoins at Baron Inn. Palom & Porom depart permanently after Cagnazzo and Cid joins with the Enterprise! PR: Auto-unequips the twins. Older 2D / GBA / PSP: Strip Palom & Porom BEFORE entering the Throne Room!',
+      'Yang rejoins at Baron Inn. Palom & Porom depart after Cagnazzo and Cid joins with the Enterprise! PR: auto-unequips the twins cleanly. Classic 2D / GBA / PSP / 3D: manually strip Palom & Porom BEFORE entering the Throne Room!',
     chestDelta: 26,
     cumulativeChests: 97,
     hiddenItemDelta: 2,
@@ -640,12 +668,19 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Snap Yang out of brainwashing at Baron Inn for the Baron Key, unlock Baron’s 3 remaining town chests + weapon/armor shop, clear Old Waterway (8 chests), defeat Baigan & Cagnazzo, and sweep Castle Baron’s remaining 15 chests + 2 hidden pots.',
     directions: [
-      'Arrive in Town of Baron via Devil’s Road and enter the Inn to battle 2 Baron Guards (#045) and brainwashed Yang — Yang rejoins and hands over the Baron Key (Key Item 3/16).',
-      'Use Baron Key to open Town of Baron’s Weapon/Armor Shop (buy Thunder Rod for Palom/Tellah and Kenpo Gi + Headband for Yang!), walk through the secret passage inside the shop for 2 chests, and unlock the western building for 1 more chest (Town of Baron 6/6 complete!).',
-      'Unlock the western sewer door into Old Waterway and collect all 8 chests: B4 (3), B3 (3), B2 (1), and B1 save room (1: Ancient Sword). Watch for rare #048 Death Shell.',
-      'Enter Castle Baron and defeat Baigan + Arms (#161/#162/#163) in the main hall (focus BODY ONLY!).',
-      'Before entering the Throne Room, loot all 15 remaining Castle Baron chests: 6 in the west hidden moat stash + 4 East Tower 1F + 2 East Tower 2F + 3 East Tower 3F, PLUS 2 hidden pots (Elixir in East Tower B1F, Ether in East Tower 3F) — Castle Baron 18/18 chests & 2/2 hidden complete!',
-      'Defeat Cagnazzo in the Throne Room (interrupt water barrier with Thunder/Thundara!), witness the twins’ sacrifice, and receive the Enterprise airship from Cid.',
+      'Baron Inn: From Devil’s Road, head to the inn and speak to Yang upstairs. Beat the two Baron Guards, then use Cecil’s attacks and Tellah’s -ga spells on Yang. Heal after Kick. Yang rejoins and hands over the Baron Key.',
+      'Baron’s last three town chests: Unlock the north weapon and armor shop. Buy Thunder Rod for the next boss; Kenpo Gi and Headband are useful for Yang. Push south from the bottom-right corner of the shop for Zeus’s Wrath and 2,000 Gil. Unlock the west building, take one step in, then go east through the wall for 1,000 Gil. Take the stairs to Old Waterway.',
+      '3D Remake only — absent in PR: Namingway 6/13. Find Jammingway to the left of the weaponsmith in the unlocked shop to preview the Music Player.',
+      'Old Waterway B4: Go south at the first fork for Hi-Potion, Ether, and Zeus’s Wrath. Follow the path and bridges to B3. Look for rare #048 Death Shell on these two floors; use Lightning against it, but not against Electrofish.',
+      'Old Waterway B3: Push east through the walls from the entry and turn south onto the little island for Hermes Shoes. Push south into the next wall, follow it down and left, and leave the water. Push west through the wall for Spider’s Silk, then south and west through the next hidden passage for Hourglass. Retrace to the far-east corridor and go north to B2.',
+      'Old Waterway B2 and B1: Climb north on B2 and push through the left wall just before the exit for Ether. On B1, take the left door to the save room and push east through its wall for Ancient Sword. Save, then leave the room and climb the right-hand stairs to Castle Baron.',
+      'Baigan: From the rear of the castle, follow the outside passage west and south to the courtyard. Rest free in Cecil’s West Tower bed if needed. Take the southeast door to the main hall. Target Baigan’s body and heal before his arms Self-Destruct.',
+      'Before the throne room: PR returns Palom’s and Porom’s gear. On classic 2D / GBA / PSP and DS, strip both twins here. 3D Remake only — absent in PR: Give the twins any planned Augments now (2+1 across both for Dualcast, Bluff, and Cry).',
+      'Cagnazzo: Attack with Ice while he’s out of the water. When water gathers around him, hit it with Thunder, Thundara, or the Thunder Rod to cancel Tsunami. Cid joins and takes you to the Enterprise afterward.',
+      'Castle Baron — six-chest stash: Re-enter and take the east path from 1F. Go past the former guard post and hit the switch below the left torch. Follow the passage to two Ethers, two Unicorn Horns, and two Phoenix Downs. Backtrack and take the south door to East Tower.',
+      'East Tower 1F and B1: Loot three accessible corners for Hermes Shoes, Bacchus’s Cider, and Hermes Shoes. Take the basement stairs and come up by the other stairs for the fourth chest, Bacchus’s Cider. The second pot from the left on B1 holds Elixir. B2 is the later Odin stop.',
+      'East Tower 2F and 3F: Take two Hi-Potions on 2F. On 3F, open Tent, Tent, and Ether; check the pot just below the stairs for a second Ether. That makes 18 castle chests and two hidden items across both visits. Exit to the Enterprise.',
+      '3D Remake only — absent in PR: Revisit Old Waterway B3 for the Tsunami sparkle behind the central chest. Return to the Mysidia Elder through the upper-left hidden door of the Hall of Prayer for two Twincasts and the inherited Bluff, Cry, and Dualcast you qualified for.',
     ],
     inlineShops: [
       {
@@ -717,7 +752,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       },
     ],
     editionNote:
-      '3D Remake: Visit Jammingway in Baron Weapon Shop (Step 6/13) and speak to Mysidia’s Elder after Cagnazzo to claim Palom & Porom’s inherited Augments (Twincast / Bluff / Cry / Dualcast)!',
+      '3D Remake only — absent in PR: Complete Jammingway (Step 6/13), Old Waterway B3 Tsunami, and Mysidia Elder’s Twin Augments before moving to Troia.',
   },
   {
     id: 'step-12-enterprise-sweep',
@@ -738,11 +773,17 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Use the Enterprise to sweep rebuilt Mist, Mythril, Agart, Southern Island Chocobo Forest, and optional Eblan Castle for 23 chests and 10 hidden items.',
     directions: [
-      'Fly to rebuilt Village of Mist: loot all 4 chests (Ruby Ring, Polymorph Rod, Tiara, Clothes) and 3 hidden Bomb Fragments (2 via secret east passage from the well by the shop + 1 in NE dark grass by the water).',
-      'Land on the Southern Island north of Mist / east of Troia for Chocobo Forest #4’s hidden Gysahl Greens.',
-      'Fly to Mythril (eastern island): grab all 3 hidden items FIRST (Mythril Staff at central-east border, Mythril Knife in NNE dark grass, 5,000 Gil behind the shop), then buy Mythril Hammer/Armor upgrades if desired.',
-      'Fly to Agart (south island): pick up the 1 hidden Antarctic Wind in the dark grass below the northwest pond (remember this town’s well for Act 3!).',
-      'Fly to ruined Eblan Castle (southwest continent): sweep all 19 chests (including monster chests holding Blood Lance, Sleep Blade, and Silver Apple — save before opening monster chests as #075 Steel Golem, #091 Coeurl, #098 Lamia, and #102 Mad Ogre hit hard!) and 2 hidden tower pots (Bacchus’s Cider in West Tower 2F, Hermes Shoes in East Tower 2F).',
+      'Mist — three Bomb Fragments: Fly north from Baron to the rebuilt village. Go southeast to the well by the armor shop and push east through the bushes to the clearing for two Bomb Fragments. Check the dark grass by the northeast pond for the third.',
+      'Mist — four house chests: Enter the northwest house and walk into its fireplace. Open Gold Hairpin, Clothes, and Ruby Ring, then keep going through the east wall for the Polymorph Rod (Rod of Change).',
+      'Chocobo Forest #4: Fly to the small island north of Mist, northwest of Kaipo. Four steps into the forest, examine to the right for Gysahl Greens.',
+      'Mythril — three hidden spots: On the island east of Baron, check the gap in the trees east of the empty house for Mythril Staff. From the well, go straight north and one tile east to the dark grass for Mythril Knife. Check the deep grass directly behind the weapon shop, one tile east of its door’s line, for 5,000 Gil. Take the free items before buying a Mythril Hammer, Sword, or Shield.',
+      'Agart: On the island south of Baron, follow the grass northwest of the well to the dead end below the pond for Antarctic Wind. Remember the northern well for the next act.',
+      'Eblan Castle — main keep: Save outside the ruin on the southwest continent. On 1F, push east through the wall just before the stairs for Hi-Potion. Climb two floors to the throne. Take its left passage to the Unicorn Horn and Alarm Clock on 2F. Return to the throne and try its right passage for Gold Needle, Maiden’s Kiss, and a Cottage behind the lower wall.',
+      'Eblan West Tower 1F: Return to the courtyard junction, go west and downstairs, then enter the tower north. Step two tiles south inside and push east through the wall. The Sleep Blade chest contains a Steel Golem and four Skuldiers. Use group Firaga on the Skuldiers and Blizzaga on the golem.',
+      'Eblan West Tower 2F: Check the lower northwest pot next to the stairs for Bacchus’s Cider. Push south between the lower pots for Mute Arrow and 10,000 Gil; take the southwest hidden stairs back to 1F for Bomb Core.',
+      'Eblan East Tower 1F and 2F: Return to the courtyard and take the east tower. Push west from the northwest corner on 1F for Coeurl Whisker. On 2F, press the switch and go through the wall below the stairs for Emergency Exit and two Hi-Potions. The rightmost pot holds Hermes Shoes.',
+      'Eblan East Tower trap: Push east from immediately right of that pot for Blood Lance. Defeat two Coeurls (finish them with strong single-target spells to avoid Blaster) and a Lamia. Then drop through the visible hole to 1F for Silver Hourglass and walk south into the next hidden pit.',
+      'Eblan Underground Passage: Take the two Ether chests and heal before the east chest; three Mad Ogres guard Silver Apple. Use Tornado followed by weapon attacks rather than elemental magic. Follow the passage south to the overworld. You can finish this revisitable castle later if the trap fights are too hard now.',
     ],
     inlineShops: [
       {
@@ -768,7 +809,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     pickupChecks: [
       {
         id: 'pickup-mist-4-chests-3-hidden',
-        label: 'Rebuilt Mist — 4 Chests + 3 Hidden Bomb Fragments',
+        label: 'Rebuilt Mist — 4 Chests (Gold Hairpin, Clothes, Ruby Ring, Polymorph Rod) + 3 Hidden Bomb Fragments',
         location: 'Village of Mist',
         category: 'chest-sweep',
         recovery: 'revisitable',
@@ -807,12 +848,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Collect 9 hidden items across Troia, Troia Chocobo Forest, and Chocobo Village, grab the first 8 Troia Castle chests, obtain Edward’s Twin Harp, and equip pure non-metallic gear for Magnetic Cavern.',
     directions: [
-      'Visit Troia Chocobo Forest (south of Troia Castle) for its hidden Gysahl Greens (5/6 Chocobo sites).',
-      'In Town of Troia: walk through the hidden trees along the northeast river to reach the secret meadow holding 4 hidden items (1,000 Gil, Dry Ether, Decoy, Ether).',
-      'Shop in Town of Troia for non-metallic gear: Wooden Hammer (Cid), Great Bow + Fire/Ice/Thunder Arrows (Cecil), Feathered Caps, Leather Garbs, and Ruby Rings. (Optional: Pub sells Membership Pass Key Item 16/16 for 10,000 gil.)',
-      'In Troia Castle: speak to the Eight Clerics, then visit Edward in the West Sickroom to receive the Twin Harp (Key Item 4/16).',
-      'In the East 3-stair room of Troia Castle: check the middle stairway pot for 1 hidden Bacchus’s Cider, and take the RIGHT stairway (switch opens secret room) for 8 chests (Troia Castle 8/26; the left-stairway 18-chest Treasury opens after Magnetic Cavern).',
-      'Walk north to Chocobo Village (6/6 Chocobo sites): loot 3 hidden Gysahl Greens (2 in east secret tree path + 1 SE dark grass), then mount a Black Chocobo and fly east to Magnetic Cavern!',
+      'Chocobo Forest #5: On the northwest continent, land south of Troia Castle and walk north into the forest. Four steps in, examine the grass to the right. In nearby overworld battles, use Fire on Treants to avoid their weapon counter and Holy weapons on Cait Sith.',
+      'Troia town — four hidden items: Enter the southeast pond via the stairs and follow the water north. Climb the upper stairs and push west into the trees. In the meadow search the top for 1,000 Gil, upper left for Decoy, lower left for Ether, and lower right for Dry Ether.',
+      'Buy for Magnetic Cavern: Wooden Hammer for Cid, Great Bow and an elemental arrow for Cecil, then Feathered Caps or Leather Garb if you lack nonmetallic armor. One copy of an arrow type suffices in PR. You can buy the optional 10,000-gil Membership Pass from the pub counter, then show it downstairs at the King’s Pub.',
+      '3D Remake only — absent in PR: Namingway 7/13. Speak to Cheatingway below the small northeast plateau, then talk to the woman at the counter in the unmarked pub to his west. This moves music playback to Fat Chocobo. Separately, the 100,000-gil Member’s Writ lets you watch the show downstairs; take the opened backstage path for the Gil Farmer sparkle.',
+      'Troia Castle — Twin Harp: Talk to the Clerics straight north on 2F. From the main hall take the west door, continue south, and enter the infirmary. Visit Edward at his bed for the Twin Harp.',
+      'Troia Castle — east stair room: From the main hall, take the east door and follow the route south to three staircases. The middle stair leads to the upper-right pot with Bacchus’s Cider. Take the right stair and step on the center switch to open four doors to two Tents, two Hi-Potions, two Ethers, and two Ruby Rings. Leave the left stair for the Earth Crystal return.',
+      'Chocobo Village: Walk north from Troia to the forest village. Check the southeastern grass at the rear leg’s front toe for Gysahl Greens. Go north to the base of the neck in the Chocobo-shaped map and push east into the trees for two more. Take a Black Chocobo, fly east along the river, and land in the forest beside Magnetic Cavern.',
     ],
     inlineShops: [
       {
@@ -853,7 +895,8 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
-    editionNote: '3D Remake: Speak to Cheatingway behind Troia Inn (Step 7/13) and check the 100k Gil Gil Farmer room.',
+    editionNote:
+      '3D Remake only — absent in PR: Complete Cheatingway’s Pub follow-up (Step 7/13) here so Puddingway appears in Agart’s open northern house (Step 8/13).',
   },
   {
     id: 'step-14-magnetic-cavern',
@@ -873,12 +916,16 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Strip ALL metallic gear before entering, sweep 10 Magnetic Cavern chests, break the magnetic field via Twin Harp to slay Dark Elf/Dark Dragon, and return the Earth Crystal to unlock Troia’s 18-chest Treasury.',
     directions: [
-      'UNEQUIP ALL METALLIC GEAR on Cecil and Cid (any metal causes instant paralysis every turn!). Use Great Bow + Holy/Fire Arrows (Cecil), Wooden Hammer (Cid), Claws + Kenpo Gi (Yang), and Rods/Gaia Gear/Feathered Caps/Ruby Rings.',
-      'Sweep all 10 chests: B1 (2), B2 (3), B3 (4, including Fairy Claw for Yang), and B4 (1). Note: B1 is also the late-game Siren farm for #057 Mind Flayer.',
-      'Save at the B4 save room and enter the Crystal Room to trigger Dark Elf’s scripted opening — Edward plays the Twin Harp to shatter the magnetic field.',
-      'IMMEDIATELY open the menu and RE-EQUIP Cecil & Cid’s best metal armor, shields, Sword of Legend, and Mythril Hammer before re-engaging Dark Elf -> Dark Dragon!',
-      'Claim the Earth Crystal (Key Item 5/16), Teleport out, fly the Black Chocobo back to Chocobo Village, and show the Earth Crystal to the Troia Clerics.',
-      'Walk into the East 3-stair room and take the LEFT stairway to loot ALL 18 Treasury chests (Troia Castle 26/26 complete!). Step outside to trigger Kain’s Enterprise summoning to Tower of Zot.',
+      'Before entering: Remove every metal weapon and armor piece, including Mythril gear. Use a bow with Holy or Fire Arrow on Cecil, Wooden Hammer on Cid, claws and Kenpo Gi on Yang, and a nonmetal rod or staff on Tellah. Use Gaia Gear, Leather Garb, Feathered Caps, and Ruby Rings as available.',
+      'B1: Follow the east path past the stairs for Hi-Potion. Return to the stairs and grab Unicorn Horn just west of them before descending. B1 is a convenient later Siren spot for Mind Flayer.',
+      'B2: Go west, turn north, then go far west for Ether. Return across the east bridge and take the door for 2,000 Gil and another Ether. Exit and take the far-west stairs.',
+      'B3: The nearby left door is a save room. Go south across the bridge and enter the bottom door for Hi-Potion, Spider’s Silk, and Hourglass. Exit, cross west, and walk north among the rocks to the room with Fairy Claw and the B4 stairs.',
+      'B4: Go west and north; cross the east bridge for a save room. Come back across and pass the Crystal Room door, then curve north and west for Emergency Exit. Return to the Crystal Room and speak to Dark Elf. The first fight is a scripted loss.',
+      'Re-equip all metal gear immediately after the Twin Harp: As soon as the harp removes the field, open Equipment. Restore Cecil’s Sword of Legend, shield, and armor, Cid’s metal hammer and armor, and any other gear you removed. Do this before speaking to Dark Elf again. Use melee attacks and let Tellah heal through Dark Dragon, then take the Earth Crystal.',
+      'Return to Troia: Leave the Crystal Room and Teleport or use Emergency Exit. Remount the Black Chocobo; it flies back to the village. Walk south to the 2F Clerics and show them the Earth Crystal. Speak to the Cleric who offers access to the treasury. Do not board the Enterprise yet.',
+      'Troia Castle — left stair treasury: Go back to the 1F east stair room, take the left stairs, and tell the guard you have permission. Go through the secret door and down to B1 for two each of Hi-Potion, Remedy, Ether, Dry Ether, and Echo Herbs; Elixir, Silver Apple, Great Bow, Fire Arrow, Ice Arrow, Thunder Arrow, 5,000 Gil, and 50,000 Gil. Check for 26/26 Castle chests.',
+      '3D Remake only — absent in PR: Visit Edward in the infirmary after the Dark Elf fight. He gives Bardsong, plus Salve if he learned one Augment and Hide if he learned two before Fabul’s voyage.',
+      'Before the Enterprise: Rest in town if needed, then make a separate save outside. Boarding now takes you straight to the one-time Tower of Zot.',
     ],
     bossCards: [
       {
@@ -921,7 +968,8 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
-    editionNote: '3D Remake: Speak to Edward in Troia Castle AFTER Dark Elf to collect Bardsong / Salve / Hide Augments!',
+    editionNote:
+      '3D Remake only — absent in PR: Claim Edward’s Bardsong / Salve / Hide Augments in Troia Infirmary right after Dark Elf before boarding Enterprise.',
   },
   {
     id: 'step-15-tower-of-zot',
@@ -930,11 +978,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     act: 2,
     actTitle: 'Act 2 · Return to Baron & The Tower of Zot',
     realmTag: 'zot-babel',
-    title: 'Tower of Zot [PONR #1 — 6 Missable Chests & 10 Bestiary]',
+    title: 'Tower of Zot [Cutoff #1 — 6 Missable Chests & 10 Bestiary]',
     location: 'Tower of Zot (ONE-TIME DUNGEON)',
     recommendedLevel: 'Lv. 28–31',
     partyChangeNote:
-      'Tellah departs permanently on 6F; Kain & Rosa rejoin! PR: Auto-unequips Tellah. Older 2D: Strip Tellah before the 5F/6F Golbez cutscene! RE-EQUIP ROSA immediately after rescuing her before fighting Barbariccia!',
+      'Tellah departs permanently on 6F; Kain & Rosa rejoin! PR: auto-unequips Tellah cleanly. Classic 2D / GBA / PSP / 3D: manually strip Tellah BEFORE entering the 6F central door! ALL EDITIONS: RE-EQUIP ROSA immediately after rescuing her before walking south to Barbariccia!',
     chestDelta: 6,
     cumulativeChests: 162,
     hiddenItemDelta: 0,
@@ -944,12 +992,16 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'FIRST PERMANENT POINT OF NO RETURN! Collect all 6 missable chests and log all 10 exclusive Bestiary entries (#061–#070, especially #070 Hell Turtle on 1F–2F!) BEFORE entering the 5F central door to 6F.',
     directions: [
-      '1F: Loot Chest #1 (Flame Mail, NW corner). DO NOT leave 1F–2F until you log #070 Hell Turtle (ONLY spawns on 1F–2F!) and #065 Gremlin.',
-      '2F: Open the north alcove monster chest (#100 Fiery Hound) for Chest #2 (Flame Sword — equip on Cecil!).',
-      '3F–4F: Farm #061 Puppet, #062 Sorceress, #063 Black Knight, #064 Centaur Knight, #066 Soldieress, #067 Puppeteer, #068 Ice Lizard, and #069 Cold Beast.',
-      '4F -> 5F side doors: Enter the WEST door for Chests #3 & #4 (Hell Claw, Flame Shield), the MIDDLE door for Chest #5 (Gaia Hammer for Cid), and the EAST door for Chest #6 (Sage’s Surplice) — verify 6/6 chests & 10/10 missable Bestiary before proceeding!',
-      'Defeat the Magus Sisters on 5F (KILL CINDY #167 FIRST!), save at the 5F save point, and enter the central door to 6F.',
-      'After the scripted Golbez/Tellah scene, Kain & Rosa rejoin (Rosa auto-learns Teleport — IMMEDIATELY equip Rosa’s bow/staff & armor!), then defeat Barbariccia using Kain’s Jump every turn. You escape to Castle Baron and receive the Magma Rock (Key Item 6/16).',
+      '1F: Follow the west wall north to Flame Mail. Take the northeast door to 2F. Fight #070 Hell Turtle on 1F–2F before climbing higher; use Ice, not Fire. This is also a good time to find Gremlin.',
+      '2F: Weave south through the arches to the bottom passage. Follow it and turn north at the chest branch. Use Blizzara on the Fiery Hound guarding Flame Sword. Take the door west of the chest to 3F.',
+      '3F and 4F: Follow the outside wall on 3F to the northwest door. On 4F, go south, east, then north at the split to three doors into separate 5F ledges.',
+      '5F chest ledges: West door: take Hell Claw near the entry and Flame Shield at the south end. Middle door: Gaia Hammer for Cid. East door: Sage’s Surplice. Return to 4F after each ledge.',
+      '5F main route: Go south from the three doors, then east along the bottom of 4F to the fourth door. Take the south room on 5F to save. Verify all six chests and #061–#070. Look for Sorceress and Soldieress on 5F; backtrack to 1F–2F for Hell Turtle and 1F–2F or 4F for Gremlin.',
+      '5F approach to 6F: Walk west from the save room for the Magus Sisters. Kill Cindy first and avoid direct spells on her while Reflected. Once the sisters fall, return to the save room to heal and save again.',
+      'Before taking the door to 6F: Classic 2D / GBA / PSP and DS: remove Tellah’s rod or staff, armor, and accessory after the sisters. PR returns them automatically.',
+      '3D Remake only — absent in PR: Teach Tellah one Augment for Last Stand or two for Fast Talker before 6F. After the scene, pick up the sparkle where he fell: Recall plus any inherited abilities. Do it before the rescue room exit fight closes the tower.',
+      '6F rescue: Talk to Kain to bring him and Rosa back. Equip Rosa’s bow or staff and armor immediately, before moving south. Use Jump to break Barbariccia’s tornado while Rosa heals or uses Esuna on Ray. The escape returns you to Baron for Magma Rock.',
+      '3D Remake only — absent in PR: Return to the Lodestone Cavern Crystal Room after Barbariccia and look for the Whirlwind sparkle before heading to Agart.',
     ],
     bossCards: [
       {
@@ -1012,7 +1064,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-tower-of-zot-ponr',
-      title: 'PONR #1 — Tower of Zot Permanent Collapse Lock',
+      title: 'Cutoff #1 — Tower of Zot Permanent Collapse Lock',
       warning:
         'Defeating Barbariccia on 6F permanently collapses Tower of Zot! Verify ALL 6 chests and ALL 10 missable Bestiary entries (#061–#070) BEFORE stepping through the 5F central door.',
       recovery: 'permanent-missable',
@@ -1033,7 +1085,8 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         'bestiary-070',
       ],
     },
-    editionNote: '3D Remake: Tellah leaves Recall / Last Stand / Fast Talker Augments on 6F based on Augments given!',
+    editionNote:
+      '3D Remake only — absent in PR: Grab Tellah’s 6F Augment sparkle BEFORE walking south to Barbariccia, then revisit Lodestone Cavern’s Crystal Room afterward for Whirlwind.',
   },
 
   // =========================================================================
@@ -1050,7 +1103,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     location: 'Agart Well · Dwarven Castle',
     recommendedLevel: 'Lv. 31–34',
     partyChangeNote:
-      'Cid leaves before the Crystal Room; Rydia rejoins permanently mid-Golbez battle (loses White Magic, gains Shiva/Ifrit/Ramuh/Titan/Mist Dragon)! PR: Auto-unequips Cid. Older 2D: Strip Cid before speaking to King Giott!',
+      'Cid leaves before the Crystal Room; Rydia rejoins mid-Golbez battle (loses White Magic, gains 5 Summons)! PR: auto-unequips Cid cleanly. Classic 2D / GBA / PSP / 3D: manually strip Cid BEFORE entering Dwarven Castle / speaking to King Giott!',
     chestDelta: 12,
     cumulativeChests: 174,
     hiddenItemDelta: 6,
@@ -1059,11 +1112,16 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Drop the Magma Rock into Agart’s well to enter the Underworld, force #171 Calcobrena to merge via exact kill order, defeat Golbez as Rydia returns, and sweep Dwarven Castle’s 12 chests + 6 hidden pots.',
     directions: [
-      'Fly Enterprise to Agart, drop the Magma Rock into the northern well, and fly into the crater to reach the Underworld (unlocks To the Depths).',
-      'Land at Dwarven Castle (west of the crash site), buy Flame armor/weapons or status cures if needed, and save BEFORE speaking to King Giott.',
-      'In the Crystal Room vs Calco x3 + Brina x3: KILL 1 CALCO + ALL 3 BRINAS, then WAIT for the remaining 2 Calcos to merge into #171 Calcobrena! Finish Calcobrena from ABOVE 100 HP (leaving it alive <=100 HP splits it back!).',
-      'Immediately afterward against Golbez: heal/defend until Rydia rejoins and wipes Shadow Dragon, then hammer Golbez with Bio and physicals.',
-      'After the throne scene, sweep Dwarven Castle completely: West Tower 3F (4 chests), East Tower / Basement (8 chests), and all 6 hidden pots (5,000 Gil in Inn pot, Bacchus’s Cider in West Tower 2F secret pot, Gysahl Greens x3 in B1 pots, Bacchus’s Cider in East Tower 2F secret pot).',
+      'Agart descent: Fly the Enterprise to Agart, use the Magma Rock on the northern well, and fly into the crater to reach the Underworld (unlocks To the Depths).',
+      'Before entering Dwarven Castle: PR returns Cid’s gear automatically. Classic 2D / GBA / PSP and DS: remove Cid’s hammer and armor before speaking to King Giott.',
+      '3D Remake only — absent in PR: Teach Cid one or two Augments before leaving him if you want Upgrade (1) and Adrenaline (2) when he modifies the Falcon later.',
+      'Crystal Room — Calcobrena kill-order gate: Shop on 1F (Fire Lance, Rune Armlets) and save before talking to King Giott. Against three Calcos and three Brinas, defeat all three Brinas (plus one Calco), then Defend until the remaining dolls merge into #171 Calcobrena. Finish Calcobrena from above 100 HP so it does not split back.',
+      'Golbez: Survive the opening Shadow Dragon phase until adult Rydia rejoins. Revive and heal, then defeat Golbez with Bio, Titan, and physical attacks.',
+      '1F East and Lali-ho Pub: Exit the Throne Room and take the right stairs to the Weapon and Armor shops. Push through the hidden wall between both shops into Lali-ho Pub. In PR, the Pub’s southeast hidden wall holds only the memorial plaque ("Site of the 1991 Developers’ Office") — no staff battles or Lustful Lali-ho.',
+      'East Tower: Climb the northeast stairs behind the shops. On 1F take Dwarven Axe. On 2F step one tile left, walk straight south to the wall, then push left through the wall to a pot with Bacchus’s Cider. On 3F walk through the false walls for Ether, Power Armlet, Elixir, and Silver Hourglass. Return to 1F and exit south across the roof to West Tower.',
+      'West Tower and 1F West: On 2F go to the right-wall indentation and push south through the wall to a pot with Bacchus’s Cider. On 3F grab Hi-Potion to the left, then follow the perimeter hidden wall around for Black Belt Gi, Ether, and Elixir. Go down to 1F West (Inn/Item Shop) and check the pot beside the shop counter for 5,000 Gil.',
+      'B1, B2, and Dwarven Base: Take the northeast stairs from 1F West to B1 (note the right door to the Infirmary for later). Search the three marked pots on the far right for three Gysahl Greens (6/6 hidden). Speak to the guard farther left to open the secret door, take the hidden left stairs to B2, and go left, south, and east for three Cottages (12/12 chests). Continue southwest to Dwarven Base; the pot above the far-left exit stairs is a free Water of Life HP/MP refill. Exit west, then north to Tower of Babel.',
+      '3D Remake only — absent in PR: King Giott gives Draw Attacks after Golbez. Namingway 8–9/13: bring a rare-drop Rainbow Pudding to Puddingway in Agart’s north open house, then enter Lali-ho Pub’s northeast corner, speak to Mopingway twice, and defeat him for Eye Gouge. Next enter the Pub’s southeast wall into the Developer’s Office, talk to everyone, beat the Break Room Trap Door, place Lustful Lali-ho from the Break Room bookcase on the main counter, and pick up the Break Room sparkle for Reach.',
     ],
     inlineShops: [
       {
@@ -1098,13 +1156,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         bestiaryNo: '172',
         name: 'Golbez',
         hp: '23,001 (ends at 19,000 remaining)',
-        weaknesses: 'Fire, Holy (shifting barrier)',
-        elementalResistances: 'Barrier Shift rotates elemental weaknesses',
+        weaknesses: 'Fire, Holy',
+        elementalResistances: 'None (Barrier Shift is 3D Remake only — absent in PR)',
         statusImmunities: 'All standard status ailments',
         recommendedParty: 'Cecil, Kain & Yang (Front), Rosa & Returning Rydia (Back)',
-        killMoveWarning: 'Binding Cold + Shadow Dragon instant-KO opening phase.',
+        killMoveWarning: 'Binding Cold + Shadow Dragon scripted KO phase, then AoE Bio/Thundaga/Fira.',
         tactics:
-          'Phase 1 is scripted until Rydia arrives and destroys Shadow Dragon. Revive Cecil/Rosa immediately, have Rydia spam Bio (non-elemental, ignores Barrier Shift!), and finish with physical attacks.',
+          'Phase 1 is scripted until adult Rydia arrives and destroys Shadow Dragon. Revive fallen allies if you want shared EXP, have Rydia spam Bio or Fira/Titan, and deal ~4,000 total damage (ends at 19,000 HP). (3D Remake only: Golbez uses Barrier Shift.)',
         recovery: 'revisitable',
       },
     ],
@@ -1137,7 +1195,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       requiredCheckIds: ['pickup-calcobrena-kill-order', 'bestiary-171'],
     },
     editionNote:
-      'Pixel Remaster: Taking the secret wall between Dwarven Castle 2F East Weapon & Armor shops into the Lali-ho Pub and through its SE secret passage reveals ONLY a plaque reading "Site of the 1991 Developers\' Office" (removed in PR!). Classic SNES/PS1/GBA/PSP host 7 staff joke battles & Lustful Lali-ho; 3D Remake adds Puddingway in Agart (Step 8/13), Mopingway in the Pub (Step 9/13, Eye Gouge Augment), and the Reach Augment!',
+      'Pixel Remaster removes the Developer’s Office (leaving only the memorial plaque). Puddingway / Mopingway / Eye Gouge / Reach are 3D Remake only — absent in PR; classic staff fights are SNES/PS1/GBA/PSP only.',
   },
   {
     id: 'step-17-babel-underworld',
@@ -1146,11 +1204,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     act: 3,
     actTitle: 'Act 3 · The Underworld & Tower of Babel',
     realmTag: 'zot-babel',
-    title: 'Tower of Babel: Underworld (1st Visit) [PONR #2 — 16 Chests & 6 Bestiary]',
+    title: 'Tower of Babel: Underworld (1st Visit) [Cutoff #2 — 16 Chests & 6 Bestiary]',
     location: 'Tower of Babel — Underworld (ONE-TIME DUNGEON)',
     recommendedLevel: 'Lv. 34–37',
     partyChangeNote:
-      'Yang leaves inside the 5F Super Cannon room! PR: Auto-unequips Yang. Older 2D / GBA / PSP: Strip Yang’s Claws & Kenpo Gi BEFORE unlocking the 5F cannon room!',
+      'Yang leaves inside the 5F Super Cannon room! PR: auto-unequips Yang cleanly. Classic 2D / GBA / PSP / 3D: manually strip Yang’s Claws & armor BEFORE unlocking the 5F center cannon door!',
     chestDelta: 16,
     cumulativeChests: 190,
     hiddenItemDelta: 0,
@@ -1158,16 +1216,17 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     missableChestCount: 16,
     isOneTimeDungeon: true,
     summary:
-      'SECOND PERMANENT PONR! Grab all 16 PR-verified chests, log all 5 exclusive random Bestiary entries (including #087 Naga via Security Eye Alert!), and kill Barnabas BEFORE Doctor on 8F to log #176 Barnabas-Z.',
+      'SECOND POINT OF NO RETURN! Grab all 16 PR-verified chests, log all 5 exclusive random Bestiary entries (including #087 Naga via Security Eye Alert!), and kill Barnabas BEFORE Doctor on 8F to log #176 Barnabas-Z.',
     directions: [
-      'Enter Tower of Babel via Dwarven Castle’s secret B2 tunnel. On 1F, loot 3 PR-verified chests: Emergency Exit (west), Hi-Potion (SW), and Ether (east under arch).',
-      '2F: Loot Green Beret (entrance), Icebrand (south monster chest: Security Eye + Chimera), and Ice Lance (NE monster chest: Security Eye + Stone Golem) — 6/16.',
-      '3F: Loot Cat Claw (left), Hi-Potion (east), and Phoenix Down (south) — 9/16. Take the 3F SE door to a 4F alcove for 2 chests: Killer Bow & Antarctic Wind — 11/16.',
-      '4F Main: Loot Ice Armor (SE monster chest: Security Eye + Fiery Hound) and Ice Shield (NE monster chest: Security Eye + Naga — guarantees #087 Naga!) — 13/16.',
-      '5F: Loot Arctic Wind (north stairs) and Hi-Potion (east) — 15/16. Confirm #088 Evil Doll (1F–2F), #090 Fiery Knight (2F–5F), #093 Chimera (4F–8F), #101 Security Eye (6F–8F), and #087 Naga (Security Eye Alert) are ALL logged!',
-      '7F: Loot Chest #16 (Dry Ether, SW corner) — verify 16/16 chests before climbing to 8F!',
-      '8F Bosses: KILL #174 BARNABAS FIRST and wait one turn for #173 Doctor to merge into #176 Barnabas-Z! Defeat Barnabas-Z -> then defeat #175 Dr. Lugae (NO Reversal Gas in PR!) for Dr. Lugae’s Key (Key Item 7/16).',
-      'Return to 5F, unlock the Super Cannon room, defeat the 3 Goblin Captains (Yang stays behind), and exit 1F via the bridge escape.',
+      '1F (3 PR-verified chests): Walk north to the fork: go west for Emergency Exit, then south from it for Hi-Potion. Return to the fork and head east under the arch for Ether. Take the north door to 2F. Farm #088 Evil Doll on 1F–2F.',
+      '2F (3 chests — Security Eye traps): Open Green Beret left of the entrance. Behind the south door, defeat a Security Eye (summons #093 Chimera; kill the Eye once Chimera is logged) for Icebrand. Behind the northeast door, defeat another Security Eye (summons Stone Golem) for Ice Lance. Exit north to 3F and log #090 Fiery Knight on 2F–5F (use Blizzara; Fire heals it).',
+      '3F and 4F southeast alcove (5 chests): On 3F take Cat Claw (left), Hi-Potion (far right), and Phoenix Down (south). Step through the nearby southeast door onto an isolated 4F ledge for Killer Bow (left) and Antarctic Wind (east). Return to 3F and follow the main path north and west to 4F Main.',
+      '4F Main (2 monster chests — #087 Naga guarantee): Use the southwest save room first. Cross the north bridge east and go south: the first door holds a Security Eye (summons Fiery Hound) guarding Ice Armor; the second door is empty. Go north to the third door facing the bridge for a Security Eye that summons #087 Naga — hit it gently to let Alert spawn #087 Naga before finishing both for Ice Shield. Cross the north bridge to 5F.',
+      '5F to 7F (3 chests and Bestiary check): On 5F go south, east, and up stairs for Arctic Wind, then far east (skip the center locked door for now) for Hi-Potion. Cross 6F west to 7F, rest in the northeast save room, and go southwest for Dry Ether (16/16 chests). Confirm all five missable random foes (#087 Naga, #088 Evil Doll, #090 Fiery Knight, #093 Chimera on 4F–8F, and #101 Security Eye on 6F–8F) before climbing northeast to 8F.',
+      '8F — kill Barnabas BEFORE Doctor: Follow the west and north path to the boss room. Focus Thunder Claw, Thunder Arrow, Bio, and Jump on #174 Barnabas first and let #173 Doctor take a turn to merge into #176 Barnabas-Z (killing Doctor first makes Barnabas Self-Destruct and permanently misses #176!). Burn Barnabas-Z down before its third-turn Self-Destruct, then defeat #175 Dr. Lugae (NO Reversal Gas in PR; use Bio, Jump, Thunder Claw, and Esuna for Sleep counters) to claim Dr. Lugae’s Key.',
+      'Before unlocking the 5F Super Cannon door: PR returns Yang’s gear automatically. Classic 2D / GBA / PSP and DS: remove Yang’s claws and armor before using Dr. Lugae’s Key on the 5F center door!',
+      '3D Remake only — absent in PR: Teach Yang one or two Augments before unlocking the 5F cannon door if you want Kick (1) and Brace (2) in Sylvan Cottage later. Also note 3D Dr. Lugae uses Reversal Gas (healing damages him and attacks heal; throw X-Potions/Elixirs!).',
+      '5F cannon room and 1F escape: Unlock the 5F center door, defeat three Goblin Captains (Yang stays behind), and walk all the way back down to 1F (Teleport is disabled) to trigger the bridge escape back to the Overworld. Confirm 16/16 chests and all six entries before stepping off the 1F bridge!',
     ],
     bossCards: [
       {
@@ -1226,7 +1285,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-babel-underworld-ponr',
-      title: 'PONR #2 — Tower of Babel (Underworld) Permanent Lockout',
+      title: 'Cutoff #2 — Tower of Babel (Underworld) Permanent Lockout',
       warning:
         'Exiting 1F after the 5F cannon room permanently locks the lower Tower of Babel! Confirm ALL 16 chests, ALL 5 exclusive monsters (#087 Naga via Security Eye Alert, #088, #090, #093, #101), and #176 Barnabas-Z BEFORE leaving!',
       recovery: 'permanent-missable',
@@ -1243,7 +1302,8 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         'bestiary-176',
       ],
     },
-    editionNote: '3D Remake WARNING: Dr. Lugae uses Reversal Gas (healing damages & attacks heal) — throw Elixirs/X-Potions at him in 3D!',
+    editionNote:
+      '3D Remake only — absent in PR: Dr. Lugae casts Reversal Gas (healing damages him and attacks heal — throw Elixirs/X-Potions!). Note also that PR shares Bestiary globally across saves, whereas 3D tracks single-save Bestiary progress into NG+.',
   },
   {
     id: 'step-18-cave-of-eblan',
@@ -1265,11 +1325,12 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Attach the Hovercraft Hook at Castle Baron, ferry the Hovercraft to Eblan’s shoals, sweep 20 Cave of Eblan chests + 2 Settlement pots, gear up with Ice equipment, and recruit Edge.',
     directions: [
-      'Fly Enterprise to Castle Baron and talk to Cid’s apprentices in the courtyard to install the Hovercraft Hook.',
-      'Pick up the Hovercraft parked near Mt. Hobs, fly southwest to Eblan’s coastal shoals, drop the Hovercraft, and cross into Cave of Eblan.',
-      'Inside Eblan Settlement: inspect the east and west wall pots for 2 hidden Potions, and buy Black Robe (Rydia) plus Ice Shield/Ice Armor/Icebrand/Ice Lance if you didn’t loot them in Babel.',
-      'Push through the Path to Tower of Babel looting ALL 20 chests (including Shuriken, Blood Sword, Vampire Fang, Silver Hourglass, and Elixir).',
-      'Watch Edge’s confrontation with Rubicante at the end of the cave — Edge joins permanently! Heal up and equip Edge before stepping into Tower of Babel Overworld.',
+      'Hovercraft Hook and ferry: Fly Enterprise to Castle Baron, walk inside 1F, east onto the roof, and south into the courtyard. Speak to the southern engineer to install the Hovercraft Hook. Pick up your Hovercraft near Mt. Hobs, fly southwest to Eblan’s coast, drop it (leave a tile of space in PR), land Enterprise, and ride west across the shoals into Cave of Eblan.',
+      'Entry floor (3 chests): Push east through the right wall for Shuriken, then east through a second wall for Remedy. Backtrack through the second wall, wade south into the water, push east through the lower wall, follow the channel south, and climb out past the bridge for Vampire Fang. Cross the bridge to the southwest stairs to Eblan Settlement.',
+      'Eblan Settlement (2 hidden pots and Ice prep): Buy Black Robe for Rydia and any needed Ice Shield, Ice Armor, or Ice weapons before Rubicante. Enter the far-left Living Quarters and search both the east-wall pot and the far-left pot for two Potions (2/2 hidden). Exit and take the north stairs into the Path to Tower of Babel.',
+      'Path — Lower West and Upper West (5 chests): Open Ether, walk north past the fallen soldier for Tent, and before climbing the stairs push south into the wall for Hi-Potion. Climb to Upper West: go up, right, and up for Bomb Core, then go south and push east through the right wall for Shuriken. Take the south stairs to Lower East.',
+      'Path — Lower East (9 chests): Open the three visible chests (Hi-Potion, Cottage, Hi-Potion). Walk above the rock north of the right chests and push into the wall for two Elixirs. Exit and head all the way south: left for Spider’s Silk, right for Silver Hourglass and two Phoenix Downs. Climb all the way north to Upper East.',
+      'Path — Upper East and recruiting Edge (3 chests): Enter the east save room and push through its right wall for a monster chest (two Steel Golems; use Ice) holding Blood Sword. Exit, go left for Gold Needle, then walk north to watch Edge confront Rubicante. Edge joins at Lv. 25; equip him and save. Before ascending the north stairs into Tower of Babel, push left into the west wall for Dry Ether (20/20 Cave of Eblan chests).',
     ],
     inlineShops: [
       {
@@ -1295,6 +1356,8 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
+    editionNote:
+      '3D Remake only — absent in PR: Remember the northern ledge where Edge fought Rubicante — revisit it AFTER defeating Rubicante (Stop 19) to claim the Inferno Augment!',
   },
   {
     id: 'step-19-babel-overworld',
@@ -1303,7 +1366,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     act: 3,
     actTitle: 'Act 3 · The Underworld & Tower of Babel',
     realmTag: 'zot-babel',
-    title: 'Tower of Babel: Overworld & Trap Drop [PONR #3 — 8 Chests & 5 Bestiary]',
+    title: 'Tower of Babel: Overworld & Trap Drop [Cutoff #3 — 8 Chests & 5 Bestiary]',
     location: 'Tower of Babel — Overworld & Trap Floors (ONE-TIME DUNGEON)',
     recommendedLevel: 'Lv. 39–42',
     partyChangeNote: 'Full 5-member squad: Cecil, Kain, Rosa, Rydia, Edge.',
@@ -1314,14 +1377,14 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     missableChestCount: 8,
     isOneTimeDungeon: true,
     summary:
-      'THIRD PERMANENT PONR (TWO-STAGE)! Loot 6 chests on B1F–B5F before Rubicante, then after falling through the Crystal Room trapdoor, loot the 2 trap-floor Hi-Potion chests and log #097 Lamia Matriarch + #105 Mythril Golem BEFORE exiting 6F!',
+      'THIRD POINT OF NO RETURN (TWO-STAGE)! Loot 6 chests on B1F–B5F before Rubicante, then after falling through the Crystal Room trapdoor, loot the 2 trap-floor Hi-Potion chests and log #097 Lamia Matriarch + #105 Mythril Golem BEFORE exiting 6F!',
     directions: [
-      'Stage 1 (Overworld Descent B1F–B5F — 6 chests): B1F (Unicorn Horn, Silver Hourglass), B2F south bridge monster chest (#102 Mad Ogre x4 -> Ogrekiller), B3F (Lilith’s Kiss), B4F (Ashura for Edge), and B5F NW platform (82,000 Gil!).',
-      'Confirm #095 Sorcerer, #096 Ghost Knight (B1F–B5F), and #099 Grudger (B3F–B5F) are logged before approaching Rubicante.',
-      'Trigger the forced King & Queen of Eblan scene (Edge automatically learns Flood & Blitz Ninjutsu!), then defeat Rubicante (he heals you to full beforehand — Ice ONLY when his cloak is OPEN!).',
-      'Stage 2 (Post-Rubicante Trap Drop — 2 chests & 2 exclusive monsters!): Step into the Crystal Room to fall down to Underworld 8F.',
-      'On 8F (north) loot Chest #7 (Hi-Potion), and on 6F (NE) loot Chest #8 (Hi-Potion).',
-      'DO NOT exit the 6F SE door to the Falcon airship until you have logged BOTH #097 Lamia Matriarch AND #105 Mythril Golem (6F–8F trap floors ONLY)!',
+      'Stage 1 — Overworld B1F and B2F (3 chests): Walk straight north on B1F so Edge opens the wall, grab Unicorn Horn to the left, then loop past the B2F door for Silver Hourglass and descend. On B2F go right, north, and onto the long south bridge to a monster chest (four Mad Ogres; high magic defense, use physicals/summons) for Ogrekiller. Recross north, go left and south to B3F.',
+      'B3F and B4F (2 chests and save room): On B3F pass the door for Lilith’s Kiss, then enter B4F. Go right for Ashura (equip on Edge) and follow the corridor up to a B3F ledge with two east doors: the first is a save room (rest and save), the second leads to lower B4F — take its left door to B5F.',
+      'B5F (1 chest and pre-Rubicante audit): Follow the left path all the way west for 82,000 Gil (6/8 chests). Confirm #095 Sorcerer, #096 Ghost Knight (B1F–B5F), and #099 Grudger (B3F–B5F) are all logged before walking north!',
+      'King and Queen of Eblan, then Rubicante: Approach the north door and defend/heal through the scripted battle so Edge learns Flood and Blitz Ninjutsu. Speak to Rubicante (he heals you to full). Open with Slow; unleash Ice (Shiva, Blizzara, Flood, Icebrand, Ice Lance Jump) ONLY while his cloak is OPEN, and stop all Ice while his cloak is CLOSED (Bio, heal, or Defend).',
+      'Stage 2 — Trap drop on Underworld 8F, 7F, and 6F (2 chests): Step into the Crystal Room to drop onto 8F. Walk north for Chest #7 (Hi-Potion), then exit south through 7F (linear north) to 6F. On 6F head south to the bottom, then northeast for Chest #8 (Hi-Potion — 8/8 chests).',
+      'Before exiting the 6F southeast door to the Falcon: Farm #097 Lamia Matriarch and #105 Mythril Golem on 6F–8F until BOTH are in your Bestiary (Mythril Golem is 25% on 6F; Green Dragon is NOT missable in PR). Walking through the 6F southeast door seals Tower of Babel permanently!',
     ],
     bossCards: [
       {
@@ -1366,9 +1429,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'permanent-missable',
       },
     ],
+    editionNote:
+      '3D Remake only — absent in PR: Once back on the Overworld, revisit Cave of Eblan’s northern Rubicante ledge for the Inferno Augment!',
     gate: {
       id: 'gate-babel-overworld-ponr',
-      title: 'PONR #3 — Tower of Babel (Overworld & Trap Drop) Permanent Lockout',
+      title: 'Cutoff #3 — Tower of Babel (Overworld & Trap Drop) Permanent Lockout',
       warning:
         'Exiting the 6F SE door onto the Falcon permanently seals Tower of Babel forever! Verify ALL 8 chests (6 Overworld + 2 Trap Drop) and ALL 5 exclusive monsters (#095, #096, #097, #099, #105) BEFORE stepping through the 6F exit.',
       recovery: 'permanent-missable',
@@ -1404,12 +1469,15 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Upgrade the Falcon for lava flight, loot Tomra, sweep Cave & Land of Summons (claiming Rat Tail, Asura & Leviathan), and clear all 32 chests in Sylvan Cave + Sylvan Cottage to initiate Yang’s Frying Pan quest.',
     directions: [
-      'Return to Dwarven Castle: King Giott gives you Luca’s Necklace (Key Item 8/16), and Cid reinforces the Falcon to fly over lava!',
-      'Fly to Tomra (SW Underworld): loot 4 chests + 2 hidden pots (Antarctic Wind, Bestiary) in the NW house and buy Diamond armor/Gold Hairpins.',
-      'Enter Cave of Summons (NW island): have Rosa cast FLOAT on the party to negate lava floor damage! Loot all 11 chests (B1 x3, B2 x2, B3 x6 including Defender monster chest).',
-      'Inside Land of Summons: loot 11 chests (4 open area, 4 secret shadowed-tile warp room, 1 behind the northern warp pad containing RAT TAIL Key Item 10/16!, and 2 in the NW house). Buy Aegis Shield, Light Robe, Blitz Whip, and Kotetsu.',
-      'Descend to the Library Throne Room and defeat Asura (cast REFLECT ON ASURA first!) then Leviathan (Lightning + Jump) to unlock both Summons and enable Odin & Bahamut later.',
-      'Fly to Sylvan Cave (NW Underworld): cast FLOAT over poison floors, sweep all 30 chests (including 6 monster chests in the hidden treasure chamber), then enter Sylvan Cottage for 2 more chests and speak to comatose Yang.',
+      '1. Dwarven Castle — Falcon lava upgrade: Speak to King Giott in the Throne Room for Luca’s Necklace, then go 1F West -> northeast stairs to B1 -> right door to the Infirmary so Cid reinforces the Falcon to cross lava. (3D Remake only — absent in PR: talk to Cid after the upgrade for Analyze plus inherited Upgrade [1] and Adrenaline [2]; once back on the Overworld, revisit Mist’s northwest house for MP+50%.)',
+      '2. Tomra (SW Underworld — 4 chests and 2 hidden pots): Log #072 Blood Flower, #080 Hell Flapper, and #081 Chrysalis outside. Enter Tomra’s northwest treasure house for Bomb Fragment, Zeus’s Wrath, Dry Ether, and 2,000 Gil, plus Antarctic Wind and Bestiary in the two marked pots. Buy Diamond armor and Gold Hairpin if desired (a secret wall links Weapon and Armor shops).',
+      '3. Cave of Summons (NW lava island — 11 chests): Cast Float on the whole party before stepping on lava (recast if re-entering). Let #117 Summoner summon #122 King Naga once for Bestiary; avoid Lightning vs #119 Thunder Dragon. B1: northeast for Phoenix Down, push west into wall for Ether, return east and south for Hi-Potion, then far west to B2. B2: southeast for Hi-Potion, curve north and northwest for Cottage, then east fork to B3. B3: south for Phoenix Down, east for Bestiary, then enter the wall passage to the secluded west pocket (Hi-Potion, Poison Axe, Kiku-ichimonji — equip on Edge) and follow the north exit to a monster chest (five Warriors; save first) for Defender. Backtrack inside the wall and exit west to the warp pad.',
+      '4A. Land of Summons — Upper Level and shadowed-tile warp (9 chests): Go west for Ether and north for Bestiary. Step on the north warp pad to Middle Level and immediately step back onto it to emerge beside the isolated Rat Tail chest (Key Item 10/16)! Warp twice to return, then go east and south for 5,000 Gil and 6,000 Gil. Step slightly north of the 6,000 Gil chest onto the subtle shadowed floor tile to warp to Lower Level and collect Yoichi Arrow, Elixir, Dry Ether, and Yoichi’s Bow (do NOT touch the bottom exit pad yet; take the upper pad back, then warp to Middle Level).',
+      '4B. Land of Summons — Middle Level, Asura, and Leviathan (2 chests): Buy Aegis Shield, Light Robe, Blitz Whip, and Kotetsu. Enter the northwest save building left of the Inn for Bestiary and Phoenix Down (two shop-bookshelf Grimoires unlock in Stop 23). Enter the Library -> basement warp -> Throne Room: defeat Asura (cast Reflect on Asura turn 1 so her healing/buffs bounce onto your party; use Titan, Jump, and physicals), rest/save, then defeat Leviathan (Slow, Thundaga, Ramuh, Blitz, Jump) to unlock both summons and enable Odin and Bahamut. Exit via Lower Level’s bottom warp pad.',
+      '3D Remake only — absent in PR: Namingway 10/13. Speak to Lovingway in the northwest corner of Feymarch (down the stairs west of Whyt’s house) and enter a four-letter name for the later ????’s Love Augment.',
+      '5A. Sylvan Cave Visit 1 (NW Underworld — 14 chests to B3 hole): Cast Float on the party over damaging tiles. B1: east for Angel Arrow and Bestiary (the third chest is reached on Visit 2), then south stairs -> B2 north stairs -> B3: north for Hi-Potion, Maiden’s Kiss, and hidden wall below the bottom chest for Fairy Rod; push east into the mid-corridor wall past the stairs and east again to stairs up to B2 Middle -> east and south for Bomb Core, 3,000 Gil, Remedy, and 2,000 Gil, then south row for Bestiary, Emergency Exit, two Maiden’s Kisses, and Ether. Drop through the hole below them to B3, walk north, and push west through the wall to the Hidden Chamber warp pad.',
+      '5B. Sylvan Cave — Hidden 6-chest chamber: Heal and save before each chest. Top-left (Evil Dreamer x6; absorbs Fire — use Bio/physicals) -> Red Fang; top-middle (Evil Dreamer x6) -> White Fang; top-right (Evil Dreamer x6) -> Blue Fang; bottom-left (Malboro x2 + Mammon x2; use Leviathan) -> Moonring Blade; bottom-middle (Malboro x4; Leviathan + Remedies) -> Avenger (auto-Berserk!); bottom-right (Undergrounder x2; Float blocks lone Earthquake) -> Medusa Arrow. Take the right warp pad outside, heal, and re-enter (recast Float!).',
+      '5C. Sylvan Cave Visit 2 and Cottage (12 chests): Take B1 south stairs -> B2 south stairs up to the separate B1 wing (save point east): push east into the wall north of the save point for Elven Bow; head far west and north for Cottage and 1,000 Gil; take the nearest stairs down to B2, go west and north to the first stairs back up to B1 for Arctic Wind, Golden Apple, Soma Drop, Ether, and Hi-Potion. Return to B2, head north, and before the B3 stairs push east into the wall for a monster chest (Bog Witch + six Tiny Toads; kill Witch first) holding Mage Masher. Descend to B3, take Elixir on the left (30/30 Sylvan Cave), and enter Sylvan Cottage: loot both chests (Hell Claw and Cat Claw in PR), SPEAK TO COMATOSE YANG IN BED AND THE SYLPHS (mandatory trigger for the Frying Pan!), then exit via the upstairs warp pad (the 1F bookshelf Grimoire unlocks in Stop 23).',
     ],
     inlineShops: [
       {
@@ -1505,7 +1573,8 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
-    editionNote: '3D Remake: Speak to Lovingway in Feymarch (Step 10/13) while collecting Rat Tail!',
+    editionNote:
+      '3D Remake only — absent in PR: Complete Lovingway (Step 10/13) in Feymarch NW here so Weddingway appears in Mysidia’s Hall of Prayer at Stop 21.',
   },
   {
     id: 'step-21-sealed-cavern',
@@ -1518,7 +1587,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     location: "Sealed Cavern · Adamant Grotto · Kokkol's Smithy · Fabul · Mysidia",
     recommendedLevel: 'Lv. 45–48',
     partyChangeNote:
-      'Kain leaves when exiting Sealed Cavern! PR: Auto-unequips Kain. Older 2D / GBA / PSP: Strip Kain’s lance & armor BEFORE walking out of the Sealed Cavern entrance!',
+      'Kain leaves when exiting Sealed Cavern! PR: auto-unequips Kain cleanly. Classic 2D / GBA / PSP / 3D: manually strip Kain’s lance, shield & armor BEFORE walking out of the B1 entrance!',
     chestDelta: 19,
     cumulativeChests: 295,
     hiddenItemDelta: 2,
@@ -1527,13 +1596,15 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Clear Sealed Cavern’s 19 chests & Demon Wall (cast Slow!), install the Falcon Drill to resurface, trade Rat Tail -> Adamantite -> Kokkol (grabbing 2 hidden items), finish Yang’s Frying Pan -> Sylph -> 255-ATK Knife BEFORE boarding the Lunar Whale, and raise the Lunar Whale in Mysidia.',
     directions: [
-      'Unlock Sealed Cavern using Luca’s Necklace. Every single door is a #126 Trap Door (burst down or cast Reflect on the targeted ally; let at least one morph below ~700 HP to log #125 Chimera Brain if not seen naturally).',
-      'Loot all 19 chests across B1 (5), B2 (9), and B3 (5) — grab Light Sword, Kotetsu, Black Cowl, Black Garb, Light Curtain, Elixir, and Fuma Shuriken. (B4–B5 have 0 chests.)',
-      'Grab the Dark Crystal (Key Item 9/16) in B5 and immediately defeat Demon Wall on the exit bridge (CAST SLOW ON TURN 1!).',
-      'Walk back to the entrance (Kain departs), report to King Giott, and let Cid fit the Drill on the Falcon — fly to the northeast Underworld crater to drill back to the Overworld!',
-      'EXCALIBUR SETUP: Use Enterprise Hook to ferry the Hovercraft to the island southeast of Mythril -> enter Adamant Grotto and trade Rat Tail for Adamantite (Key Item 11/16) -> return to Underworld SE Kokkol’s Smithy, grab BOTH hidden items (1F Remedy pot, 2F Soma Drop bookshelf), and hand Kokkol Adamantite + Sword of Legend.',
-      'MISSABLE KNIFE CUTOFF (DO BEFORE GOING TO THE MOON!): Visit Yang’s Wife in Fabul Castle West Tower 3F for Frying Pan (Key Item 12/16) -> fly back to Sylvan Cottage and use Frying Pan on Yang to unlock SYLPH summon (Summon Master 7/11) -> return Frying Pan to Yang’s Wife in Fabul for Edge’s 255-ATK KNIFE!',
-      'Fly to Mysidia to raise the Lunar Whale, then dip back down to Kokkol’s Smithy to collect EXCALIBUR (unlocks Sword of Myth!) before launching to the Red Moon.',
+      'Sealed Cavern entry and Trap Door Reflect trick: Unlock the entrance with Luca’s Necklace. Every door is a #126 Trap Door (5,000 HP, 21,000 EXP): cast Reflect on the ally it targets with Scan to bounce/negate Ninth Dimension (instant Death), or burst it down with Bio, Leviathan, and physicals. To log #125 Chimera Brain, drop a Trap Door below ~700 HP so it morphs; B2 Door 3 and B5’s sole door can also morph into #124 Yellow Dragon (also easily Siren-spawned on the Three-Tile Peninsula later).',
+      'B1 (5 chests): Slide down the south rope for Bestiary, enter the southeast Trap Door for Kotetsu and Ether, then climb the northwest rope to the northwest Trap Door for Hi-Potion and Ether (ignore the two empty side doors). Take the southeast stairs to B2.',
+      'B2 — exact 6-door map (9 chests): Slide down the left rope for Bestiary, recross and go east across the bridge for Phoenix Down. Follow the upper ledge across the six Trap Doors from right to left (east to west): Door 1 (far right) = empty; Door 2 = Light Sword (equip on Cecil); Door 3 = Elixir, Fuma Shuriken (save for B12!), and Light Curtain (can morph into #124 Yellow Dragon); Door 4 = empty; Door 5 = Save Room (rest and save); Door 6 (far left) = Kotetsu and Black Cowl (equip on Edge). Take the lower southwest 7th Trap Door for Ether and the stairs to B3.',
+      'B3 to B5 and Demon Wall (5 chests): On B3 loot Hi-Potion and Phoenix Down in the entry room (left door empty; exit south door), cross the east bridge for Bell of Silence (east door empty), climb the center rope, and take the east door for Dry Ether and X-Potion (19/19 chests). Take the far-west stairs to B4 (Save Room -> spiral to center stairs) and B5 (final Trap Door -> Crystal Room). Grab the Dark Crystal and defeat Demon Wall on the return bridge (cast Slow turn 1, then Haste, Leviathan, Jump, and physicals; use Esuna on Stone Gaze).',
+      'Before exiting the Sealed Cavern B1 entrance: PR returns Kain’s gear automatically. Classic 2D / GBA / PSP and DS: manually strip ALL of Kain’s lance, shield, and armor before walking out of the B1 entrance! Walk out (Teleport disabled; Kain departs), report to King Giott, and visit Cid in the B1 Infirmary to fit the Falcon Drill, then fly into the northeast Underworld crater to resurface.',
+      'Adamant Grotto hovercraft route and Kokkol’s Smithy: Switch to Enterprise (blue marker) and hook the Hovercraft. Fly to the eastern Mythril island, drop the Hovercraft (leave a tile gap in PR so Enterprise can land), and ride the Hovercraft southeast across the shallow shoals into Adamant Grotto. Trade Rat Tail for Adamantite. Fly Falcon back to Underworld southeast Kokkol’s Smithy: loot both hidden items — 1F L-shaped pot (Remedy) and 2F left side of bookshelf (Soma Drop) — for 51/54 hidden items, then hand Kokkol Adamantite and Sword of Legend upstairs.',
+      'Pre-Moon missable Knife cutoff (finish BEFORE going to the Moon!): Fly to Fabul Castle West Tower 3F and speak to Yang’s wife for the Frying Pan. Return to Underworld Sylvan Cottage (fast route: B1 south -> B2 south -> B1 west stairs -> B2 west/north second stairs -> B3 Cottage) and use Frying Pan on Yang to learn Sylph summon (Summon Master 7/11). Fly straight back to Fabul West Tower 3F and return the Frying Pan for Edge’s 255-ATK Knife — permanently lost if you launch to the Moon first!',
+      'Lunar Whale and Excalibur pickup: Fly to Mysidia to raise the Lunar Whale (north console flies, center crystal launches to the Moon, lower deck has free hyperbaric beds and a permanent Fat Chocobo). Before launching to the Moon, fly Falcon back down to Kokkol’s Smithy to collect Excalibur (unlocks Sword of Myth!).',
+      '3D Remake only — absent in PR: Collect Yang’s Focus (plus inherited Kick [1] and Brace [2]) when using the Frying Pan at Sylvan Cottage. Then complete Namingway 11/13 in Mysidia’s Hall of Prayer (left side): speak to Weddingway for the ????’s Love Augment.',
     ],
     bossCards: [
       {
@@ -1558,7 +1629,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     pickupChecks: [
       {
         id: 'pickup-sealed-cavern-19-chests',
-        label: 'All 19 Chests in Sealed Cavern (Light Sword, Black Garb, Fuma Shuriken)',
+        label: 'All 19 Chests in Sealed Cavern (Light Sword, Kotetsu x2, Black Cowl, Fuma Shuriken)',
         location: 'Sealed Cavern B1–B3',
         category: 'chest-sweep',
         recovery: 'revisitable',
@@ -1607,7 +1678,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       ],
     },
     editionNote:
-      '3D Remake: Speak to Weddingway in Mysidia (Step 11/13 -> ????’s Love) and grab Yang’s Focus/Kick/Brace Augments during the Frying Pan visit!',
+      '3D Remake only — absent in PR: Claim Yang’s Sylvan Cottage Augments AND Weddingway (Step 11/13 -> ????’s Love) before launching to the Moon.',
   },
 
   // =========================================================================
@@ -1620,12 +1691,12 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     act: 4,
     actTitle: 'Act 4 · The Red Moon & Final Reckoning',
     realmTag: 'moon',
-    title: 'The Red Moon, Cave of Bahamut & The Awakened Colossus [PONR #4]',
-    spoilerTitle: 'The Red Moon, Cave of Bahamut & Giant of Babel [PONR #4]',
+    title: 'The Red Moon, Cave of Bahamut & The Awakened Colossus [Cutoff #4]',
+    spoilerTitle: 'The Red Moon, Cave of Bahamut & Giant of Babel [Cutoff #4]',
     location: 'Hummingway Home · Western Lunar Path · Cave of Bahamut · Awakened Colossus',
     recommendedLevel: 'Lv. 48–54',
     partyChangeNote:
-      'Lunar Elder joins at Crystal Palace -> departs permanently after the Colossus CPU battle as Kain rejoins permanently! PR: Auto-unequips cleanly. Older 2D / GBA / PSP: Strip the Lunar Elder before triggering CPU!',
+      'Lunar Elder joins at Crystal Palace -> departs permanently after CPU as Kain rejoins! PR: auto-unequips cleanly. Classic 2D / GBA / PSP / 3D: manually strip the Lunar Elder BEFORE entering the Core for CPU!',
     chestDelta: 15,
     cumulativeChests: 310,
     hiddenItemDelta: 0,
@@ -1633,15 +1704,18 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     missableChestCount: 8,
     isOneTimeDungeon: true,
     summary:
-      'FOURTH AND FINAL PERMANENT PONR! Buy 30+ Sirens at Hummingway Home, clear Western Lunar Path (3 chests) & Cave of Bahamut (4 Genji chests + Bahamut), then sweep ALL 8 chests, the missable shop, and ALL 7 exclusive Bestiary entries (#135–#141) inside the Awakened Colossus BEFORE triggering CPU!',
+      'FOURTH AND FINAL POINT OF NO RETURN! Buy 30+ Sirens at Hummingway Home, clear Western Lunar Path (3 chests) & Cave of Bahamut (4 Genji chests + Bahamut), then sweep ALL 8 chests, the missable shop, and ALL 7 exclusive Bestiary entries (#135–#141) inside the Awakened Colossus BEFORE triggering CPU!',
     directions: [
-      'Fly Lunar Whale to the Red Moon (unlocks To the Moon). Visit Hummingway Home (south of Crystal Palace) and stock 30–50 Sirens (3,000 gil each) for rare summons & Pink Tail!',
-      'Walk through Western Lunar Path (3 chests: Golden Apple monster chest, Lunar Curtain, Stardust) to Crystal Palace to recruit the Lunar Elder.',
-      'Before returning to the Blue Planet, enter Cave of Bahamut (east crater ring): collect all 4 Genji chests (Gloves B1, Shield B1 secret, Armor B2, Helm B2), survive 3 forced Behemoth fights (cast Blink!), and defeat Bahamut via party-wide Reflect to earn Bahamut summon!',
-      'Fly Lunar Whale back to the Blue Planet — you are immediately locked inside the Awakened Colossus (PONR #4)!',
-      'Sweep ALL 8 Colossus chests BEFORE the Stairwell: Chest of the Colossus (5: Shuriken, Hi-Potion, Ether, Siren, Yoichi Arrow), Stomach (2: Silver Apple, Soma Drop), and Inner Path (1 monster chest guarded by #139 Last Arm -> Elixir). Also visit the missable Inner Path shop!',
-      'FARM ALL 7 MISSABLE BESTIARY ENTRIES (#135 Beamer, #136 Centaurion, #137 Mech Soldier, #138 Searcher, #139 Last Arm, #140 Giant Soldier, #141 Mech Dragon — 12.5% on Stairwell or via Searcher Alert!) BEFORE fighting the Elemental Lords Rematch & CPU!',
-      'Defeat the continuous Elemental Lords Rematch (Scarmiglione -> Cagnazzo -> Barbariccia -> Rubicante), save, then defeat CPU (KILL DEFENSE NODE ONLY — LEAVE ATTACK NODE ALIVE!). Kain rejoins permanently and the Colossus collapses forever.',
+      'Hummingway Home — buy Sirens first: Launch to the Red Moon via the Lunar Whale’s center crystal (unlocks To the Moon). Land in the mountain clearing south of Crystal Palace and enter Hummingway Home: buy 30–50 Sirens (3,000 gil each) and Cottages from the back-wall shopkeeper.',
+      '3D Remake only — absent in PR: Grab Level Lust in Hummingway Abode’s northeast alcove, and finish Namingway 12–13/13: speak to Hummingway in the southeast corner, then find Going-my-Way in his random world spot (any Chocobo Forest, Troia north, Underground Waterway B1 Damcyan side, Mt. Hobs Summit, Sylph Cave B2, or Bahamut Cave B1) for the Safe Travel Augment.',
+      'Western and Eastern Lunar Paths to Crystal Palace (3 chests): Land northwest of Crystal Palace and enter Western Lunar Path: take the east branch monster chest (two Prokaryotes + two Eukaryotes) for Golden Apple, then grab Lunar Curtain and Stardust on the right side of the north exit path. Pass through Eastern Lunar Path (0 chests) into Crystal Palace: use the left/right entry floor pads for free HP/status and MP recovery, and walk north to recruit the Lunar Elder.',
+      'Cave of Bahamut (4 Genji chests, 3 Behemoths, Bahamut): Fly east to the circular crater ring. B1: go straight south for Genji Gloves; return north and east to the rock wall, push east near its top into a secret passage for Genji Shield, then take the southeast stairs to B2. B2: head west, north, then curve west for Genji Armor and east for Genji Helm (equip the full Genji set), heal/save, defeat the central cloaked Behemoth #1 (cast Blink + physicals; avoid magic counters), and go north to B3. B3: defeat two more forced Behemoths, heal/save, then challenge Bahamut (PR/2D: Rosa and Lunar Elder cast Reflect on all five allies or use Lunar Curtains before countdown 0 so Mega Flare bounces back for 9,999; 3D Remake only: Reflect does NOT bounce Mega Flare — use Slow, Shell, Haste, and Defend!). Cast Teleport out.',
+      'Awakened Colossus — Mouth to Stomach (7 chests): Touch the Lunar Whale’s crystal to return to the Blue Planet — you are immediately locked inside the Awakened Colossus (Cutoff #4). Cross Mouth and Neck warp pads into Chest (5 chests): go southwest for Shuriken, continue south/west for Hi-Potion and east for Ether; climb the north stairs for Siren (west) and Yoichi Arrow (northeast) -> warp pad. Stomach (2 chests): climb straight north for Silver Apple; return south, take the far-right/northeast branch for Soma Drop, then take the center-left branch -> warp pad.',
+      'Colossus Inner Path — Chest #8, missable shop, and save point: Follow south and east to Chest #8 — a monster chest guarded by #139 Last Arm (burst turn 1 with Leviathan/Bahamut/Jump so its Stop doesn’t stall you) holding Elixir (8/8 chests). Climb the east stairs: visit the missable Hummingway Shop (Shurikens, Cottages, elemental items) and save at the left save point.',
+      'Stairwell — Elemental Lords Rematch and 7-entry Bestiary farm: Climb north for the continuous four-phase Elemental Lords Rematch (unequip Excalibur / Holy sword on Cecil for Phase 1 Scarmiglione — he ABSORBS Holy! Firaga/Ifrit -> Cagnazzo: Thundaga/Ramuh/Blitz -> Barbariccia: Holy/Excalibur/Bahamut -> Rubicante: Blizzaga/Shiva/Flood). Backtrack to the Inner Path save point, then loop the Stairwell until ALL seven missable Bestiary entries (#135 Beamer, #136 Centaurion, #137 Mech Soldier, #138 Searcher, #139 Last Arm, #140 Giant Soldier, and #141 Mech Dragon — 12.5% on Stairwell, or damage a lone #138 Searcher for Alert) are logged!',
+      'Before entering the Core for CPU: PR returns the Lunar Elder’s gear automatically. Classic 2D / GBA / PSP and DS: manually strip ALL of the Lunar Elder’s equipment now! 3D Remake only — absent in PR: teach the Lunar Elder one or two Augments before CPU for inherited Omnicasting (1) and Phoenix (2) afterward.',
+      'Core — CPU battle: In PR/2D, kill #183 Defense Node ONLY and LEAVE #184 Attack Node ALIVE (killing both triggers Globe 199 instant KOs and revives both!). Avoid spamming AoE Bahamut while Attack Node is alive so you don’t accidentally kill it; focus single-target physicals and Throw on #185 CPU (starts with Reflect), then finish Attack Node last. (3D Remake only: Attack Node’s Laser Barrage is deadlier, so 3D players kill Attack Node first and leave Defense Node alive.) Kain rejoins permanently and the Colossus collapses forever.',
+      '3D Remake only — absent in PR: After CPU, collect Bless / Omnicasting / Phoenix from the sparkle near Crystal Palace’s Crystal Room entrance, HP+50% from the Castle Baron rooftop soldier near West Tower, and Piercing Magic from Whyt’s house in Feymarch (requires Bahamut).',
     ],
     inlineShops: [
       {
@@ -1705,7 +1779,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recommendedParty: 'Cecil & Edge (Front), Rosa, Rydia & Lunar Elder (Back)',
         killMoveWarning: 'NEVER kill BOTH Nodes! If both die, CPU casts Globe 199 (instant kills) and revives both nodes!',
         tactics:
-          'Turn 1: Burst down DEFENSE NODE (#183) ONLY and LEAVE ATTACK NODE (#184) ALIVE! Then burn CPU down with Cecil’s Excalibur, Edge’s Throw/attacks, and Rydia’s Bahamut (ignores Reflect), finishing Attack Node last.',
+          'Turn 1 (PR/2D): Burst down Defense Node (#183) ONLY and LEAVE Attack Node (#184) ALIVE! Avoid spamming AoE Bahamut while Attack Node is alive (it only has 3,000 HP and killing both triggers Globe 199 + full node revival); focus single-target Excalibur, Throw, and bounced spells on CPU, then finish Attack Node last. (3D Remake only: kill Attack Node first and leave Defense Node alive.)',
         recovery: 'permanent-missable',
       },
     ],
@@ -1744,7 +1818,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     gate: {
       id: 'gate-giant-of-babel-ponr',
-      title: 'PONR #4 — Awakened Colossus Permanent Collapse Lock',
+      title: 'Cutoff #4 — Awakened Colossus Permanent Collapse Lock',
       warning:
         'Triggering the CPU battle permanently destroys the Awakened Colossus! Verify ALL 8 chests (including #139 Last Arm monster chest) and ALL 7 exclusive Bestiary entries (#135–#141, especially #141 Mech Dragon on the Stairwell!) BEFORE entering the Core.',
       recovery: 'permanent-missable',
@@ -1763,7 +1837,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       ],
     },
     editionNote:
-      '3D Remake: Visit Hummingway (Step 12/13) and Going-my-Way (Step 13/13 -> Safe Travel) and claim Lunar Elder’s Bless/Omnicasting/Phoenix Augments at Crystal Palace after CPU!',
+      '3D Remake only — absent in PR: Complete Namingway Steps 12–13 (Hummingway -> Going-my-Way for Safe Travel), Crystal Palace Lunar Elder Augments (Bless / Omnicasting / Phoenix), Baron roof HP+50%, and Feymarch Piercing Magic.',
   },
   {
     id: 'step-23-post-giant-cleanup',
@@ -1786,11 +1860,12 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Defeat Odin in Castle Baron B2F (Summon Master 11/11!), collect the final 3 unlocked Grimoires (54/54 Item Detector!), clear the Underworld Three-Tile Peninsula, stock Fuma Shurikens at Kokkol’s newly opened shop, and farm all 4 secret rare-drop summons.',
     directions: [
-      'Fly to Castle Baron -> East Tower B2F and defeat Odin before Zantetsuken triggers (completes all 11 non-secret summons -> Summon Master!).',
-      'Return to the Underworld: collect the FINAL 3 hidden Grimoires (unlocked after Bahamut + Colossus) — 2 on the Weapon & Armor Shop bookshelves in Land of Summons and 1 on the 1F bookshelf beside Yang’s bed in Sylvan Cottage -> 54/54 Item Detector COMPLETE!',
-      'Visit Kokkol’s Smithy (now open as a late-game Weapon Shop!) to buy Fuma Shurikens (50,000 gil — exclusive!) and Yoichi Arrows.',
-      'Land on the Underworld Three-Tile Peninsula (south of Sylvan Cave): log #082 Gloomwing, #083 Gorgon, #129 Crawler, #134 Tarantula, wait for #084 Mystery Egg to hatch into #103 Green Dragon (non-missable in PR!), and pop a Siren for guaranteed #124 Yellow Dragon!',
-      'Farm all 4 Secret Rare-Drop Summons (PR Slot 3 ~1.01% per kill — remember to USE each item from Inventory for Summon Collector!): Goblin (Siren on Baron Overworld -> Goblin x6), Cockatrice (Siren near Mysidia -> Cockatrice x3), Mind Flayer (Siren on Magnetic Cavern B1 -> Mind Flayer x2), and Bomb (Balloon & Dark Grenade on Western Lunar Path / Moon surface).',
+      'Castle Baron East Tower B2 — Odin (Summon Master 11/11): Fly to Castle Baron, walk 1F east to East Tower, descend stairs to B1, walk east and descend stairs to B2, and speak to the King’s spirit. Defeat Odin in a pure DPS race before Zantetsuken triggers (Bahamut, Thundaga, Holy, Jump, Blitz/Throw).',
+      '3D Remake only — absent in PR: Have Edge STEAL the permanently missable Darkness Augment from Odin BEFORE finishing him!',
+      'Kokkol’s Smithy endgame shop: Fly to Underworld southeast Kokkol’s Smithy (now open as an exclusive vendor) and buy 5–10 Fuma Shurikens (50,000 gil each) for Edge plus Yoichi Arrows for Rosa.',
+      'Final 3 hidden Grimoires (54/54 Item Detector): (1–2) Descend Cave of Summons (recast Float) to Land of Summons Middle Level: inside the Weapon Shop inspect the upper-left (NW) bookshelf left of the counter (52/54), and inside the Armor Shop inspect the upper-right (NE) bookshelf right of the counter (53/54). (3) Fly to Sylvan Cave (recast Float) and take the fast route to Sylvan Cottage: on 1F inspect the center-left bookshelf right of the bed and table beside where Yang rested (54/54 Item Detector complete!).',
+      'Underworld Three-Tile Peninsula — exact land tile and Siren use: Fly to the mid-western Underworld lava coast directly south of Sylvan Cave (northwest of Tomra and Cave of Summons) and land the Falcon on the narrow three-tile vertical strip of dark rock jutting into the lava. Cast Float (negates Tarantula’s Earthquake), log #082 Gloomwing, #083 Gorgon, #129 Crawler, and #134 Tarantula; crack #084 Mystery Egg gently with Cure or Edge’s Steal (so you don’t one-shot it) to hatch and register #103 Green Dragon (non-missable in PR), then pop a Siren on the peninsula for guaranteed #124 Yellow Dragon!',
+      '4 secret rare-drop summons (Summon Collector): PR Slot 3 ~1.01%/kill; USE each item from Inventory (Quick Save preserves RNG seed, so vary an action if reloading). Goblin — Siren on Baron Overworld (Goblin x3–6); Cockatrice — Siren on Mysidia Overworld; Mind Flayer — ride Black Chocobo to Magnetic Cavern and pop Sirens on B1–B3 (B3 has the highest Mind Flayer Siren rate; endgame stats easily ignore metal or swap gear); Bomb — walk Western Lunar Path or Moon Overworld for #133 Dark Grenade and #092 Balloon (Sirens do NOT force Dark Grenade; #027 Bomb and #029 Gray Bomb do NOT drop it).',
     ],
     inlineShops: [
       {
@@ -1853,11 +1928,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       {
         id: 'pickup-four-secret-summons',
         label: 'Farm & USE All 4 Secret Summon Items (Goblin, Bomb, Cockatrice, Mind Flayer)',
-        location: 'Baron / Mysidia / Magnetic B1 / Moon',
+        location: 'Baron / Mysidia / Magnetic B1–B3 / Moon',
         category: 'summon',
         recovery: 'revisitable',
       },
     ],
+    editionNote:
+      '3D Remake only — absent in PR: Edge MUST steal Darkness from Odin before killing him; 3D also adds Whyt customization and 6 Tail-Collector Onion items (0.4%/0.8% drop rates). PSP Complete Collection only — absent in PR: Mysidia Manor of Prayer unlocks Endgame Party Switching plus the 8-floor Cave of Trials on Mt. Ordeals!',
   },
   {
     id: 'step-24-lunar-subterrane',
@@ -1878,17 +1955,15 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     summary:
       'Collect all 32 final chests (342/342 Legendary Treasure Hunter!), claim all 4 sealed weapons (Power Unleashed), farm Pink Tail -> Adamant Armor (Tail of Myth), reach Lv. 70 (Seasoned Hero), and defeat the B12 final boss using Cecil’s Crystal on turn 1.',
     directions: [
-      'Enter the crystal floor teleporter inside Crystal Palace to descend into the 12-floor Deepest Lunar Vault. Verify 310/342 chests before stepping onto B1.',
-      'B1 (1 chest): Black Garb (monster chest: Giant Warrior x2). B2 (3 chests): Sage’s Staff (monster chest), Flame Whip (secret), Dragon Shield (secret).',
-      'B3 (3 chests + Sealed Weapon 1/4): Dragon Helm, Dragon Mail & Dragon Gloves (secret passages). Cast FLOAT, then defeat White Dragon (#188) for MURASAME!',
-      'B4 (5 chests): Artemis Arrow, Elixir (west room), White Fang, X-Potion, Stardust Rod (Behemoth chest).',
-      'B5 (8 chests + Sealed Weapon 2/4): Crystal Shield (Red+Blue Dragon), Protect Ring (secret), Crystal Mail (Behemoth), Crystal Gloves (Red Dragon x2), White Robe, Crystal Helm (Dinozombie+Dark Sage), Red Fang (SE Flan Princess room!), and Protect Ring #2 (B5 warp path via B6, Behemoth). On that B5 warp path, defeat B5 Vault Dragon (#190) for RAGNAROK (NO Summons!).',
-      'B6 (5 chests): Artemis Arrow, Fuma Shuriken, Cottage, Golden Apple (hidden bridge), Minerva Bustier (Selene Guardian x3 + Dark Sage).',
-      'B7 (2 chests + Sealed Weapon 3/4): Left room = Save Point. Middle room = defeat Plague (#187) for HOLY LANCE! Right room = defeat Lunasaur x2 (#186) for RIBBON x2 (chests #336–#337)!',
-      'PINK TAIL -> ADAMANT ARMOR: Equip your 2 new Ribbons (blocks Berserk!), climb back to the B5 SE Red Fang room, and pop Sirens for guaranteed #157 Flan Princess x5 (~4.95% Pink Tail chance per battle in PR!). Trade Pink Tail at Adamant Grotto for Adamant Armor (Tail of Myth!).',
-      'B8 (1 chest + Sealed Weapon 4/4): Fuma Shuriken + defeat Ogopogo (#189) in the SE corner for MASAMUNE (Power Unleashed!).',
-      'B9 (2 chests): Elixir, Gysahl Whistle. B10 (2 chests — #341 & #342!): Fuma Shuriken x2 -> 342/342 Legendary Treasure Hunter COMPLETE! (If lagging at 341/342, win 1 battle or change floors.) Also log #154 Wicked Mask (B8–B10) and #155/#156 on B10–B11.',
-      'B12 FINAL BATTLE: Turn 1 — CECIL MUST USE THE CRYSTAL KEY ITEM (fails on any other ally!). Edge can Steal Dark Matter (#15/16 Key Item). Attack with Cecil (Ragnarok), Jump with Kain (dodges Big Bang), Throw Knife + Fuma Shurikens with Edge (uncountered!), Curaja/Full-Life with Rosa. After credits, Field Research- Professional unlocks at the Title Screen and your Clear Save reloads outside Crystal Palace!',
+      'Entry check: Verify 310/342 chests and 54/54 hidden items, refill on Crystal Palace’s entry pads, and step onto the 2F center crystal teleporter into the 12-floor Deepest Lunar Vault. Note: Teleport stops working at B8 and below!',
+      'B1–B3 warp path (2 chests + Murasame 1/4): On B1 walk north across the stairs and push east through the right wall to a monster chest (two Giant Warriors) for Black Garb (311/342; equip on Edge). Return to entry, push west through the left wall, go south onto the warp pad, and climb to B2 Warp Path -> north monster chest (two Dark Sages + two Selene Guardians; Steal Artemis Arrows!) for Sage’s Staff (312/342) -> southwest warp pad -> follow west through the left-wall hidden passage south to B3. Cast Float on the party (negates Earthquake counter; never cast Fire, Ice, or Lightning) and defeat White Dragon (#188) for Murasame. Cast Teleport back to Crystal Palace, refill HP/MP, and re-enter B1.',
+      'B1–B3 main path — hidden-wall sequence and Dragon set (5 chests): On B1 take the south stairs to B2. On B2 Main, head south then push east into the false wall and go north: take the left fork (looping south/west/north/east) for Flame Whip (313/342); return to the wall, head all the way north into the northeast chamber, then push west through its left wall for Dragon Shield (314/342) and the B3 door. On B3 Main, walk straight south past the central pillar to the bottom-right wall, push east/north/east for Dragon Helm (315/342), then push through its east wall looping south and west for Dragon Mail and Dragon Gloves (317/342; equip full Dragon set on Kain). Return through both walls and enter the central pillar’s B4 door.',
+      'B4 (5 chests): Go far east past the stairs for Artemis Arrow (318/342; unlimited in PR). Descend the steps and enter the west room for Elixir (319/342). Go far east and descend to the southeast room: grab White Fang (northwest, 320/342) and X-Potion (west/southwest, 321/342), then exit east to a monster chest (Behemoth) for Stardust Rod (322/342; equip on Rydia). Descend to B5.',
+      'B5 main — Crystal set and Flan Princess room (7 chests): Go down the steps and left to a monster chest (Red Dragon + Blue Dragon) for Crystal Shield (323/342). Enter the right door, push east at the top through a false wall for Protect Ring (324/342), continue east through a second wall, and drop south through the opening to a monster chest (Behemoth) for Crystal Mail (325/342). Loop back north through the top door and go right to a monster chest (two Red Dragons) for Crystal Gloves (326/342). Go left past the first door into the next door for White Robe (327/342), exit north, and go left to a monster chest (Dinozombie + Dark Sage) for Crystal Helm (328/342). Head east past the B6 stairs into the southeast room for Red Fang (329/342 — this is the #157 Flan Princess room; grab B7’s two Ribbons first before farming!). Descend to B6.',
+      'B6 invisible bridge -> B5 warp path -> Ragnarok (5 chests + 2/4): Open both side chests on B6 for Artemis Arrow (330/342) and Fuma Shuriken (331/342), then take the west stairs down for Cottage (332/342). Step west off the narrow ledge northwest of Cottage onto the invisible bridge (appears underfoot!), follow northwest into the upper hidden wall passage dropping straight south to lower B6 for Golden Apple (333/342), and ride the far-east warp pad -> far-west corridor -> north warp pad to B5 Warp Path. Climb up to a monster chest (Behemoth) for Protect Ring #2 (334/342), then take the north warp pad to a save room. Rest/save, exit south to the east pedestal, and defeat B5 Vault Dragon (#190) for Ragnarok (safe physical/Throw plan OR conditional Reflect-counter Bahamut alternative — see Boss Card below).',
+      'B6 east, B7 Ribbons & Holy Lance (3/4), and Pink Tail detour: Retrace back across B6’s invisible bridge, climb the west stairs, take the east stairs down and curve around to the south archway into the east chamber -> monster chest (three Selene Guardians + Dark Sage) holding Minerva Bustier (335/342), then take the northeast B7 door. B7 has three south doors: left = Save Point; middle = Plague (#187; burst before 10-count Doom with Ragnarok, Bahamut, Holy, Jump, and Rosa’s Artemis Arrows, or reflect Doom) for Holy Lance (equip on Kain); right = Lunasaur x2 (#186; Fire/Ragnarok/Jump) guarding Ribbon x2 (chests #336–#337). Equip both Ribbons on Rosa and Rydia (blocks Berserk!), climb back to B5’s southeast Red Fang room, and pop Sirens for guaranteed #157 Flan Princess x5 (~4.95% Pink Tail/fight in PR). Teleport out, ferry the Hovercraft via Enterprise southeast from Mythril to Adamant Grotto, trade Pink Tail for Adamant Armor (Tail of Myth!), and return to B7 Save Point.',
+      'B8 to B11 — final 5 chests (342/342!) and Masamune (4/4): Teleport is disabled from B8 down! On B8 loop right then left for Fuma Shuriken (338/342), then inspect the southeast pedestal and defeat Ogopogo (#189; Curaja through opening double Tidal Wave; never cast Lightning) for Masamune (unlocks Power Unleashed!). On B9 open Elixir (right, 339/342) and Gysahl Whistle (south, 340/342) -> east warp pad. On B10 open Fuma Shuriken (east, 341/342) and Fuma Shuriken (far west, 342/342 Legendary Treasure Hunter! Win one battle or change floors if the trophy lags at 341/342; log #154 Wicked Mask on B8–B10). On B11 log #155 (254 DEF; use non-Holy magic/Bahamut) and #156 (254 M.DEF; use pure physicals/Jump/Throw, no magic) before stepping onto the south warp pad to B12 (reach Lv. 70 for Seasoned Hero).',
+      'B12 final battle: Walk straight north through the story scenes. Turn 1: Cecil MUST use the Crystal key item from Items (fails on any other ally!). Edge can Steal Dark Matter (Key Item 15/16) during the opening. In True Form: Cecil attacks with Ragnarok, Kain Jumps (dodges Big Bang!), Edge Throws Yang’s 255-ATK Knife (9,999 uncountered!) and Fuma Shurikens, Rosa casts Curaja/Full-Life/Haste, and Rydia heals with items/Elixirs (spells/summons trigger Bio/Flare/Whirl counters). After credits, Field Research- Professional unlocks at the Title Screen and your Clear Save reloads outside Crystal Palace.',
     ],
     bossCards: [
       {
@@ -1917,7 +1992,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recommendedParty: 'Final Five (equip Ribbons/Crystal/Adamant gear)',
         killMoveWarning: 'Opens immediately with Mega Flare + counters EVERY Summon with Mega Flare!',
         tactics:
-          'Survive/heal the opening Mega Flare immediately with Curaja. NEVER cast any Summon! Rely on Cecil’s Excalibur, Kain’s Jump, Edge’s Throw/attacks, and bounce Rydia’s Flare/Bio off your own Reflected ally.',
+          'Heal the opening Mega Flare immediately with Curaja. Safe Plan: skip Summons and burn him down with Cecil’s Excalibur, Kain’s Jump, Edge’s Throw/attacks, and Rydia’s Flare/Bio bounced off a Reflected ally. Conditional Reflect Alternative (mynockx/GCGX PR verified): ONLY once Reflect is active on the party (Rosa’s Reflect / Lunar Curtains) and item/Asura healing is stabilized, have Rydia deliberately summon Bahamut to bait Mega Flare counters back onto the boss for massive reflected damage.',
         recovery: 'revisitable',
       },
       {
@@ -2022,6 +2097,8 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable',
       },
     ],
+    editionNote:
+      '3D Remake only — absent in PR: Credits award Limit Break Augment and unlock New Game+ (up to 3 cycles + superbosses Geryon & Proto-Babil). PSP Complete Collection only — absent in PR: Clear save unlocks the ~40-floor Lunar Ruins postgame dungeon & character trials!',
   },
 ];
 

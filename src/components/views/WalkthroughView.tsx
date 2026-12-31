@@ -91,6 +91,19 @@ const PICKUP_CATEGORY_LABELS: Record<RoutePickupCheck['category'], string> = {
   summon: 'Summon',
 };
 
+function renderDirectionLine(line: string) {
+  const colonIdx = line.indexOf(': ');
+  if (colonIdx > 0 && colonIdx <= 68) {
+    return (
+      <>
+        <strong className="font-semibold text-ink">{line.slice(0, colonIdx + 1)}</strong>
+        {line.slice(colonIdx + 1)}
+      </>
+    );
+  }
+  return line;
+}
+
 const BESTIARY_META_BY_NO: Readonly<
   Record<string, readonly [no: string, id: string, name: string, isMissable: boolean, isRare: boolean]>
 > = Object.fromEntries(BESTIARY_SUMMARY_ROWS.map((row) => [row[0], row]));
@@ -747,7 +760,7 @@ export function WalkthroughView({
                     </h3>
                     <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-ink">
                       {step.directions.map((line, i) => (
-                        <li key={`${step.id}-dir-${i}`}>{line}</li>
+                        <li key={`${step.id}-dir-${i}`}>{renderDirectionLine(line)}</li>
                       ))}
                     </ol>
                   </div>

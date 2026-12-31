@@ -149,8 +149,8 @@ export const MAGIC_SPELLS: readonly MagicSpell[] = [
     school: 'white',
     mp: 10,
     name: 'Teleport',
-    source: 'Initial (Tellah, Lunar Elder) · Cecil Lv 19 · Porom Lv 19 · Rosa (available by Tower of Zot)',
-    learners: 'Cecil (Lv 19), Rosa (available by Tower of Zot), Porom (Lv 19), Tellah (starting spell), Lunar Elder (starting spell)',
+    source: 'Initial (Tellah, Lunar Elder) · Rosa (reported at Lv 10; available by Tower of Zot) · Cecil Lv 19 · Porom Lv 19',
+    learners: 'Rosa (reported at Lv 10; available by Tower of Zot), Cecil (Lv 19), Porom (Lv 19), Tellah (starting spell), Lunar Elder (starting spell)',
     effect: 'Instantly exits a dungeon to the world map or escapes normal battles.',
     recommended: true,
   },
@@ -1212,9 +1212,9 @@ export const CHARACTER_LEARNSETS: readonly CharacterLearnset[] = [
     roleSummary: 'All 24 White Magic spells (endgame healer & buffer)',
     schoolSummary: 'White Magic (24/24)',
     caveat:
-      'Starts at Lv. 10 with her core early White spells; Teleport is available once you rescue her in Tower of Zot.',
+      'Starts at Lv. 10. Some Pixel Remaster guides list Teleport at her first join; others list it at her Tower of Zot return. You can use it by the time she rejoins.',
     rows: [
-      { trigger: 'Joins (Lv. 10)', school: 'white', spells: 'Scan · Sight · Cure · Hold · Slow', note: 'Teleport is available by Tower of Zot' },
+      { trigger: 'Joins (Lv. 10)', school: 'white', spells: 'Scan · Sight · Cure · Hold · Slow · Teleport (reported; not confirmed at first join)' },
       { trigger: 'Lv. 11 / 12 / 13', school: 'white', spells: 'Life (Lv 11) · Protect (Lv 12) · Cura (Lv 13)' },
       { trigger: 'Lv. 15 / 18 / 20', school: 'white', spells: 'Silence (Lv 15) · Esuna (Lv 18) · Berserk (Lv 20)' },
       { trigger: 'Lv. 23 / 24 / 29', school: 'white', spells: 'Blink (Lv 23) · Confuse (Lv 24) · Shell (Lv 29)' },

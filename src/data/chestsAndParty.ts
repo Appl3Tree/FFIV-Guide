@@ -759,7 +759,7 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
         name: 'Sing (Bardsong)',
         ct: 'CT 0',
         prMechanics:
-          'Requires a two-handed harp and is blocked by Silence. In Pixel Remaster, Sing targets all enemies and can inflict Sleep, Confuse, Silence, or Toad. In classic 2D, the chance is 25% each for Lullaby, Alluring Air, Silent Verse, or no effect; if Edward is a toad, he always sings Toadsong.',
+          'Requires a two-handed harp and is blocked by Silence. Sing targets all enemies in Pixel Remaster: 50% Song of the Toad, and 12.5% each for Lullaby (Sleep), Enticement (Confuse), Silence, or no effect (reported; not confirmed). In classic 2D, the roll is 25% each for Lullaby, Alluring Air, Silent Verse, or no effect (guaranteed Toadsong if Edward is a toad).',
         delta3d:
           'Player picks from 8 learned Bardsongs: Lv 9 Lullaby/Silent Verse/Alluring Air (70%), Lv 10 Life’s Anthem (Regen), Lv 20 Toadsong, Lv 30 Hog Call, Lv 40 Hastemarch (party Haste), Lv 50 Hero’s Rime (+10% all stats). PSP Harmony Ring -> Chant.',
       },
@@ -794,7 +794,7 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
     status: 'final-five',
     introTip: 'Dedicated back-row White Mage and archer. Use Aim for 100%-accurate bow shots and Pray for free healing attempts.',
     joinLeaveTimeline:
-      'Rosa joins in Kaipo after you use the Sand Ruby (Stop 6) and leaves during the defense of Fabul (Stop 8). She rejoins permanently on Tower of Zot 6F (Stop 15), with Teleport available by then.',
+      'Rosa joins at Lv. 10 in Kaipo after you use the Sand Ruby (Stop 6) — reported to start with Teleport in Pixel Remaster, though some guides omit it at join — and leaves during the defense of Fabul (Stop 8). She rejoins permanently on Tower of Zot 6F (Stop 15), with Teleport guaranteed by then.',
     gearStripNote:
       'Pixel Remaster: Automatically returns equipped gear when she leaves — just remember to re-equip her right after rescuing her in Tower of Zot before walking south. Older 2D/GBA/PSP/3D: Unequip her before volunteering to the King of Fabul.',
     signatureCommands: ['White Magic', 'Aim', 'Pray'],
@@ -831,7 +831,7 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
       'Joins Stop 7 (Mt. Hobs) -> Leaves Stop 8 (Fabul ship) -> Rejoins Stop 11 (Baron Inn) -> Leaves Stop 17 (Tower of Babel Underworld 5F cannon room).',
     gearStripNote:
       'Pixel Remaster: Automatically returns equipped gear on both exits (Stops 8 & 17). Older 2D/GBA/PSP: Unequip elemental claws and Kenpo Gi before boarding the Fabul ship and before opening the Babel 5F cannon room.',
-    signatureCommands: ['Focus', 'Kick', 'Brace'],
+    signatureCommands: ['Focus', 'Kick', 'Gird (Brace)'],
     prCommands: [
       {
         name: 'Focus (Build Up)',
@@ -849,11 +849,11 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
         delta3d: 'CT 2; applies equipped Claw element and status chance to all enemies.',
       },
       {
-        name: 'Brace (Endure)',
+        name: 'Gird (Brace)',
         ct: 'CT 1',
         prMechanics:
-          'Raises Yang’s own Defense by 5 about half the time in Pixel Remaster. Silence blocks it.',
-        delta3d: 'Reliably cuts incoming damage by 75% (missable inherited Augment).',
+          'Raises Yang’s Defense by 5 with a 50% chance in Pixel Remaster (reported; not confirmed). In classic 2D it acts like Protect on Yang. Silence blocks it.',
+        delta3d: 'Called Brace; reliably cuts incoming damage by 75% (missable inherited Augment).',
       },
     ],
     roleTips:
@@ -881,7 +881,7 @@ export const PARTY_MEMBERS: readonly PartyMemberEntry[] = [
         name: 'Bluff (Strengthen)',
         ct: 'CT 4',
         prMechanics:
-          'Raises Palom’s Intelligence for the rest of the battle: +10 per use in Pixel Remaster or +16 in classic 2D. It stacks up to 99.',
+          'Raises Palom’s Intellect for the rest of the battle: +10 per use in Pixel Remaster (reported; not confirmed) or +16 in classic 2D. The bonuses stack up to 99 Intellect.',
         delta3d: 'CT 1; temporarily doubles INT (2×) for the next magic attack.',
       },
       {

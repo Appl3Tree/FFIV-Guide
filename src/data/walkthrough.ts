@@ -1940,8 +1940,8 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       'Hidden Grimoires — Land of Summons: Cast Float again and go through the Cave of Summons to the middle level of the Land of Summons. Check the upper-left bookshelf to the left of the weapons counter and the upper-right bookshelf to the right of the armor counter (52/54 and 53/54).',
       'Hidden Grimoire — Sylvan Cottage: Cast Float again and take the short route through Sylvan Cave to the cottage. Check the 1F bookshelf just to the right of the bed and table where Yang rested. That’s 54/54 hidden items for Item Detector.',
       'Underworld Three-Tile Peninsula: Fly the Falcon directly south of Sylvan Cave (northwest of Tomra and Cave of Summons). Land on the narrow, three-tile strip of dark rock that sticks into the lava. Cast Float to avoid Tarantula’s Earthquake. Log #082 Gloomwing, #083 Gorgon, #129 Crawler, and #134 Tarantula. Use Cure or Edge’s Steal on #084 Mystery Egg so it survives to hatch into #103 Green Dragon. Use a Siren on the peninsula to call #124 Yellow Dragon.',
-      'Secret summons — Goblin and Cockatrice: Use a Siren outside Baron to meet a group of three to six Goblins. Use one outside Mysidia to find Cockatrices. The drops have about a 1.01% chance per kill in Pixel Remaster. If you reload a Quicksave and get the same results, try changing what you do during the fight.',
-      'Secret summons — Mind Flayer and Bomb: Ride a Black Chocobo to Magnetic Cavern and use Sirens on B1–B3 for Mind Flayers (B3 has the best odds). Use nonmetal gear here if needed. On the Western Lunar Path or Moon surface, fight #133 Dark Grenade and #092 Balloon for Bomb. Sirens don’t call Dark Grenade, and neither #027 Bomb nor #029 Gray Bomb drops the summon. Use each of the four drops from Items so Rydia learns it for Summon Collector.',
+      'Secret summons — Goblin and Cockatrice: Use a Siren outside Baron to call six Goblins. Use one outside Mysidia to call three Cockatrices. The drops have about a 1.01% chance per kill in Pixel Remaster. If you reload a Quicksave and get the same results, try changing what you do during the fight.',
+      'Secret summons — Mind Flayer and Bomb: Ride a Black Chocobo to Magnetic Cavern and use Sirens on B1 for a guaranteed pair of Mind Flayers. Use nonmetal gear here if needed. On the Western Lunar Path or Moon surface, fight #133 Dark Grenade and #092 Balloon for Bomb. Sirens don’t call Dark Grenade, and neither #027 Bomb nor #029 Gray Bomb drops the summon. Use each of the four drops from Items so Rydia learns it for Summon Collector.',
     ],
     inlineShops: [
       {
@@ -2004,7 +2004,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
       {
         id: 'pickup-four-secret-summons',
         label: 'Farm & USE All 4 Secret Summon Items (Goblin, Bomb, Cockatrice, Mind Flayer)',
-        location: 'Baron / Mysidia / Magnetic B1–B3 / Moon',
+        location: 'Baron / Mysidia / Magnetic B1 / Moon',
         category: 'summon',
         recovery: 'revisitable',
       },

@@ -215,7 +215,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     xboxGamerscore: 80,
     missable: false,
     howToUnlock:
-      'Find all 4 rare-drop summon items (about 1.01% per kill in Pixel Remaster) and use each item from your inventory so Rydia learns it: Goblin (#001 Goblin with a Siren near Baron), Bomb (#092 Balloon and #133 Dark Grenade on the Moon — not #027 Bomb), Cockatrice (#031 Cockatrice with a Siren near Mysidia), and Mind Flayer (#057 Mind Flayer with a Siren on Magnetic Cavern B1–B3).',
+      'Find all 4 rare-drop summon items (about 1.01% per kill in Pixel Remaster) and use each item from your inventory so Rydia learns it: Goblin (#001 Goblin with a Siren near Baron), Bomb (#092 Balloon and #133 Dark Grenade on the Moon — not #027 Bomb), Cockatrice (#031 Cockatrice with a Siren near Mysidia), and Mind Flayer (#057 Mind Flayer with a Siren on Magnetic Cavern B1).',
     linkedView: 'magic',
     linkedAnchor: 'secret-summons',
   },

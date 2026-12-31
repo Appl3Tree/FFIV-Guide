@@ -662,7 +662,7 @@ export const MAGIC_SPELLS: readonly MagicSpell[] = [
     school: 'summon',
     mp: 18,
     name: 'Mind Flayer',
-    source: 'Rare Drop Item (~1.01% in Pixel Remaster): #057 Mind Flayer (Siren on Magnetic Cavern B1–B3) — Summon Collector (4/4)',
+    source: 'Rare Drop Item (~1.01% in Pixel Remaster): #057 Mind Flayer (Siren on Magnetic Cavern B1) — Summon Collector (4/4)',
     learners: 'Rydia (Use Mind Flayer item from Inventory)',
     effect: 'Mind Blast: Non-elemental damage + Sap and Paralysis on one target.',
     isSecretSummon: true,

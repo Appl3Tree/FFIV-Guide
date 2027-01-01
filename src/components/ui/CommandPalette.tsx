@@ -22,6 +22,7 @@ const KIND_LABELS: Record<SearchDocument['kind'], string> = {
   chest: 'Chests',
   party: 'Party',
   achievement: 'Trophy',
+  'legacy-bonus': 'Legacy / 3D',
 };
 
 export function CommandPalette({

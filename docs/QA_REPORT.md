@@ -37,3 +37,30 @@ All automated checks below were executed directly against `C:/Users/forrest/Repo
    - `@media (prefers-reduced-motion: reduce)` in `src/index.css` and `getScrollBehavior()` (`src/lib/scroll.ts`) honor user motion preferences.
 5. **Security & Session Isolation:**
    - `ff4Guide.namingway.v1` is strictly scoped by active UID (`:uid:<uid>` / `:guest`), bounded to `MAX_NAMINGWAY_RAW_CHARS = 4096`, validated via `isPlainRecord()` + `/^(?:[1-9]|1[0-3])$/`, synced across tabs, and cleared cleanly by `resetProgress()` and the in-view `"Reset 13 Steps"` control.
+
+---
+
+## T3-04 Verification & 4-Viewport Headless Chromium QA (Post-Final-Edit)
+
+### Automated Gates
+| Command | Result | Details |
+|---|---|---|
+| `npm run typecheck` (`tsc -b`) | **PASS** | `0` errors |
+| `npm run lint` (`eslint .`) | **PASS** | `0` errors, `0` warnings |
+| `npm test` (`vitest run`) | **PASS** | `6/6` files, `55/55` tests (`legacyBonus.test.ts`, `legacyBonusView.test.tsx`, `playerVoiceWalkthrough.test.tsx`, `companionMode.test.ts`, `storage.test.ts`, `syncEngine.test.ts`) |
+| `npm run audit:data` | **PASS** | `438` PR progress IDs untouched (1:1 Hub parity), `10` isolated legacy bonus IDs (`ALLOWED_LEGACY_BONUS_IDS` 1:1, `0` collisions), `legacyBonusMeta.ts` 1:1 anchor parity, static-import cold-load guards across `App.tsx`, `LunarHubView.tsx`, `progressIds.ts`, `search.ts` |
+| `npm run audit:missables` | **PASS** | All `6` cutoff gates verified across Story / Platinum / True 100% |
+| `npm run audit:search` | **PASS** | `556` indexed documents across all `9` kinds, `0` spoiler leaks (`Zeromus`, `Zemus`, `FuSoYa`, `Giant of Babel`, `Giant of Babil`, `Lunar Subterrane`, `Dark Bahamut`, `Paladin`, `Cecil's/Cecil’s brother`), all `40` player queries & spoiler toggles verified |
+| `npm run build` + `postbuild` | **PASS** | `dist/index.html` + `dist/404.html` generated; lazy chunks `legacy-bonus-data` (`58.83 kB` / `20.26 kB` gz) and `LegacyBonusView` (`51.17 kB` / `9.38 kB` gz) strictly isolated |
+| `node ff-guides-orchestration/scripts/audit-player-voice.mjs FFIV-Guide --check` | **PASS** | `0` copy candidates |
+
+### Real Headless Chromium QA (`app: "chromium"`, `vite preview` on `127.0.0.1:4195/FFIV-Guide/`)
+- **Viewports Verified (`20/20` zero-overflow checks across `1440×900` Dark/Light, `1024×768`, `768×1024`, and `390×844`):** `vw === scrollWidth === clientWidth` on Hub, all 4 Legacy & 3D Bonus sub-tabs, and Walkthrough.
+- **Cold-Load & `Ctrl+K` Chunk Isolation Verified Live:** `coldHasLegacyBonus: false` (`0 B` on cold initial load), **`hasLegacyBonusAfterCtrlK: false`** (`0 B` even when opening Command Palette via `legacyBonusMeta.ts`), and `lazyLoadedLegacyBonus: true` only on entering `Legacy & 3D Bonus`.
+- **Functional & Spoiler Checks Verified Live:**
+  - `Ctrl+K` search for `"Zeromus"` returned `0` hits in Spoiler-Safe mode; `"Proto-Babil"` deep-linked directly to `#boss-3d-proto-babil` (`rect.top === 119px` cleanly below sticky header).
+  - `#199 Geryon` rendered `"Absorbs: Fire, Earth, Water, Wind · Weak: None · Vulnerable Status: Slow"` (zero blank affinity labels); `#boss-lunar-final-eg` rendered `"Final Trial Superboss: True Lunar Final Boss (EG)"` with inline `Spoiler` toggle.
+  - WAI-ARIA `tablist` keyboard navigation (`Home` → `ArrowRight` → `ArrowRight`) focused `ff4-lb-tab-cave-of-trials` → `ff4-lb-tab-lunar-ruins` → `ff4-lb-tab-interlude`.
+  - Toggling `cb-lb-check-mysidia-swap` persisted to `ff4-legacy-bonus-progress-v1` across full `page.reload()` while leaving `ff4Guide.state.v2` (`438` PR IDs) completely untouched (`null`).
+  - **Runtime Errors:** `0` console errors, `0` uncaught page errors, `0` failed local asset requests.
+  - **Visual Inspection:** Reviewed screenshots across Desktop Dark/Light (`1440×900`, including polished flush-right tracker header), Lunar Ruins (`1440×900`), and Mobile (`390×844`) — calm Twin-Moon Paladin palette, crisp contrast, zero overlap or clipping.

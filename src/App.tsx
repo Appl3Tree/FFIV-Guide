@@ -11,6 +11,7 @@ import {
   Eye,
   EyeOff,
   Home,
+  Layers,
   Menu,
   Moon,
   Package,
@@ -80,6 +81,9 @@ const BestiaryView = lazy(() =>
 );
 const AchievementsView = lazy(() =>
   import('./components/views/AchievementsView').then((m) => ({ default: m.AchievementsView })),
+);
+const LegacyBonusView = lazy(() =>
+  import('./components/views/LegacyBonusView').then((m) => ({ default: m.LegacyBonusView })),
 );
 
 const ALL_GUIDES_URL = 'https://appl3tree.github.io/FF-Guides/';
@@ -264,6 +268,11 @@ export default function App() {
         label: 'Trophies & Editions',
         badge: `${trophiesDone}/${ACHIEVEMENTS.length}`,
       },
+      {
+        id: 'legacy-bonus',
+        label: 'Legacy & 3D Bonus',
+        badge: 'GBA/PSP/3D',
+      },
     ];
   }, [orderedSteps, state.checked, playstyleSummary.percent]);
 
@@ -315,6 +324,8 @@ export default function App() {
         return <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />;
       case 'achievements':
         return <Trophy className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      case 'legacy-bonus':
+        return <Layers className="h-4 w-4 shrink-0" aria-hidden="true" />;
     }
   }
 
@@ -443,6 +454,7 @@ export default function App() {
     party: '12 Party Members, Gear & Augments',
     bestiary: 'Bestiary Tracker',
     achievements: 'Trophies & Editions',
+    'legacy-bonus': 'Legacy & 3D Bonus Content',
   };
 
   return (
@@ -741,6 +753,16 @@ export default function App() {
                     updatePreferences({ platform: nextPlatform })
                   }
                   onNavigate={navigateTo}
+                />
+              )}
+
+              {activeView === 'legacy-bonus' && (
+                <LegacyBonusView
+                  spoilerSafe={spoilerSafe}
+                  platform={platform}
+                  sessionUid={user?.uid ?? null}
+                  highlightId={highlightTarget?.id ?? null}
+                  highlightNonce={highlightTarget?.nonce ?? 0}
                 />
               )}
             </Suspense>

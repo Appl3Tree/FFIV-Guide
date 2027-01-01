@@ -5,7 +5,8 @@ export type ActiveView =
   | 'magic'
   | 'party'
   | 'bestiary'
-  | 'achievements';
+  | 'achievements'
+  | 'legacy-bonus';
 
 export type PlaystyleMode = 'story' | 'platinum' | '100%';
 export type GuideTheme = 'dark' | 'light';
@@ -341,7 +342,16 @@ export interface EditionDeltaEntry {
 
 export interface SearchDocument {
   id: string;
-  kind: 'walkthrough' | 'bestiary' | 'item' | 'spell' | 'shop' | 'chest' | 'party' | 'achievement';
+  kind:
+    | 'walkthrough'
+    | 'bestiary'
+    | 'item'
+    | 'spell'
+    | 'shop'
+    | 'chest'
+    | 'party'
+    | 'achievement'
+    | 'legacy-bonus';
   title: string;
   spoilerTitle?: string;
   subtitle: string;

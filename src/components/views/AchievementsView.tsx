@@ -46,6 +46,7 @@ const VIEW_LABELS: Record<ActiveView, string> = {
   party: 'Party & Augments',
   bestiary: 'Bestiary',
   achievements: 'Trophies',
+  'legacy-bonus': 'Legacy & 3D Bonus',
 };
 
 export function AchievementsView({
@@ -422,6 +423,27 @@ export function AchievementsView({
               </dl>
             </article>
           ))}
+        </div>
+
+        <div className="border-t ff4-divider px-4 py-3.5 sm:px-5">
+          <div className="ff4-panel flex flex-wrap items-center justify-between gap-3 p-3.5">
+            <div className="space-y-0.5">
+              <p className="font-display text-sm font-bold text-ink">
+                Playing GBA Advance, PSP Complete Collection, or 3D Remake?
+              </p>
+              <p className="text-xs text-ink-secondary">
+                Open the separate Legacy &amp; 3D Bonus Guide for Mysidia party switching, 8-floor Cave of Trials, Lunar Ruins (9 trials &amp; 9 Lunar Summons), PSP Interlude, and 3D New Game+ Geryon &amp; Proto-Babil — with zero impact on your 438 Pixel Remaster checklist.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('legacy-bonus')}
+              className="ff4-btn ff4-btn-baron text-xs"
+            >
+              <span>Open Legacy &amp; 3D Bonus Guide</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </section>
     </div>

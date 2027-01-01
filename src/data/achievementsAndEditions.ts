@@ -468,7 +468,8 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
     topic: 'Bow & Arrow Consumption',
     pixelRemaster:
       'Arrows are NEVER consumed in Pixel Remaster — buying or looting a single stack of Holy/Artemis/Yoichi Arrows lasts forever.',
-    remake3d: 'Arrows are consumed per shot and must be restocked.',
+    remake3d:
+      'Arrows are also infinite in the 3D Remake (DS, iOS/Android, and Steam) — equip one arrow stack and shoot freely without restocking.',
     pspComplete: 'Arrows are consumed per shot (stack up to 99).',
   },
   {

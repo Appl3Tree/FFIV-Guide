@@ -28,12 +28,22 @@ const [searchMod, walkthroughMod] = await Promise.all([
 const { SEARCH_DOCUMENTS, searchGuide } = searchMod;
 const { WALKTHROUGH_STEPS } = walkthroughMod;
 
-// 1. All 8 SearchDocument kinds populated & zero duplicate document IDs
+// 1. All 9 SearchDocument kinds populated & zero duplicate document IDs
 const kinds = new Set(SEARCH_DOCUMENTS.map((d) => d.kind));
 assert.deepEqual(
   [...kinds].sort(),
-  ['achievement', 'bestiary', 'chest', 'item', 'party', 'shop', 'spell', 'walkthrough'],
-  'SEARCH_DOCUMENTS must span all 8 SearchDocument kinds',
+  [
+    'achievement',
+    'bestiary',
+    'chest',
+    'item',
+    'legacy-bonus',
+    'party',
+    'shop',
+    'spell',
+    'walkthrough',
+  ],
+  'SEARCH_DOCUMENTS must span all 9 SearchDocument kinds',
 );
 
 const seenIds = new Set();
@@ -57,6 +67,7 @@ const PROTECTED_SPOILER_TERMS = [
   'Dark Bahamut',
   'Paladin',
   "Cecil's brother",
+  'Cecil’s brother',
 ];
 
 for (const doc of SEARCH_DOCUMENTS) {
@@ -99,6 +110,7 @@ for (const secretQuery of [
   'Zemus',
   'FuSoYa',
   'Giant of Babel',
+  'Giant of Babil',
   'Lunar Subterrane',
   'Dark Bahamut',
   'Paladin',
@@ -113,6 +125,15 @@ for (const secretQuery of [
   assert.ok(
     fullHits.length > 0,
     `Expected >= 1 result for '${secretQuery}' in spoilerSafe=false, got 0`,
+  );
+}
+
+for (const zeroSafeQuery of ["Cecil's brother", 'Cecil’s brother']) {
+  const hits = searchGuide(zeroSafeQuery, true);
+  assert.equal(
+    hits.length,
+    0,
+    `Expected 0 results for '${zeroSafeQuery}' in spoilerSafe=true, got ${hits.length}`,
   );
 }
 
@@ -166,6 +187,14 @@ const REQUIRED_RECALL = [
   ['Hummingway Home', 'shop-hummingway-home'],
   ['Sylvan Cave', 'loc-sylvan-cave'],
   ['Edge', 'party-edge'],
+  ['Brachioraidos', 'boss-brachioraidos'],
+  ['Geryon', 'boss-3d-geryon'],
+  ['Proto-Babil', 'boss-3d-proto-babil'],
+  ['Storm Dragon', 'cot-boss-storm-dragon'],
+  ['Lunar Odin', 'lunar-summon-odin'],
+  ['Interlude', 'interlude'],
+  ['Hypnocrown', 'cave-of-trials'],
+  ['Nirvana', 'lunar-ruins'],
   ['Namingway', 'namingway-quest'],
   ['Black Cowl', 'item-armor-black-cowl'],
   ['Moonring Blade', 'item-weapon-moonring-blade'],
@@ -190,6 +219,17 @@ for (const [query, expectedAnchor] of REQUIRED_RECALL) {
   );
 }
 
+// Verify Zeromus EG spoiler toggle cleanly switches title
+const fullEg = searchGuide('Zeromus EG', false).find((d) => d.anchorId === 'boss-lunar-final-eg');
+assert.ok(fullEg && fullEg.title.includes('Zeromus EG'), 'Missing Zeromus EG in full search');
+const safeEg = searchGuide('True Lunar Final Boss', true).find(
+  (d) => d.anchorId === 'boss-lunar-final-eg',
+);
+assert.ok(
+  safeEg && !safeEg.title.toLowerCase().includes('zeromus'),
+  'True Lunar Final Boss (EG) must stay redacted in spoilerSafe=true',
+);
+
 console.log(
-  `[audit-search] PASS — ${SEARCH_DOCUMENTS.length} indexed documents across all 8 kinds, zero spoiler leaks in spoilerSafe=true, all ${REQUIRED_RECALL.length} player queries & 7 spoiler toggles verified.`,
+  `[audit-search] PASS — ${SEARCH_DOCUMENTS.length} indexed documents across all 9 kinds, zero spoiler leaks in spoilerSafe=true, all ${REQUIRED_RECALL.length} player queries & spoiler toggles verified.`,
 );

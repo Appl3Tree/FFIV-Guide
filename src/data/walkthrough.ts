@@ -1233,7 +1233,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         'Before speaking to King Giott: Teach Cid one Augment to inherit Upgrade, or two Augments to also inherit Adrenaline later.',
         'Golbez & Draw Attacks: Unlike Pixel Remaster, 3D Remake Golbez uses Barrier Shift to change his elemental weakness. Speak to King Giott after the battle to receive Draw Attacks.',
         'Puddingway & Mopingway (8–9 of 13): Give a rare-drop Rainbow Pudding to Puddingway in Agart’s open northern house, then speak to Mopingway twice in the northeast corner of Dwarven Castle’s Lali-ho Pub and defeat him for Eye Gouge.',
-        'Developer’s Office (Reach): Walk through the southeast wall of the Lali-ho Pub. Talk to everyone inside and defeat the Break Room Trap Door. Take Lustful Lali-ho from the Break Room bookcase and place it on the main counter. Pick up the Break Room sparkle for Reach.',
+        'Developer’s Office (Reach): Walk through the southeast wall of the Lali-ho Pub. Talk to everyone inside and defeat the Break Room Trap Door. On Nintendo DS, take Lustful Lali-ho from the Break Room bookcase and place it on the main counter (not required on Mobile/Steam). Pick up the Break Room sparkle for Reach.',
       ],
       'psp-complete': [
         'Developer’s Office: Push through the southeast wall of the Lali-ho Pub to visit the classic Developer’s Office with seven joke staff encounters (Katsuhisa Higuchi drops Lustful Lali-ho).',
@@ -1907,10 +1907,10 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     editionDirections: {
       '3d-remake': [
         'Hummingway (12 of 13): Talk to Hummingway in the southeast corner of Hummingway Abode. Check the northeast alcove for Level Lust.',
-        'Going-my-Way (13 of 13): Look for him in a Chocobo Forest, north Troia, Underground Waterway B1 near Damcyan, Mt. Hobs Summit, Sylph Cave B2, or Bahamut Cave B1. Talk to him for Safe Travel.',
+        'Going-my-Way (13 of 13): Look in any Chocobo Forest, Subterranean Lake B1F (Damcyan side), Mt. Hobs Summit, Sylph Cave B2F, or Lair of the Father B1F (some guides also list north Troia). Talk to him for Safe Travel.',
         'Bahamut: Reflect won’t return Mega Flare in this edition. Use Slow, Shell, and Haste, then Defend before the countdown reaches zero.',
         'Before the CPU fight: Give the Lunar Elder one Augment to inherit Omnicasting or two to also inherit Phoenix. In this edition, defeat the Attack Node first to stop Laser Barrage. Leave the Defense Node alive until CPU falls.',
-        'After the CPU fight: Check the sparkle at the entrance to Crystal Palace’s Crystal Room for Bless and any Augments you inherited. Talk to the Castle Baron rooftop soldier near the West Tower for HP+50%. Check Whyt’s house in Feymarch after beating Bahamut for Piercing Magic.',
+        'After the CPU fight: Check the sparkle at the entrance to Crystal Palace’s Crystal Room for Bless and any Augments you inherited. Talk to the Castle Baron rooftop soldier near the West Tower for HP+50%. Check Whyt’s house in Feymarch after beating Bahamut for Piercing Magic (on Mobile/Steam, finish the 8-Eidolon search quest first).',
       ],
     },
   },
@@ -2096,7 +2096,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         elementalResistances: 'None',
         statusImmunities: 'All standard status ailments',
         recommendedParty: 'Final Five (equip Artemis/Yoichi Arrows on Rosa!)',
-        killMoveWarning: 'Party-wide 10-count Doom (resets counter with Haste/Refresh if cast again).',
+        killMoveWarning: 'Party-wide 10-count Doom (Plague can re-cast Doom to reset the countdown).',
         tactics:
           'Beat Plague before Doom counts down from ten. Use Bahamut, Holy, Jump, Ragnarok, and Edge’s Fuma Shurikens. Rosa’s Artemis Arrows deal extra damage because Plague is weak to Projectile attacks.',
         recovery: 'revisitable',
@@ -2191,10 +2191,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     ],
     editionDirections: {
       '3d-remake': [
-        'After the credits: You receive the Limit Break Augment and unlock New Game+. Play up to three cycles, and look for the optional bosses Geryon and Proto-Babil.',
+        'Steal Dark Matter before finishing: On Mobile/Steam 3D, Edge steals Dark Matter (50% rate) only after Cecil uses the Crystal. Dark Matter carries into New Game+ to unlock Proto-Babil.',
+        'After the credits: You receive the Limit Break Augment and unlock New Game+ (up to three cycles) plus optional bosses #199 Geryon and #200 Proto-Babil — see the Legacy & 3D Bonus tab for full setups.',
       ],
       'psp-complete': [
-        'After the credits: Load your clear save to unlock the Lunar Ruins. This optional dungeon has around 40 floors and includes trials for your party members.',
+        'After the credits: Load your clear save and visit the Stone Face northeast of Crystal Palace to enter the Lunar Ruins (~41 maps, 9 Character Trials, 9 Lunar Summons, Brachioraidos, and final bonus boss) — see the Legacy & 3D Bonus tab for full routes.',
       ],
     },
   },

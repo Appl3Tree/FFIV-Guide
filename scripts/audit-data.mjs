@@ -30,6 +30,9 @@ const [
   chestsPartyMod,
   achMod,
   progressMod,
+  legacyBonusMod,
+  legacyBonusMetaMod,
+  legacyBonusStorageMod,
 ] = await Promise.all([
   loadTsModule('src/data/walkthrough.ts'),
   loadTsModule('src/data/bestiary.ts'),
@@ -39,6 +42,9 @@ const [
   loadTsModule('src/data/chestsAndParty.ts'),
   loadTsModule('src/data/achievementsAndEditions.ts'),
   loadTsModule('src/data/progressIds.ts'),
+  loadTsModule('src/data/legacyBonus.ts'),
+  loadTsModule('src/data/legacyBonusMeta.ts'),
+  loadTsModule('src/lib/legacyBonusStorage.ts'),
 ]);
 
 const {
@@ -75,7 +81,7 @@ const {
 
 const SAFE_KEY_PATTERN = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 
-// 0. Cold-Load Hygiene: progressIds.ts and search.ts must NEVER statically import bestiary.ts or itemsEncyclopedia.ts
+// 0. Cold-Load Hygiene: core/search modules must NEVER statically import heavy encyclopedia or legacyBonus datasets
 for (const relFile of ['src/data/progressIds.ts', 'src/lib/search.ts']) {
   const src = fs.readFileSync(path.join(root, relFile), 'utf8');
   assert.ok(
@@ -86,6 +92,22 @@ for (const relFile of ['src/data/progressIds.ts', 'src/lib/search.ts']) {
   assert.ok(
     !/from\s+['"][^'"]*itemsEncyclopedia(?:\.ts)?['"]/.test(src),
     `Cold-load violation: ${relFile} must NOT statically import itemsEncyclopedia.ts!`,
+  );
+}
+for (const relFile of [
+  'src/data/progressIds.ts',
+  'src/lib/search.ts',
+  'src/App.tsx',
+  'src/components/views/LunarHubView.tsx',
+]) {
+  const src = fs.readFileSync(path.join(root, relFile), 'utf8');
+  assert.ok(
+    !/from\s+['"][^'"]*legacyBonus(?:\.ts)?['"]/.test(src),
+    `Cold-load violation: ${relFile} must NOT statically import legacyBonus.ts (use legacyBonusMeta.ts)!`,
+  );
+  assert.ok(
+    !/from\s+['"][^'"]*LegacyBonusView(?:\.tsx)?['"]/.test(src),
+    `Cold-load violation: ${relFile} must NOT statically import LegacyBonusView.tsx!`,
   );
 }
 
@@ -597,6 +619,64 @@ for (const mode of ['story', 'platinum', '100%']) {
   assert.equal(new Set(ids).size, ids.length, `Duplicate IDs in playstyle '${mode}'`);
 }
 
+// 9. Optional Legacy (GBA/PSP) & 3D Remake Bonus Content Isolation Checks
+const {
+  ALL_LEGACY_BONUS_CHECK_IDS,
+  CAVE_OF_TRIALS_FLOORS,
+  CAVE_OF_TRIALS_BOSSES,
+  LUNAR_RUINS_TRIALS,
+  LUNAR_SUMMON_BOSSES,
+  INTERLUDE_STOPS,
+  GERYON_3D_BOSS,
+  PROTO_BABIL_3D_BOSS,
+} = legacyBonusMod;
+const { ALLOWED_LEGACY_BONUS_IDS } = legacyBonusStorageMod;
+
+assert.equal(TOTAL_TRACKABLES, 438, `Expected 438 untouched Pixel Remaster progress IDs, got ${TOTAL_TRACKABLES}`);
+assert.equal(ALL_LEGACY_BONUS_CHECK_IDS.length, 10, 'Expected 10 optional legacy bonus milestone IDs');
+assert.deepEqual(
+  [...ALLOWED_LEGACY_BONUS_IDS].sort(),
+  [...ALL_LEGACY_BONUS_CHECK_IDS].sort(),
+  'ALLOWED_LEGACY_BONUS_IDS must match ALL_LEGACY_BONUS_CHECK_IDS 1:1',
+);
+for (const bonusId of ALL_LEGACY_BONUS_CHECK_IDS) {
+  assert.ok(!PROGRESS_ID_SET.has(bonusId), `Legacy bonus ID '${bonusId}' collides with PR progressIds!`);
+}
+assert.equal(CAVE_OF_TRIALS_FLOORS.length, 8, 'Expected 8 Cave of Trials floors (B1F-B8F)');
+assert.equal(CAVE_OF_TRIALS_BOSSES.length, 5, 'Expected 5 Cave of Trials B8F bosses');
+assert.equal(LUNAR_RUINS_TRIALS.length, 9, 'Expected 9 Lunar Ruins trials covering all 10 heroes');
+assert.equal(LUNAR_SUMMON_BOSSES.length, 9, 'Expected 9 Lunar Summon bosses');
+assert.equal(INTERLUDE_STOPS.length, 7, 'Expected 7 linear Interlude stops');
+assert.equal(GERYON_3D_BOSS.bestiaryNo, 199);
+assert.equal(GERYON_3D_BOSS.hp, 200000);
+assert.equal(PROTO_BABIL_3D_BOSS.bestiaryNo, 200);
+assert.equal(PROTO_BABIL_3D_BOSS.hp, 400000);
+assert.equal(PROTO_BABIL_3D_BOSS.phase2HpThreshold, 120000);
+
+// Verify 1:1 anchor parity between legacyBonusMeta.ts and legacyBonus.ts
+const metaAnchors = new Set(legacyBonusMetaMod.LEGACY_BONUS_SEARCH_SUMMARIES.map((m) => m.anchorId));
+for (const expectedAnchor of [
+  'mysidia-swap',
+  'cave-of-trials',
+  'golden-toad',
+  'lunar-ruins',
+  'interlude',
+  'remake-3d-ng',
+  ...CAVE_OF_TRIALS_BOSSES.map((b) => b.id),
+  ...LUNAR_RUINS_TRIALS.map((t) => `trial-${t.order}`),
+  ...LUNAR_SUMMON_BOSSES.map((s) => s.id),
+  legacyBonusMod.BRACHIORAIDOS_BOSS.id,
+  legacyBonusMod.LUNAR_FINAL_SUPERBOSS.id,
+  ...legacyBonusMod.INTERLUDE_BOSSES.map((b) => b.id),
+  GERYON_3D_BOSS.id,
+  PROTO_BABIL_3D_BOSS.id,
+]) {
+  assert.ok(
+    metaAnchors.has(expectedAnchor),
+    `legacyBonusMeta.ts missing search summary for anchor '${expectedAnchor}'`,
+  );
+}
+
 console.log(
-  `[audit-data] PASS — 197 Bestiary (29 missable, 2 flee-caution, 40 bosses, ${totalBestiaryDrops} drop/steal links), ${ITEMS_ENCYCLOPEDIA.length} Items (${itemCatCounts.weapon}w/${itemCatCounts.armor}a/${itemCatCounts.consumable}c/${itemCatCounts['key-item']}k, 25 battle-usable weapons, 100% bidirectional), 69 Spells + 8 Learnsets, 15 Shops, 42 Locations (30 chest areas) = 342 chests (38 missable) + 54 hidden across 24 Walkthrough stops, 12 Party w/ prCommands + 5 Lv.70+ Growth + 4 Chocobo + Dev Office + 39 3D Augments + 13 Namingway, 30 Achievements (29 Xbox = 1000G), ${TOTAL_TRACKABLES} Progress IDs (1:1 Hub parity).`,
+  `[audit-data] PASS — 197 Bestiary (29 missable, 2 flee-caution, 40 bosses, ${totalBestiaryDrops} drop/steal links), ${ITEMS_ENCYCLOPEDIA.length} Items (${itemCatCounts.weapon}w/${itemCatCounts.armor}a/${itemCatCounts.consumable}c/${itemCatCounts['key-item']}k, 25 battle-usable weapons, 100% bidirectional), 69 Spells + 8 Learnsets, 15 Shops, 42 Locations (30 chest areas) = 342 chests (38 missable) + 54 hidden across 24 Walkthrough stops, 12 Party w/ prCommands + 5 Lv.70+ Growth + 4 Chocobo + Dev Office + 39 3D Augments + 13 Namingway, 30 Achievements (29 Xbox = 1000G), ${TOTAL_TRACKABLES} Progress IDs (1:1 Hub parity), plus isolated Legacy & 3D Bonus (8F Cave of Trials / 5 bosses, 9 Lunar Trials / 9 Lunar Summons / Brachioraidos & final boss, 7-stop Interlude, 3D NG+ #199 Geryon & #200 Proto-Babil).`,
 );

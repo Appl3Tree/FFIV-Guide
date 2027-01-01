@@ -10,6 +10,7 @@ import {
   NAMINGWAY_STEPS,
   PARTY_MEMBERS,
 } from '../data/chestsAndParty';
+import { LEGACY_BONUS_SEARCH_SUMMARIES } from '../data/legacyBonusMeta';
 import { CHARACTER_LEARNSETS, MAGIC_SPELLS, TOWN_SHOPS } from '../data/magicAndShops';
 import { WALKTHROUGH_STEPS } from '../data/walkthrough';
 
@@ -110,14 +111,14 @@ const QUICK_JUMP_IDS: readonly string[] = [
 
 const PROTECTED_SPOILER_PATTERNS: readonly [RegExp, string][] = [
   [/\bZeromus\b/gi, 'Final Lunar Sovereign'],
-  [/\bZemus'?s?\b/gi, 'Deep Vault'],
+  [/\bZemus(?:['’]s)?\b/gi, 'Deep Vault'],
   [/\bFuSoYa\b/gi, 'Lunar Elder'],
   [/\bGiant of Babel\b/gi, 'Awakened Colossus'],
   [/\bGiant of Babil\b/gi, 'Awakened Colossus'],
   [/\bLunar Subterrane\b/gi, 'Deepest Lunar Vault'],
   [/\bDark Bahamut\b/gi, 'B5 Vault Dragon'],
   [/\bPaladins?\b/gi, 'Light-Ascended Knight'],
-  [/\bCecil'?s brother\b/gi, 'masked rival'],
+  [/\bCecil['’]?s brother\b/gi, 'masked rival'],
 ];
 
 function sanitizeSafeText(text: string): string {
@@ -651,6 +652,22 @@ function buildDocuments(): readonly SearchDocument[] {
       view: 'achievements',
       anchorId: delta.id,
       badge: 'Editions',
+    });
+  }
+
+  // 9. Optional Legacy (GBA/PSP) & 3D Remake Bonus Content Guide (via lightweight legacyBonusMeta.ts)
+  for (const entry of LEGACY_BONUS_SEARCH_SUMMARIES) {
+    docs.push({
+      id: entry.id,
+      kind: 'legacy-bonus',
+      title: sanitizeSafeText(entry.title),
+      ...(entry.spoilerTitle ? { spoilerTitle: entry.spoilerTitle } : {}),
+      subtitle: sanitizeSafeText(entry.subtitle),
+      keywords: sanitizeSafeText(entry.keywords),
+      ...(entry.spoilerKeywords ? { spoilerKeywords: entry.spoilerKeywords } : {}),
+      view: 'legacy-bonus',
+      anchorId: entry.anchorId,
+      badge: entry.badge,
     });
   }
 

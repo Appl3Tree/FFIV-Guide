@@ -601,6 +601,32 @@ export function LunarHubView({
           );
         })}
       </section>
+
+      {/* Optional Legacy & 3D Bonus Bridge (Zero impact on 438 Pixel Remaster IDs) */}
+      <section
+        className="ff4-window flex flex-wrap items-center justify-between gap-3 p-4 sm:px-5"
+        aria-label="Optional Legacy and 3D Remake bonus guide"
+      >
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="ff4-pill recovery-3d-psp">GBA · PSP · 3D Only</span>
+            <h2 className="font-display text-sm font-bold text-ink">
+              Optional Legacy &amp; 3D Remake Bonus Guide
+            </h2>
+          </div>
+          <p className="text-xs leading-relaxed text-ink-secondary">
+            Playing GBA Advance, PSP Complete Collection, or 3D Remake? Jump to Mysidia party switching, 8-floor Cave of Trials, Lunar Ruins (9 trials &amp; 9 Lunar Summons), PSP Interlude, and 3D New Game+ Geryon &amp; Proto-Babil. Playing Pixel Remaster? You can skip this section completely.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => onNavigate('legacy-bonus')}
+          className="ff4-btn ff4-btn-baron text-xs"
+        >
+          <span>Open Bonus Guide</span>
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+      </section>
     </div>
   );
 }

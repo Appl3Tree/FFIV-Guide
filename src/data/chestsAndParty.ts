@@ -1121,7 +1121,8 @@ export const NAMINGWAY_STEPS: readonly {
   {
     step: 13,
     name: 'Going-my-Way',
-    location: 'Random towns/dungeons (e.g., Baron, Kaipo, Troia, Mysidia, Dwarven Castle)',
+    location:
+      'One of 5–6 fixed spots: any Chocobo Forest, Subterranean Lake B1F, Mt. Hobs Summit, Sylph Cave B2F, or Lair of the Father B1F (some guides also list north Troia)',
     reward: 'Awards the Safe Travel Augment (disables random encounters in 3D Remake).',
   },
 ];
@@ -1395,7 +1396,7 @@ export const AUGMENTS_3D_CATALOG: readonly Augment3dEntry[] = [
     name: 'Cry',
     type: 'Inherited',
     source: 'Mysidia Elder after Cagnazzo — give ≥1 Augment to Porom (or 2 to Palom).',
-    effect: 'Lowers all enemies’ Defense by 50%.',
+    effect: 'Halves all enemies’ physical Defense and Magic Defense (50% reduction).',
     statBonus: 'SPI+1',
     missable: true,
     missableDetail: 'Yes (threshold)',
@@ -1406,8 +1407,9 @@ export const AUGMENTS_3D_CATALOG: readonly Augment3dEntry[] = [
     id: 'aug-09-dualcast',
     name: 'Dualcast',
     type: 'Inherited',
-    source: 'Mysidia Elder after Cagnazzo — give 3 total Augments across Palom & Porom (2+1 either way).',
-    effect: 'Casts two spells in succession in one turn.',
+    source:
+      'Mysidia Elder after Cagnazzo — give 3 total Augments across Palom & Porom with at least 1 each (2+1 or 1+2, not 3+0).',
+    effect: 'Casts two White or Black Magic spells in one turn (does not work with Summons).',
     statBonus: 'MP+5, INT+1, SPI+1',
     romVerifiedCorrection: true,
     missable: true,
@@ -1527,7 +1529,8 @@ export const AUGMENTS_3D_CATALOG: readonly Augment3dEntry[] = [
     id: 'aug-19-reach',
     name: 'Reach',
     type: 'Plot',
-    source: 'Dwarven Castle: Lali-ho Pub SE secret passage -> Developer’s Office; complete events & place Lustful Lali-ho on table, check sparkle next to soldier.',
+    source:
+      'Dwarven Castle: Lali-ho Pub SE secret passage -> Developer’s Office; complete events (place Lustful Lali-ho on table on DS — skipped on Mobile/Steam), then check sparkle next to soldier.',
     effect: 'Physical attacks deal full damage from the back row.',
     statBonus: 'SPD+1',
     missable: false,
@@ -1600,7 +1603,8 @@ export const AUGMENTS_3D_CATALOG: readonly Augment3dEntry[] = [
     name: 'Darkness',
     type: 'Plot',
     source: 'Baron Castle: STEAL from Odin during the optional boss fight!',
-    effect: 'Enters Darkness state: doubles physical attack power at the cost of HP per swing.',
+    effect:
+      'Enters Darkness state for 5 turns: doubles physical damage, adds Dark element, and costs 10% max HP per hit.',
     statBonus: 'HP+10, STR+1, STA+1',
     missable: true,
     missableDetail: 'Yes (one fight/run)',
@@ -1612,7 +1616,8 @@ export const AUGMENTS_3D_CATALOG: readonly Augment3dEntry[] = [
     name: 'Focus',
     type: 'Plot',
     source: 'Sylph Cave: Wake Yang with the Frying Pan (from Sheila in Fabul).',
-    effect: 'Doubles power of next physical attack (stacks up to 3×).',
+    effect:
+      'Powers up your next physical attack across 3 charges (2× -> 3.3× -> 4.5× damage), dropping Defense to 1 while charging.',
     statBonus: 'HP+10, STR+2',
     missable: true,
     missableDetail: 'Yes (pre-Moon cutoff)',
@@ -1774,7 +1779,7 @@ export const AUGMENTS_3D_CATALOG: readonly Augment3dEntry[] = [
     name: 'Limit Break',
     type: 'Clear Reward',
     source: 'Automatic: Awarded after clearing the final boss and credits.',
-    effect: 'Breaks the 9,999 damage cap (raises max damage to 99,999).',
+    effect: 'Breaks the 9,999 damage and healing cap (raises both up to 99,999).',
     statBonus: 'HP+10, MP+5, All stats +1',
     missable: false,
     missableDetail: 'No',
